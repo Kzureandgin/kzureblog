@@ -31,6 +31,34 @@
     },
     {
       "id": "harry-potter-preview",
+      "title": "面对AI，我们该咋么办",
+      "date": "2026-12-6",
+      "updated": "2026-12-6",
+      "type": "md",
+      "file": "content/posts/ch/aiuse.md",
+      "fileEn": "content/posts/ch/aiuse.md",
+      "summary": "你是否面对AI感到迷茫，如何改变呢，这是一种非常重要的能力",
+      "keywords": [
+        "AI",
+        "DeepSeek",
+        "开发",
+        "随笔",
+      ],
+      "categories": [
+        "随笔"
+      ],
+      "tags": [
+        "随笔",
+        "开发",
+        "AI"
+      ],
+      "featured": false,
+      "cover": "./assets/covers/harry-potter-preview.webp",
+      "titleEn": "暂时没有国际版",
+      "summaryEn": "暂时没有国际版"
+    },
+    {
+      "id": "harry-potter-preview",
       "title": "哈利波特剧版预告：那个世界又回来了",
       "date": "2026-12-5",
       "updated": "2026-12-5",
