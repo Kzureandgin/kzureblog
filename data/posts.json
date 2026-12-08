@@ -88,6 +88,51 @@
       "summaryEn": "Thoughts on the Harry Potter TV trailer: settings, casting, differences from the films, and why that magical world still moves us. A post outside of tech."
     },
     {
+      "id": "class1-8",
+      "title": "接触器联锁正反转控制电路的研究",
+      "date": "2026-12-6",
+      "updated": "2026-12-6",
+      "type": "md",
+      "file": "content/posts/ch/class1-8.md",
+      "fileEn": "content/posts/en/class1-8en.md",
+      "summary": "工厂电气控制基础：学习工厂电气控制线路的必修课",
+      "keywords": [
+        "按钮",
+        "点动",
+        "自锁",
+        "SB",
+        "常开按钮",
+        "常闭按钮",
+        "接触器",
+        "控制电路",
+        "工厂电气"
+      ],
+      "categories": [
+        "工厂电气"
+      ],
+      "tags": [
+        "工厂电气",
+        "接触器",
+        "低压电器",
+        "电动机控制"
+      ],
+      "featured": false,
+      "cover": "./assets/covers/class1-7.webp",
+      "titleEn": "Self-Locking Control of butten",
+      "summaryEn": "The master lessons of learning PLC",
+      "keywordsEn": [
+        "Push button",
+        "Jog",
+        "Self-locking",
+        "SB",
+        "NO contact",
+        "NC contact",
+        "Contactor",
+        "Control circuit",
+        "Factory electrical"
+      ]
+    },
+    {
       "id": "class1-7",
       "title": "按钮与点动、自锁控制：工厂电气控制基础",
       "date": "2026-12-6",
