@@ -1,14 +1,14 @@
 {
-  "name": "Kzure",
-  "brand": "KZ.",
-  "title": "KZ. 手记",
-  "titleEn": "KZ. Notes",
-  "seoTitle": "电气控制与前端开发学习笔记",
-  "seoTitleEn": "Notes on Electrical Control & Frontend Dev",
-  "subtitle": "记录代码、设计与生活之间的缝隙",
-  "subtitleEn": "Notes between code, design and life",
-  "description": "KZ. 手记 — Kzure 的个人技术博客，分享低压电器、电气控制、前端开发与独立建站的学习笔记与实践经验。",
-  "descriptionEn": "KZ. Notes — Kzure's personal tech blog about low-voltage electrical components, circuit analysis, frontend development and indie web building.",
+  "name": "Kz",
+  "brand": "Kz",
+  "title": "Kzure Lab",
+  "titleEn": "Kzure Lab",
+  "seoTitle": "Kzure Lab",
+  "seoTitleEn": "Kzure Lab",
+  "subtitle": "Kzure Lab",
+  "subtitleEn": "Kzure Lab",
+  "description": "Kzure Lab — Kzure 的个人技术博客",
+  "descriptionEn": "Kzure Lab — Kzure's personal tech blog about low-voltage electrical components, circuit analysis, frontend development and indie web building.",
   "keywords": [
     "KZ. 手记",
     "Kzure",
@@ -110,6 +110,6 @@
     "description": "这里是 Kzure 的自留地。写技术，也写技术之外的东西。没有算法推荐，没有信息流，只有按时间排列的字。我们把旧博客的所有数据迁移到这里做了风格适配改造，并且都把日期更为2026.12.4，欢迎来逛逛。",
     "descriptionEn": "This is Kzure's corner of the web. Writing about tech and everything beyond. No algorithms, no feed — just words in chronological order. Welcome around."
   },
-  "footerNote": "用原生 HTML / CSS / JS 构建 · 无服务端 · 内容存于 JSON 与 Markdown",
-  "footerNoteEn": "Built with vanilla HTML / CSS / JS · No backend · Content in JSON and Markdown"
+  "footerNote": "沉淀自己，换位思考",
+  "footerNoteEn": "Reflect on yourself, think from others' perspective"
 }

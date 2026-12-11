@@ -55,7 +55,7 @@
   margin-left: auto;
   padding: 5px 8px;
   border-radius: 12px;
-  background: #1f1f1d;
+  background: var(--surface-2);
 }
 .nav-link {
   display: inline-flex;
@@ -64,16 +64,16 @@
   padding: 7px 12px;
   border-radius: 12px;
   font-size: 0.9rem;
-  color: #b8b5ad;
+  color: var(--text-soft);
   transition: all 0.2s ease;
 }
 .nav-link:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+  background: var(--surface);
+  color: var(--text);
 }
 .nav-link.active {
-  background: rgba(255, 255, 255, 0.13);
-  color: #ffffff;
+  background: var(--surface);
+  color: var(--text);
   font-weight: 600;
 }
 .header-actions {
@@ -241,6 +241,34 @@
   color: var(--text-soft);
   font-size: 0.9rem;
 }
+/* 页脚导航：与悬浮坞同一扁平工具条风格 */
+.footer-nav {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  flex-wrap: wrap;
+}
+.footer-nav .nav-link {
+  padding: 8px 12px;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--text-soft);
+  font-size: 0.86rem;
+}
+.footer-nav .nav-link:last-child { border-right: 0; }
+.footer-nav .nav-link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.footer-nav .nav-link.active {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+}
 .footer-social {
   display: flex;
   gap: 8px;
@@ -258,9 +286,9 @@
   transition: all 0.2s ease;
 }
 .footer-social a:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  transform: translateY(-2px);
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
 }
 .footer-bottom {
   display: flex;
@@ -342,37 +370,11 @@
   .footer-note { text-align: left; }
   .back-to-top { right: 18px; bottom: 18px; }
 }
-/* =========================================
-   全局背景  |  图片：../assets/media/back.webp
-   ========================================= */
-:root {
-  /* 遮罩透明度：数值越大图片越淡、文字越清晰 */
-  --bg-mask-light: rgba(255, 255, 255, 0.86);
-  --bg-mask-dark:  rgba(18, 18, 18, 0.80);
-  --bg-mask: var(--bg-mask-light);
-}
-
-/* 若你的博客有暗色模式（data-theme="dark"），自动切换遮罩 */
-[data-theme="dark"] {
-  --bg-mask: var(--bg-mask-dark);
-}
-
+/* 纯色背景，不使用背景图片 */
 html { min-height: 100%; }
 
 body {
   min-height: 100vh;
   margin: 0;
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(var(--bg-mask), var(--bg-mask)),
-    url('../assets/media/back.webp');
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  background-attachment: fixed;   /* 滚动时背景固定 */
-}
-
-/* 移动端 fixed 背景容易卡顿，改为随页面滚动 */
-@media (max-width: 768px) {
-  body { background-attachment: scroll; }
+  background: var(--bg);
 }

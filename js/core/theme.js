@@ -12,7 +12,7 @@ export const THEME_OPTIONS = [
   { value: 'auto', label: '自动', icon: 'clock', hint: '按时间切换' },
   { value: 'light', label: '浅色', icon: 'sun', hint: '明亮清晰' },
   { value: 'dark', label: '深色', icon: 'moon', hint: '夜间护眼' },
-  { value: 'sepia', label: '护眼', icon: 'book', hint: '暖色纸张' }
+  { value: 'sepia', label: '护眼', icon: 'book', hint: '浅灰纸张' }
 ];
 
 function readCookie() {
@@ -75,7 +75,7 @@ function apply(pref) {
   root.setAttribute('data-theme', resolved);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', resolved === 'dark' ? '#161614' : resolved === 'sepia' ? '#f3ead6' : '#c2410c');
+    meta.setAttribute('content', resolved === 'dark' ? '#111111' : resolved === 'sepia' ? '#f2f2f2' : '#ffffff');
   }
   writeCookie(pref);
   writeStorage(pref);

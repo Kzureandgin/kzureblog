@@ -51,6 +51,14 @@
     "notice-migration": {
       "titleEn": "Announcement: Old Blog Migration Complete, New Site Live",
       "summaryEn": "All posts from the old blog have been migrated, dated December 5, 2026. This post also introduces the new static site with bilingual reading, floating dock, four themes and five device tiers."
+    },
+    "aiuse": {
+      "titleEn": "Meeting AI in 2023 — I Think Everyone Must Know How to Use It",
+      "summaryEn": "Personal observations on AI: why use it, what it can do, privacy issues with web AI, the importance of local deployment, and how to truly master it."
+    },
+    "class1-8": {
+      "titleEn": "Contactor-Interlocked Forward/Reverse Control Circuit",
+      "summaryEn": "A complete guide to contactor-interlocked forward/reverse motor control circuits: why interlocking is essential, circuit structure, wiring and typical faults."
     }
   },
   "keywords": {

@@ -3,13 +3,13 @@
     "title": "关于我",
     "titleEn": "About Me",
     "paragraphs": [
-      "你好，我是 Kzure。一个喜欢把复杂问题拆成简单模块的人。平时写前端，偶尔写点设计笔记，更多时候只是在观察日常里那些被忽略的细节。",
-      "这个博客完全由原生 HTML、CSS 与 JavaScript 构建，没有后端服务。数据放在 JSON 里，正文放在 Markdown 文件夹里，渲染交给浏览器的组件完成。它简单、透明，也足够可靠。",
-      "如果你对这些内容有想法，欢迎通过邮件联系我。"
+      "你好，我是 Kzure。一个喜欢把复杂问题拆成简单模块的人。",
+      "沉淀自己，换位思考",
+      "如果你对这些内容有想法或者异议，欢迎通过邮件联系我。"
     ],
     "paragraphsEn": [
-      "Hi, I'm Kzure. I like breaking complex problems into simple modules. I write frontend code, occasionally design notes, and mostly observe the overlooked details of daily life.",
-      "This blog is built entirely with vanilla HTML, CSS and JavaScript — no backend. Data lives in JSON, posts in Markdown folders, and rendering happens in the browser. It's simple, transparent and reliable.",
+      "Hi, I'm Kzure. I like breaking complex problems into simple modules.",
+      "I'm a front-end engineer.",
       "If you have thoughts about any of this, feel free to email me."
     ]
   },
@@ -42,23 +42,23 @@
   "skills": [
     {
       "name": "JavaScript / TypeScript",
-      "level": 90,
+      "level": 40,
       "nameEn": "JavaScript / TypeScript"
     },
     {
       "name": "HTML / CSS",
-      "level": 92,
+      "level": 75,
       "nameEn": "HTML / CSS"
     },
     {
       "name": "SVG / 动效",
       "nameEn": "SVG / Animation",
-      "level": 78
+      "level": 58
     },
     {
       "name": "Node.js 工具链",
       "nameEn": "Node.js Tooling",
-      "level": 74
+      "level": 56
     }
   ],
   "timeline": [

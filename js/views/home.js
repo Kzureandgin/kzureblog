@@ -1,115 +1,373 @@
 /**
- * 首页视图：网站封面 Hero + 分类导航 + 文章网格
+ * 首页视图：灰度极简风格，三个发布区 + 单行横向分类栏
+ * 分类横滑与文章竖滑使用自绘滚动条；搜索入口在分类标题右侧，点击弹出模态框
  */
 
 import { store } from '../core/store.js';
-import { escapeHtml } from '../core/utils.js';
+import { escapeHtml, debounce } from '../core/utils.js';
 import { icon } from '../core/icons.js';
-import { t, pick } from '../core/i18n.js';
+import { pick } from '../core/i18n.js';
+import { router } from '../core/router.js';
+import { search } from '../core/search.js';
 import { setMain } from '../ui/layout.js';
 
-const PAGE_SIZE = 6;
+const FALLBACK_CATEGORY = { name: '其他', nameEn: 'Others' };
+
+/** 按当前语言把日期格式化为“12月5日”/“Dec 5” */
+function formatDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return escapeHtml(value || '');
+  return escapeHtml(
+    new Intl.DateTimeFormat(document.documentElement.lang === 'en' ? 'en-US' : 'zh-CN', {
+      month: 'short',
+      day: 'numeric'
+    }).format(date)
+  );
+}
+
+/** 统一补零，便于日期字符串比较 */
+function isoDate(value) {
+  const parts = String(value || '').split('-');
+  if (parts.length !== 3) return '';
+  return parts.map((part) => part.padStart(2, '0')).join('-');
+}
+
+/** 发布区卡片 */
+function releaseCard(post, label, modifier) {
+  if (!post) return '';
+  return `
+    <a class="home-release-card home-release-${modifier}" href="#/post/${encodeURIComponent(post.id)}">
+      <span class="home-release-label">${escapeHtml(pick(label, 'label', 'labelEn'))}</span>
+      <span class="home-release-title">${escapeHtml(pick(post, 'title', 'titleEn'))}</span>
+      <time>${formatDate(post.date)}</time>
+    </a>`;
+}
+
+/** 文章卡片：封面图 + 标题 + 日期 */
+function articleCard(post, fallbackCover) {
+  const cover = post.cover || fallbackCover || '';
+  return `
+    <li class="home-column-item">
+      <a class="home-article" href="#/post/${encodeURIComponent(post.id)}">
+        <span class="home-article-cover">
+          ${cover ? `<img src="${escapeHtml(cover)}" alt="" loading="lazy">` : ''}
+        </span>
+        <span class="home-article-body">
+          <span class="home-article-title">${escapeHtml(pick(post, 'title', 'titleEn'))}</span>
+          <time>${formatDate(post.date)}</time>
+        </span>
+      </a>
+    </li>`;
+}
+
+/**
+ * 自绘滚动条：隐藏原生滚动条，用轨道 + 滑块实现横向/纵向滚动
+ */
+export function initCustomScroll(element, axis) {
+  const vertical = axis === 'y';
+  const track = document.createElement('div');
+  track.className = `custom-scroll-track custom-scroll-track-${axis}`;
+  const thumb = document.createElement('span');
+  thumb.className = 'custom-scroll-thumb';
+  track.appendChild(thumb);
+  element.parentElement.appendChild(track);
+  element.classList.add('custom-scroll-hidden');
+
+  const metrics = () => {
+    const viewport = vertical ? element.clientHeight : element.clientWidth;
+    const total = vertical ? element.scrollHeight : element.scrollWidth;
+    const trackSize = vertical ? track.clientHeight : track.clientWidth;
+    const maxScroll = Math.max(0, total - viewport);
+    const thumbSize = trackSize > 0 && total > 0
+      ? Math.max(24, Math.round(trackSize * viewport / total))
+      : 24;
+    const maxOffset = Math.max(0, trackSize - thumbSize);
+    return { viewport, total, trackSize, maxScroll, thumbSize, maxOffset };
+  };
+
+  const update = () => {
+    const m = metrics();
+    if (m.maxScroll <= 1 || m.trackSize <= 0) {
+      track.style.display = 'none';
+      return;
+    }
+    track.style.display = '';
+    const offset = Math.round(m.maxOffset * (vertical ? element.scrollTop : element.scrollLeft) / m.maxScroll);
+    if (vertical) {
+      thumb.style.height = `${m.thumbSize}px`;
+      thumb.style.top = `${offset}px`;
+    } else {
+      thumb.style.width = `${m.thumbSize}px`;
+      thumb.style.left = `${offset}px`;
+    }
+  };
+
+  element.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  element._updateCustomScroll = update;
+  update();
+
+  let dragging = false;
+  let startPointer = 0;
+  let startScroll = 0;
+
+  thumb.addEventListener('pointerdown', (event) => {
+    dragging = true;
+    startPointer = vertical ? event.clientY : event.clientX;
+    startScroll = vertical ? element.scrollTop : element.scrollLeft;
+    thumb.classList.add('dragging');
+    thumb.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+  thumb.addEventListener('pointermove', (event) => {
+    if (!dragging) return;
+    const m = metrics();
+    if (m.maxOffset <= 0) return;
+    const delta = (vertical ? event.clientY : event.clientX) - startPointer;
+    const scroll = startScroll + delta * m.maxScroll / m.maxOffset;
+    if (vertical) element.scrollTop = scroll;
+    else element.scrollLeft = scroll;
+  });
+  const stopDrag = () => {
+    dragging = false;
+    thumb.classList.remove('dragging');
+  };
+  thumb.addEventListener('pointerup', stopDrag);
+  thumb.addEventListener('pointercancel', stopDrag);
+
+  track.addEventListener('pointerdown', (event) => {
+    if (event.target === thumb) return;
+    const m = metrics();
+    if (m.maxScroll <= 0) return;
+    const rect = track.getBoundingClientRect();
+    const ratio = vertical
+      ? (event.clientY - rect.top) / rect.height
+      : (event.clientX - rect.left) / rect.width;
+    const scroll = Math.max(0, Math.min(1, ratio)) * m.maxScroll;
+    if (vertical) element.scrollTop = scroll;
+    else element.scrollLeft = scroll;
+  });
+
+  return update;
+}
 
 export function renderHome(params, path) {
   const site = store.site;
+  const posts = store.posts;
+  const fallbackCover = posts[0]?.cover || '';
 
-  // 页码
-  let page = 1;
-  const pageMatch = path.match(/\/page\/(\d+)/);
-  if (pageMatch) page = Math.max(1, parseInt(pageMatch[1], 10));
-  const all = store.posts;
-  const totalPages = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
-  page = Math.min(page, totalPages);
-  const visible = all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  // 按索引中的分类顺序排列，未归入任何分类的文章放到最后
+  const sections = store.categoryStats().map((cat) => ({
+    category: cat,
+    posts: store.getPostsByCategory(cat.name)
+  })).filter((section) => section.posts.length > 0);
 
-  // 分类卡片
-  const stats = store.categoryStats();
-  const categoryHtml = stats.map((cat) => `
-    <a class="home-category" href="#/category/${encodeURIComponent(cat.name)}">
-      <span class="home-category-icon">${icon(cat.icon || 'folder', 22)}</span>
-      <span class="home-category-body">
-        <strong>${escapeHtml(pick(cat, 'name', 'nameEn'))}</strong>
-        <small>${cat.count} ${t('label.articles')}</small>
-      </span>
-      ${icon('arrow-right', 16)}
-    </a>`).join('');
+  const categorized = new Set(sections.flatMap((section) => section.posts.map((post) => post.id)));
+  const uncategorized = posts.filter((post) => !categorized.has(post.id));
+  if (uncategorized.length) {
+    sections.push({ category: FALLBACK_CATEGORY, posts: uncategorized });
+  }
 
-  // 文章卡片（全框图 + 文字在上方）
-  const postCards = visible.map((post) => {
-    const image = post.cover || cover;
-    const group = store.getGroupOfCategory((post.categories || [])[0]);
-    return `
-      <a class="home-post" href="#/post/${encodeURIComponent(post.id)}">
-        <div class="home-post-text">
-          <div class="home-post-meta">
-            <span class="home-post-cat">${escapeHtml(pick(group || {}, 'name', 'nameEn') || pick((post.categories || [])[0] ? { name: post.categories[0] } : {}, 'name', 'nameEn'))}</span>
-            <time>${escapeHtml(post.date)}</time>
-          </div>
-          <h3>${escapeHtml(pick(post, 'title', 'titleEn'))}</h3>
-          <p>${escapeHtml(pick(post, 'summary', 'summaryEn') || '')}</p>
-          <span class="home-post-more">${t('action.readMore')} ${icon('arrow-right', 15)}</span>
-        </div>
-        <div class="home-post-cover">
-          <img src="${escapeHtml(image)}" alt="${escapeHtml(pick(post, 'title', 'titleEn'))}">
-        </div>
-      </a>`;
-  }).join('');
+  sections.forEach((section) => {
+    section.posts.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  });
 
-  const pageNav = totalPages > 1
-    ? `<nav class="pagination" aria-label="${t('label.pagination')}">
-        ${page > 1 ? `<a class="page-link" href="#/${page - 1 === 1 ? '' : 'page/' + (page - 1)}">${icon('arrow-left', 15)}</a>` : ''}
-        ${Array.from({ length: totalPages }, (_, idx) => idx + 1).map((n) =>
-          `<a class="page-link${n === page ? ' active' : ''}" href="#/${n === 1 ? '' : 'page/' + n}">${n}</a>`
-        ).join('')}
-        ${page < totalPages ? `<a class="page-link" href="#/page/${page + 1}">${icon('arrow-right', 15)}</a>` : ''}
-      </nav>`
-    : '';
+  const columnsHtml = sections.map(({ category, posts: list }) => `
+    <section class="home-column">
+      <header class="home-column-head">
+        <h2><a href="#/category/${encodeURIComponent(category.name)}">${escapeHtml(pick(category, 'name', 'nameEn'))}</a></h2>
+        <span class="home-column-count">${list.length}</span>
+      </header>
+      <div class="home-column-list-wrap">
+        <ul class="home-column-list">
+          ${list.map((post) => articleCard(post, fallbackCover)).join('')}
+        </ul>
+      </div>
+    </section>`).join('');
 
-  // 统计：文章数、分类数、更新天数
-  const postCount = all.length;
-  const catCount = store.categoryStats().filter((c) => c.count > 0).length;
-  const dates = all.map((p) => p.date).filter(Boolean).map((d) => new Date(d).getTime()).sort((a, b) => a - b);
-  const daySpan = dates.length > 1
-    ? Math.max(1, Math.round((dates[dates.length - 1] - dates[0]) / 86400000) + 1)
-    : 1;
+  const labels = {
+    first: { label: '最新发布', labelEn: 'Latest' },
+    second: { label: '近期发布', labelEn: 'Recent' },
+    third: { label: '更早发布', labelEn: 'Earlier' }
+  };
+  const text = {
+    search: { label: '搜索', labelEn: 'Search' },
+    all: { label: '全部', labelEn: 'All' },
+    category: { label: '分类', labelEn: 'Category' },
+    tag: { label: '标签', labelEn: 'Tag' },
+    from: { label: '起始日期', labelEn: 'From' },
+    to: { label: '结束日期', labelEn: 'To' },
+    categories: { label: '分类文章', labelEn: 'Posts by Category' },
+    articles: { label: '篇文章', labelEn: 'posts' },
+    hint: { label: '输入关键词或选择筛选条件', labelEn: 'Enter a keyword or choose filters' },
+    noResult: { label: '没有找到相关内容', labelEn: 'No results found' },
+    viewAll: { label: '查看全部结果', labelEn: 'View all results' },
+    empty: { label: '这里还没有文章', labelEn: 'No posts here yet' }
+  };
+  const tr = (item) => escapeHtml(pick(item, 'label', 'labelEn'));
 
-  // 最新文章（按日期第一条）
-  const latest = all[0];
-  const latestHtml = latest ? `
-    <a class="hero-latest" href="#/post/${encodeURIComponent(latest.id)}">
-      <span class="hero-latest-badge">${t('hero.latestLabel')}</span>
-      <span class="hero-latest-title">${escapeHtml(pick(latest, 'title', 'titleEn'))}</span>
-      <span class="hero-latest-date">${escapeHtml(latest.date)}</span>
-      ${icon('arrow-right', 15)}
-    </a>` : '';
+  const categoryOptions = [
+    `<option value="">${tr(text.all)}</option>`,
+    ...store.categoryStats().map((cat) => `<option value="${escapeHtml(cat.name)}">${escapeHtml(pick(cat, 'name', 'nameEn'))}</option>`)
+  ].join('');
+  const tagOptions = [
+    `<option value="">${tr(text.all)}</option>`,
+    ...store.tagStats().map((tag) => `<option value="${escapeHtml(tag.name)}">${escapeHtml(pick(tag, 'name', 'nameEn'))}</option>`)
+  ].join('');
 
   setMain(`
-    <section class="home-hero">
-      <div class="home-hero-decor" aria-hidden="true">
-        <span class="home-hero-ring home-hero-ring-1"></span>
-        <span class="home-hero-ring home-hero-ring-2"></span>
-        <span class="home-hero-dot"></span>
-      </div>
-      <div class="home-hero-content">
-        <div class="hero-eyebrow">${escapeHtml(site?.hero?.eyebrow || '')}</div>
-        <div class="hero-stats">
-          <div class="hero-stat"><strong>${postCount}</strong><span>${t('hero.stat.posts')}</span></div>
-          <div class="hero-stat"><strong>${catCount}</strong><span>${t('hero.stat.categories')}</span></div>
-          <div class="hero-stat"><strong>${daySpan}</strong><span>${t('hero.stat.days')}</span></div>
+    <header class="home-intro">
+      <p class="home-kicker">${escapeHtml(pick(site || {}, 'subtitle', 'subtitleEn'))}</p>
+      <h1>${escapeHtml(site?.brand || 'KZ.')}</h1>
+    </header>
+
+    <section class="home-release" aria-label="${tr(labels.first)}">
+      ${releaseCard(posts[2], labels.third, 'third')}
+      ${releaseCard(posts[0], labels.first, 'first')}
+      ${releaseCard(posts[1], labels.second, 'second')}
+    </section>
+
+    <section class="home-columns-wrap">
+      <div class="home-columns-head">
+        <strong>${tr(text.categories)}</strong>
+        <div class="home-columns-actions">
+          <span>${posts.length} ${tr(text.articles)}</span>
+          <button type="button" class="home-search-open" id="home-search-open">${icon('search', 16)}${tr(text.search)}</button>
         </div>
-        ${latestHtml}
+      </div>
+      <div class="home-columns-scroll-wrap">
+        <div class="home-columns-scroll">
+          <div class="home-columns">
+            ${columnsHtml || `<p class="home-empty">${tr(text.empty)}</p>`}
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="home-categories">
-      <div class="section-label">${icon('grid', 16)}${t('label.categoriesWidget')} <a href="#/categories" class="section-more">${t('action.viewGroup')} ${icon('arrow-right', 14)}</a></div>
-      <div class="home-category-grid">${categoryHtml}</div>
-    </section>
-
-    <section class="home-posts">
-      <div class="section-label">${icon('clock', 16)}${pick({ label: '最新文章', labelEn: 'Latest Posts' }, 'label', 'labelEn')} <span class="section-count">${all.length} ${t('label.articles')}</span></div>
-      <div class="home-post-grid">${postCards}</div>
-      ${pageNav}
-    </section>
+    <div class="home-search-modal" id="home-search-modal" hidden>
+      <div class="home-search-backdrop" data-close-search></div>
+      <div class="home-search-dialog" role="dialog" aria-modal="true" aria-label="${tr(text.search)}">
+        <header class="home-search-dialog-head">
+          <strong>${tr(text.search)}</strong>
+          <button type="button" class="home-search-close" data-close-search aria-label="关闭">×</button>
+        </header>
+        <div class="home-search-dialog-body">
+          <div class="home-search-field">
+            ${icon('search', 18)}
+            <input id="home-modal-input" type="search" placeholder="${tr(text.hint)}" autocomplete="off">
+          </div>
+          <div class="home-search-filters">
+            <label>${tr(text.category)}<select id="home-modal-category">${categoryOptions}</select></label>
+            <label>${tr(text.tag)}<select id="home-modal-tag">${tagOptions}</select></label>
+            <label>${tr(text.from)}<input type="date" id="home-modal-from"></label>
+            <label>${tr(text.to)}<input type="date" id="home-modal-to"></label>
+          </div>
+          <div class="home-search-dropdown-wrap">
+            <div class="home-search-dropdown" id="home-search-dropdown"></div>
+          </div>
+          <div class="home-search-dialog-foot">
+            <span>${tr(text.hint)}</span>
+            <button type="button" id="home-modal-submit">${tr(text.viewAll)}</button>
+          </div>
+        </div>
+      </div>
+    </div>
   `);
+
+  const $ = (selector) => document.querySelector(selector);
+  const modal = $('#home-search-modal');
+  const input = $('#home-modal-input');
+  const dropdown = $('#home-search-dropdown');
+
+  // 自绘滚动条
+  initCustomScroll($('.home-columns-scroll'), 'x');
+  document.querySelectorAll('.home-column-list').forEach((list) => initCustomScroll(list, 'y'));
+  initCustomScroll(dropdown, 'y');
+
+  const modalFilters = () => ({
+    category: $('#home-modal-category').value,
+    tag: $('#home-modal-tag').value,
+    from: isoDate($('#home-modal-from').value),
+    to: isoDate($('#home-modal-to').value)
+  });
+  const matchesFilters = (post, filters) => {
+    const date = isoDate(post.date);
+    if (filters.category && !(post.categories || []).includes(filters.category)) return false;
+    if (filters.tag && !(post.tags || []).includes(filters.tag)) return false;
+    if (filters.from && (!date || date < filters.from)) return false;
+    if (filters.to && (!date || date > filters.to)) return false;
+    return true;
+  };
+
+  const renderDropdown = async () => {
+    const q = input.value.trim();
+    const filters = modalFilters();
+    const hasAny = q || filters.category || filters.tag || filters.from || filters.to;
+    if (!hasAny) {
+      dropdown.innerHTML = `<div class="home-search-hint">${tr(text.hint)}</div>`;
+      dropdown._updateCustomScroll?.();
+      return;
+    }
+    let list;
+    if (q) list = await search(q);
+    else list = store.posts.map((post) => ({ post, snippet: post.summary || '' }));
+    list = list.filter(({ post }) => matchesFilters(post, filters)).slice(0, 8);
+    if (!list.length) {
+      dropdown.innerHTML = `<div class="home-search-hint">${tr(text.noResult)}</div>`;
+      dropdown._updateCustomScroll?.();
+      return;
+    }
+    dropdown.innerHTML = list.map(({ post }) => {
+      const cat = (post.categories || [])[0]
+        ? store.categories.find((item) => item.name === post.categories[0]) || { name: post.categories[0] }
+        : FALLBACK_CATEGORY;
+      return `
+        <button type="button" class="home-search-option" data-id="${escapeHtml(post.id)}">
+          <span class="home-search-option-title">${escapeHtml(pick(post, 'title', 'titleEn'))}</span>
+          <span class="home-search-option-meta">${formatDate(post.date)} · ${escapeHtml(pick(cat, 'name', 'nameEn'))}</span>
+        </button>`;
+    }).join('');
+    dropdown._updateCustomScroll?.();
+  };
+
+  const closeModal = () => {
+    modal.hidden = true;
+    document.removeEventListener('keydown', onModalKeydown);
+  };
+  const onModalKeydown = (event) => {
+    if (event.key === 'Escape') closeModal();
+  };
+  const openModal = () => {
+    modal.hidden = false;
+    document.addEventListener('keydown', onModalKeydown);
+    setTimeout(() => input.focus(), 0);
+    renderDropdown();
+  };
+
+  $('#home-search-open').addEventListener('click', openModal);
+  modal.querySelectorAll('[data-close-search]').forEach((element) => {
+    element.addEventListener('click', closeModal);
+  });
+  input.addEventListener('input', debounce(renderDropdown, 200));
+  ['#home-modal-category', '#home-modal-tag', '#home-modal-from', '#home-modal-to']
+    .forEach((selector) => $(selector).addEventListener('change', renderDropdown));
+  dropdown.addEventListener('click', (event) => {
+    const option = event.target.closest('.home-search-option');
+    if (!option) return;
+    closeModal();
+    router.navigate(`/post/${encodeURIComponent(option.dataset.id)}`);
+  });
+  $('#home-modal-submit').addEventListener('click', () => {
+    const query = new URLSearchParams();
+    const q = input.value.trim();
+    const filters = modalFilters();
+    if (q) query.set('q', q);
+    if (filters.category) query.set('category', filters.category);
+    if (filters.tag) query.set('tag', filters.tag);
+    if (filters.from) query.set('from', filters.from);
+    if (filters.to) query.set('to', filters.to);
+    const queryString = query.toString();
+    closeModal();
+    router.navigate(`/search${queryString ? `?${queryString}` : ''}`);
+  });
 }

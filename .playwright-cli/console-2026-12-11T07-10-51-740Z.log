@@ -1,0 +1,2 @@
+[    2584ms] [INFO] %c[KZ. 手记] 开发者接口已就绪 color:#c2410c;font-weight:bold 
+__kz.device.list() 查看档位 · __forceDevice("phone") 强制预览 · __clearDevice() 恢复 @ http://localhost:8765/js/core/device.js:81

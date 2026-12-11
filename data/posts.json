@@ -30,14 +30,14 @@
       "summaryEn": "All posts from the old blog have been migrated, dated December 5, 2026. This post also introduces the new static site with bilingual reading, floating dock, four themes and five device tiers."
     },
     {
-      "id": "harry-potter-preview",
-      "title": "面对AI，我们该咋么办",
-      "date": "2026-12-6",
-      "updated": "2026-12-6",
+      "id": "aiuse",
+      "title": "和 AI 在 2023 相见年，我认为每个人必须会用",
+      "date": "2026-12-5",
+      "updated": "2026-12-5",
       "type": "md",
       "file": "content/posts/ch/aiuse.md",
-      "fileEn": "content/posts/ch/aiuse.md",
-      "summary": "你是否面对AI感到迷茫，如何改变呢，这是一种非常重要的能力",
+      "fileEn": "content/posts/en/aiuseen.md",
+      "summary": "关于 AI 的个人观察：为什么要用 AI、它能做什么、网页版 AI 的隐私问题、本地部署的重要性，以及如何真正掌握 AI。",
       "keywords": [
         "AI",
         "DeepSeek",
@@ -49,13 +49,13 @@
       ],
       "tags": [
         "随笔",
-        "开发",
-        "AI"
+        "AI",
+        "技术思考"
       ],
       "featured": false,
-      "cover": "./assets/covers/harry-potter-preview.webp",
-      "titleEn": "暂时没有国际版",
-      "summaryEn": "暂时没有国际版"
+      "cover": "./assets/covers/aiuse.webp",
+      "titleEn": "Meeting AI in 2023 — I Think Everyone Must Know How to Use It",
+      "summaryEn": "Personal observations on AI: why use it, what it can do, privacy issues with web AI, the importance of local deployment, and how to truly master it."
     },
     {
       "id": "harry-potter-preview",
@@ -117,9 +117,9 @@
         "电动机控制"
       ],
       "featured": false,
-      "cover": "./assets/covers/class1-7.webp",
-      "titleEn": "Self-Locking Control of butten",
-      "summaryEn": "The master lessons of learning PLC",
+      "cover": "./assets/covers/class1-8.webp",
+      "titleEn": "Contactor-Interlocked Forward/Reverse Control Circuit",
+      "summaryEn": "A complete guide to contactor-interlocked forward/reverse motor control circuits: why interlocking is essential, circuit structure, wiring and typical faults.",
       "keywordsEn": [
         "Push button",
         "Jog",

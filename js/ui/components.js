@@ -148,9 +148,9 @@ export function sidebarRecent() {
     </div>`;
 }
 
-/** 完整侧边栏 */
+/** 完整侧边栏：已按用户要求移除 */
 export function sidebar() {
-  return `<aside class="sidebar">${sidebarAbout()}${sidebarCategories()}${sidebarTags()}${sidebarRecent()}</aside>`;
+  return '';
 }
 
 /** 媒体播放器（视频/音乐） */

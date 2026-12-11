@@ -26,18 +26,18 @@
 }
 
 :root {
-  --bg: #faf9f6;
-  --bg-soft: #f3f1ea;
+  --bg: #ffffff;
+  --bg-soft: #f4f4f4;
   --surface: #ffffff;
-  --surface-2: #f7f6f1;
-  --border: #e7e4da;
-  --border-strong: #d8d3c4;
-  --text: #24231f;
-  --text-soft: #5c5950;
-  --text-mute: #918d80;
-  --accent: #c2410c;
-  --accent-soft: #fdeee5;
-  --accent-hover: #a33408;
+  --surface-2: #f7f7f7;
+  --border: #d8d8d8;
+  --border-strong: #bdbdbd;
+  --text: #1a1a1a;
+  --text-soft: #555555;
+  --text-mute: #8a8a8a;
+  --accent: #666666;
+  --accent-soft: #ededed;
+  --accent-hover: #444444;
   --accent-contrast: #ffffff;
   --shadow-sm: none;
   --shadow-md: none;
@@ -54,38 +54,38 @@
 }
 
 [data-theme="dark"] {
-  --bg: #161614;
-  --bg-soft: #1c1c19;
-  --surface: #20201d;
-  --surface-2: #262622;
-  --border: #33332e;
-  --border-strong: #45453e;
-  --text: #ece9e1;
-  --text-soft: #b5b1a6;
-  --text-mute: #7d7a70;
-  --accent: #fb923c;
-  --accent-soft: #3a2617;
-  --accent-hover: #fdba74;
-  --accent-contrast: #1a1206;
+  --bg: #111111;
+  --bg-soft: #181818;
+  --surface: #1d1d1d;
+  --surface-2: #242424;
+  --border: #333333;
+  --border-strong: #555555;
+  --text: #eeeeee;
+  --text-soft: #bbbbbb;
+  --text-mute: #888888;
+  --accent: #aaaaaa;
+  --accent-soft: #2a2a2a;
+  --accent-hover: #cccccc;
+  --accent-contrast: #111111;
   --shadow-sm: none;
   --shadow-md: none;
   --shadow-lg: none;
 }
 
 [data-theme="sepia"] {
-  --bg: #f5ecd9;
-  --bg-soft: #eee1c7;
-  --surface: #fbf5e6;
-  --surface-2: #f3e8d0;
-  --border: #ddceb0;
-  --border-strong: #c9b691;
-  --text: #3b3021;
-  --text-soft: #6b5b42;
-  --text-mute: #948268;
-  --accent: #9a3412;
-  --accent-soft: #f0dcc0;
-  --accent-hover: #7c2d12;
-  --accent-contrast: #fffaf0;
+  --bg: #f2f2f2;
+  --bg-soft: #e9e9e9;
+  --surface: #fafafa;
+  --surface-2: #f0f0f0;
+  --border: #cccccc;
+  --border-strong: #bbbbbb;
+  --text: #222222;
+  --text-soft: #555555;
+  --text-mute: #888888;
+  --accent: #777777;
+  --accent-soft: #e0e0e0;
+  --accent-hover: #555555;
+  --accent-contrast: #ffffff;
   --shadow-sm: none;
   --shadow-md: none;
   --shadow-lg: none;
@@ -275,8 +275,9 @@ a.chip:hover {
 .breadcrumb .icon { opacity: 0.5; }
 
 .error-note {
-  color: #dc2626;
+  color: var(--text-soft);
   padding: 16px;
-  background: rgba(220, 38, 38, 0.08);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }

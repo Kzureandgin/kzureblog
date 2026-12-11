@@ -223,7 +223,7 @@
   margin: 0 0 28px;
   border-radius: var(--radius);
   overflow: hidden;
-  background: #000;
+  background: var(--surface-2);
 }
 .media-player video {
   width: 100%;

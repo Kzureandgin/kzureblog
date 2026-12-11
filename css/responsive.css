@@ -833,3 +833,36 @@ html[data-device="watch"] .dock-grip {
 .theme-option.active .theme-option-check {
   opacity: 1;
 }
+
+/* ---------- 全站扁平化：去掉悬浮位移与缩放，统一灰阶工具条观感 ---------- */
+.tax-card:hover,
+.link-card:hover,
+.site-card:hover,
+.related-card:hover,
+.search-result:hover,
+a.post-nav-item:hover,
+.post-card:hover,
+.featured-card:hover,
+.footer-social a:hover,
+.home-search-open:hover,
+.home-search-dialog-foot button:hover {
+  transform: none;
+}
+.featured-card:hover::before { transform: none; }
+
+/* 侧边栏移除后内容区占满整行 */
+.content-layout,
+html[data-device] .content-layout {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/* SVG 图标统一透明背景，全站一致 */
+.page-header-icon,
+.cat-column-icon,
+.home-category-icon,
+.category-group-icon,
+.tax-card-icon {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
