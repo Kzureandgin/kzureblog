@@ -4,7 +4,7 @@
  */
 
 import { store } from '../core/store.js';
-import { escapeHtml, debounce } from '../core/utils.js';
+import { escapeHtml, debounce, sortByDateDesc } from '../core/utils.js';
 import { icon } from '../core/icons.js';
 import { pick } from '../core/i18n.js';
 import { router } from '../core/router.js';
@@ -61,22 +61,32 @@ function articleCard(post, fallbackCover) {
 }
 
 /**
- * 自绘滚动条：隐藏原生滚动条，用轨道 + 滑块实现横向/纵向滚动
+ * 自绘滚动条：隐藏原生滚动条，用轨道 + 滑块实现横向/纵向滚动。
+ * options.both 仅在横向滚动时生效，会在容器上下各放一条轨道并同步。
  */
-export function initCustomScroll(element, axis) {
+export function initCustomScroll(element, axis, options = {}) {
   const vertical = axis === 'y';
-  const track = document.createElement('div');
-  track.className = `custom-scroll-track custom-scroll-track-${axis}`;
-  const thumb = document.createElement('span');
-  thumb.className = 'custom-scroll-thumb';
-  track.appendChild(thumb);
-  element.parentElement.appendChild(track);
+  const both = !vertical && options.both === true;
+  const host = element.parentElement;
+  const tracks = [];
+
+  const addTrack = (position) => {
+    const track = document.createElement('div');
+    track.className = `custom-scroll-track custom-scroll-track-${axis}${position ? ` custom-scroll-track-${axis}-${position}` : ''}`;
+    const thumb = document.createElement('span');
+    thumb.className = 'custom-scroll-thumb';
+    track.appendChild(thumb);
+    host.appendChild(track);
+    tracks.push({ track, thumb });
+  };
+  addTrack();
+  if (both) addTrack('top');
   element.classList.add('custom-scroll-hidden');
 
   const metrics = () => {
     const viewport = vertical ? element.clientHeight : element.clientWidth;
     const total = vertical ? element.scrollHeight : element.scrollWidth;
-    const trackSize = vertical ? track.clientHeight : track.clientWidth;
+    const trackSize = vertical ? tracks[0].track.clientHeight : tracks[0].track.clientWidth;
     const maxScroll = Math.max(0, total - viewport);
     const thumbSize = trackSize > 0 && total > 0
       ? Math.max(24, Math.round(trackSize * viewport / total))
@@ -87,19 +97,24 @@ export function initCustomScroll(element, axis) {
 
   const update = () => {
     const m = metrics();
-    if (m.maxScroll <= 1 || m.trackSize <= 0) {
-      track.style.display = 'none';
-      return;
-    }
-    track.style.display = '';
-    const offset = Math.round(m.maxOffset * (vertical ? element.scrollTop : element.scrollLeft) / m.maxScroll);
-    if (vertical) {
-      thumb.style.height = `${m.thumbSize}px`;
-      thumb.style.top = `${offset}px`;
-    } else {
-      thumb.style.width = `${m.thumbSize}px`;
-      thumb.style.left = `${offset}px`;
-    }
+    const hidden = m.maxScroll <= 1 || m.trackSize <= 0;
+    const offset = m.maxScroll > 0
+      ? Math.round(m.maxOffset * (vertical ? element.scrollTop : element.scrollLeft) / m.maxScroll)
+      : 0;
+    tracks.forEach(({ track, thumb }) => {
+      if (hidden) {
+        track.style.display = 'none';
+        return;
+      }
+      track.style.display = '';
+      if (vertical) {
+        thumb.style.height = `${m.thumbSize}px`;
+        thumb.style.top = `${offset}px`;
+      } else {
+        thumb.style.width = `${m.thumbSize}px`;
+        thumb.style.left = `${offset}px`;
+      }
+    });
   };
 
   element.addEventListener('scroll', update, { passive: true });
@@ -110,42 +125,48 @@ export function initCustomScroll(element, axis) {
   let dragging = false;
   let startPointer = 0;
   let startScroll = 0;
+  let activeThumb = null;
 
-  thumb.addEventListener('pointerdown', (event) => {
-    dragging = true;
-    startPointer = vertical ? event.clientY : event.clientX;
-    startScroll = vertical ? element.scrollTop : element.scrollLeft;
-    thumb.classList.add('dragging');
-    thumb.setPointerCapture(event.pointerId);
-    event.preventDefault();
-  });
-  thumb.addEventListener('pointermove', (event) => {
-    if (!dragging) return;
-    const m = metrics();
-    if (m.maxOffset <= 0) return;
-    const delta = (vertical ? event.clientY : event.clientX) - startPointer;
-    const scroll = startScroll + delta * m.maxScroll / m.maxOffset;
-    if (vertical) element.scrollTop = scroll;
-    else element.scrollLeft = scroll;
-  });
-  const stopDrag = () => {
-    dragging = false;
-    thumb.classList.remove('dragging');
-  };
-  thumb.addEventListener('pointerup', stopDrag);
-  thumb.addEventListener('pointercancel', stopDrag);
+  tracks.forEach(({ track, thumb }) => {
+    thumb.addEventListener('pointerdown', (event) => {
+      dragging = true;
+      activeThumb = thumb;
+      startPointer = vertical ? event.clientY : event.clientX;
+      startScroll = vertical ? element.scrollTop : element.scrollLeft;
+      thumb.classList.add('dragging');
+      thumb.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    });
+    thumb.addEventListener('pointermove', (event) => {
+      if (!dragging || activeThumb !== thumb) return;
+      const m = metrics();
+      if (m.maxOffset <= 0) return;
+      const delta = (vertical ? event.clientY : event.clientX) - startPointer;
+      const scroll = startScroll + delta * m.maxScroll / m.maxOffset;
+      if (vertical) element.scrollTop = scroll;
+      else element.scrollLeft = scroll;
+    });
+    const stopDrag = () => {
+      if (activeThumb !== thumb) return;
+      dragging = false;
+      activeThumb = null;
+      thumb.classList.remove('dragging');
+    };
+    thumb.addEventListener('pointerup', stopDrag);
+    thumb.addEventListener('pointercancel', stopDrag);
 
-  track.addEventListener('pointerdown', (event) => {
-    if (event.target === thumb) return;
-    const m = metrics();
-    if (m.maxScroll <= 0) return;
-    const rect = track.getBoundingClientRect();
-    const ratio = vertical
-      ? (event.clientY - rect.top) / rect.height
-      : (event.clientX - rect.left) / rect.width;
-    const scroll = Math.max(0, Math.min(1, ratio)) * m.maxScroll;
-    if (vertical) element.scrollTop = scroll;
-    else element.scrollLeft = scroll;
+    track.addEventListener('pointerdown', (event) => {
+      if (event.target === thumb) return;
+      const m = metrics();
+      if (m.maxScroll <= 0) return;
+      const rect = track.getBoundingClientRect();
+      const ratio = vertical
+        ? (event.clientY - rect.top) / rect.height
+        : (event.clientX - rect.left) / rect.width;
+      const scroll = Math.max(0, Math.min(1, ratio)) * m.maxScroll;
+      if (vertical) element.scrollTop = scroll;
+      else element.scrollLeft = scroll;
+    });
   });
 
   return update;
@@ -169,7 +190,7 @@ export function renderHome(params, path) {
   }
 
   sections.forEach((section) => {
-    section.posts.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    section.posts = sortByDateDesc(section.posts);
   });
 
   const columnsHtml = sections.map(({ category, posts: list }) => `
@@ -185,6 +206,8 @@ export function renderHome(params, path) {
       </div>
     </section>`).join('');
 
+  // 发布区取按日期倒序的前三篇，标签由日期顺序自动决定
+  const latest = sortByDateDesc(posts).slice(0, 3);
   const labels = {
     first: { label: '最新发布', labelEn: 'Latest' },
     second: { label: '近期发布', labelEn: 'Recent' },
@@ -222,9 +245,9 @@ export function renderHome(params, path) {
     </header>
 
     <section class="home-release" aria-label="${tr(labels.first)}">
-      ${releaseCard(posts[2], labels.third, 'third')}
-      ${releaseCard(posts[0], labels.first, 'first')}
-      ${releaseCard(posts[1], labels.second, 'second')}
+      ${releaseCard(latest[2], labels.third, 'third')}
+      ${releaseCard(latest[0], labels.first, 'first')}
+      ${releaseCard(latest[1], labels.second, 'second')}
     </section>
 
     <section class="home-columns-wrap">
@@ -280,7 +303,7 @@ export function renderHome(params, path) {
   const dropdown = $('#home-search-dropdown');
 
   // 自绘滚动条
-  initCustomScroll($('.home-columns-scroll'), 'x');
+  initCustomScroll($('.home-columns-scroll'), 'x', { both: true });
   document.querySelectorAll('.home-column-list').forEach((list) => initCustomScroll(list, 'y'));
   initCustomScroll(dropdown, 'y');
 

@@ -63,3 +63,4 @@ def make(pid, bg_path, zh, en, color):
 
 make('aiuse', bg_laptop, '和 AI 在 2023 相见年，我认为每个人必须会用', 'AI in 2023 — Why Everyone Must Know How to Use It', '#1a73e8')
 make('class1-8', bg_industrial, '接触器联锁正反转控制电路', 'Contactor-Interlocked Forward/Reverse Control', '#c2410c')
+make('class1-9', bg_industrial, '按钮接触器双重联锁正反转控制', 'Pushbutton & Contactor Double Interlock', '#c2410c')

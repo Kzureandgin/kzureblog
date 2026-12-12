@@ -4,7 +4,7 @@
 
 import { store } from '../core/store.js';
 import { icon } from '../core/icons.js';
-import { escapeHtml, formatDate } from '../core/utils.js';
+import { escapeHtml, formatDate, sortByDateDesc } from '../core/utils.js';
 import { t, pick } from '../core/i18n.js';
 import { setMain } from '../ui/layout.js';
 import { pageHeader } from '../ui/components.js';
@@ -30,7 +30,7 @@ export function renderCategories() {
 
   const columns = stats.map((cat) => {
     const group = groupOf(cat);
-    const posts = store.getPostsByCategory(cat.name).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const posts = sortByDateDesc(store.getPostsByCategory(cat.name));
     return `
       <section class="cat-column" data-group="${escapeHtml(group.slug || group.name)}">
         <header class="cat-column-head">

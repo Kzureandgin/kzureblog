@@ -67,9 +67,18 @@ export function groupBy(list, keyFn) {
   }, {});
 }
 
+/** 解析日期为可比较的时间戳；兼容 YYYY-M-D 这类未补零的写法 */
+export function dateToTime(value) {
+  if (!value) return 0;
+  const parts = String(value).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (parts) return new Date(Number(parts[1]), Number(parts[2]) - 1, Number(parts[3])).getTime();
+  const time = Date.parse(value);
+  return Number.isNaN(time) ? 0 : time;
+}
+
 /** 按日期倒序排序（可传自定义取日期函数） */
 export function sortByDateDesc(list, getDate = (x) => x.date) {
-  return [...(list || [])].sort((a, b) => String(getDate(b)).localeCompare(String(getDate(a))));
+  return [...(list || [])].sort((a, b) => dateToTime(getDate(b)) - dateToTime(getDate(a)));
 }
 
 /** 去除字符串首尾空白 */

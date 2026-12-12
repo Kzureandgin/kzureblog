@@ -1,6 +1,53 @@
 {
   "posts": [
     {
+      "id": "class1-9",
+      "title": "按钮、接触器双重联锁正反转控制线路",
+      "date": "2026-12-12",
+      "updated": "2026-12-12",
+      "type": "md",
+      "file": "content/posts/ch/class1-9.md",
+      "fileEn": "content/posts/en/class1-9en.md",
+      "summary": "工厂电气控制基础：用复合按钮常闭触点与接触器常闭辅助触点构成双重联锁，实现电动机正反转直接切换，含电路原理、接线自检、故障分析与自测题。",
+      "keywords": [
+        "按钮",
+        "复合按钮",
+        "正反转",
+        "联锁",
+        "自锁",
+        "接触器",
+        "控制电路",
+        "工厂电气",
+        "电动机控制",
+        "双重联锁"
+      ],
+      "categories": [
+        "工厂电气"
+      ],
+      "tags": [
+        "工厂电气",
+        "接触器",
+        "低压电器",
+        "电动机控制"
+      ],
+      "featured": false,
+      "cover": "./assets/covers/class1-9.webp",
+      "titleEn": "Pushbutton and Contactor Double-Interlock Forward/Reverse Control Circuit",
+      "summaryEn": "Factory electrical control: compound button NC contacts plus contactor NC auxiliaries form a double interlock for direct forward/reverse changeover, with circuit principles, wiring checks, fault analysis and self-tests.",
+      "keywordsEn": [
+        "Push button",
+        "Compound push button",
+        "Forward/reverse control",
+        "Interlocking",
+        "Self-locking",
+        "Contactor",
+        "Control circuit",
+        "Factory electrical",
+        "Motor control",
+        "Double interlocking"
+      ]
+    },
+    {
       "id": "notice-migration",
       "title": "公告：旧博客迁移完成，新博客正式启用",
       "date": "2026-12-5",

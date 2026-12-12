@@ -26,11 +26,26 @@ import { renderGuestbook } from './views/guestbook.js';
 import { renderBookmarks } from './views/bookmarks.js';
 import { renderSiteDetail } from './views/site-detail.js';
 import { renderSearch } from './views/search.js';
+import { renderRedirect } from './views/redirect.js';
 import { renderNotFound } from './views/notfound.js';
 
 /** 绑定全局交互事件 */
 function bindEvents() {
   document.addEventListener('click', (event) => {
+    // 站外链接统一进入确认页（新标签/带修饰键点击保持原生行为）
+    const link = event.target.closest('a[href]');
+    if (link && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey
+      && !link.hasAttribute('data-no-confirm')) {
+      const href = link.getAttribute('href') || '';
+      if (/^https?:\/\//i.test(href)) {
+        event.preventDefault();
+        const from = window.location.hash || '#/';
+        const query = new URLSearchParams({ url: href, from });
+        router.navigate(`/go?${query.toString()}`);
+        return;
+      }
+    }
+
     // 悬浮功能坞：语言 / 搜索 / 主题 / 返回顶部
     const langBtn = event.target.closest('#dock-lang, #lang-toggle');
     if (langBtn) {
@@ -132,7 +147,8 @@ function applySeo(path) {
     '/about': ['关于', `关于 ${site.name || '本站'} 与这个博客的故事`],
     '/guestbook': ['留言板', '留下你的想法，一起交流'],
     '/bookmarks': ['网站收藏', '日常喜欢用的网站与工具'],
-    '/search': ['搜索', '在全部文章中搜索关键词']
+    '/search': ['搜索', '在全部文章中搜索关键词'],
+    '/go': ['外部链接', '即将跳转到外部网站']
   };
 
   if (routes[clean]) {
@@ -219,6 +235,7 @@ async function boot() {
       .on('/bookmarks', renderBookmarks)
       .on('/site/:source/:id', renderSiteDetail)
       .on('/search', renderSearch)
+      .on('/go', renderRedirect)
       .fallback(renderNotFound);
 
     router.beforeRender = () => {

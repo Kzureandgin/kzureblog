@@ -59,6 +59,10 @@
     "class1-8": {
       "titleEn": "Contactor-Interlocked Forward/Reverse Control Circuit",
       "summaryEn": "A complete guide to contactor-interlocked forward/reverse motor control circuits: why interlocking is essential, circuit structure, wiring and typical faults."
+    },
+    "class1-9": {
+      "titleEn": "Pushbutton and Contactor Double-Interlock Forward/Reverse Control Circuit",
+      "summaryEn": "Factory electrical control: compound button NC contacts plus contactor NC auxiliaries form a double interlock for direct forward/reverse changeover, with circuit principles, wiring checks, fault analysis and self-tests."
     }
   },
   "keywords": {
@@ -153,6 +157,12 @@
     "常开": "Normally open",
     "常闭": "Normally closed",
     "控制电路": "Control circuit",
-    "主令电器": "Master switch"
+    "主令电器": "Master switch",
+    "复合按钮": "Compound push button",
+    "正反转": "Forward/reverse control",
+    "联锁": "Interlocking",
+    "工厂电气": "Factory electrical",
+    "电动机控制": "Motor control",
+    "双重联锁": "Double interlocking"
   }
 }
