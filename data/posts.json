@@ -225,6 +225,52 @@
       ]
     },
     {
+      "id": "class2-4",
+      "title": "放大器的反馈：概念、类型判断与典型应用",
+      "date": "2026-12-13",
+      "updated": "2026-12-13",
+      "type": "md",
+      "file": "content/posts/ch/class2-4.md",
+      "fileEn": "content/posts/en/class2-4en.md",
+      "summary": "放大器反馈入门：反馈的概念与闭环增益、负反馈对性能的改善、正/负与电压/电流、串联/并联的判断方法，含瞬时极性法示例、练习与四种组态应用。",
+      "keywords": [
+        "反馈",
+        "负反馈",
+        "正反馈",
+        "电压反馈",
+        "电流反馈",
+        "串联反馈",
+        "并联反馈",
+        "瞬时极性法",
+        "闭环增益",
+        "放大器"
+      ],
+      "categories": [
+        "电子技术"
+      ],
+      "tags": [
+        "电子技术",
+        "反馈",
+        "放大电路"
+      ],
+      "featured": false,
+      "cover": "./assets/covers/class2-4.webp",
+      "titleEn": "Feedback in Amplifiers: Concepts, Type Judgment and Applications",
+      "summaryEn": "A guide to amplifier feedback: closed-loop gain, how negative feedback improves performance, and how to judge positive/negative, voltage/current and series/shunt feedback, with examples, exercises and four topologies.",
+      "keywordsEn": [
+        "Feedback",
+        "Negative feedback",
+        "Positive feedback",
+        "Voltage feedback",
+        "Current feedback",
+        "Series feedback",
+        "Shunt feedback",
+        "Instantaneous polarity",
+        "Closed-loop gain",
+        "Amplifier"
+      ]
+    },
+    {
       "id": "class2-3",
       "title": "三极管的导通与截止：开关状态判断与电路分析",
       "date": "2026-12-5",

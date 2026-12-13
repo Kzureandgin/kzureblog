@@ -12,6 +12,7 @@ import { initSEO, seoHome, seoPost, seoPage } from './core/seo.js';
 import { initI18n, toggleLang, setLang, lang, pick } from './core/i18n.js';
 import { renderShell, rerenderCurrent } from './ui/layout.js';
 import { renderDocks, highlightDockNav } from './ui/dock.js';
+import { syncAnnotator, notifyDockRebuilt } from './ui/annotate.js';
 import { renderHome } from './views/home.js';
 import { renderPost } from './views/post.js';
 import { renderArchive } from './views/archive.js';
@@ -243,7 +244,9 @@ async function boot() {
     };
     router.afterRender = (path) => {
       highlightDockNav(path);
+      notifyDockRebuilt();
       applySeo(path);
+      syncAnnotator(path);
     };
 
     bindEvents();

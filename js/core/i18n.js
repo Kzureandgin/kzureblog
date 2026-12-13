@@ -147,7 +147,22 @@ const DICT = {
     'translate.title': '翻译此页',
     'translate.toEn': 'View in English',
     'translate.toZh': '查看中文',
-    'translate.note': '正文内容为原文，标题与摘要已切换语言。'
+    'translate.note': '正文内容为原文，标题与摘要已切换语言。',
+    'annotate.title': '文章批注',
+    'annotate.pen': '钢笔',
+    'annotate.eraser': '橡皮',
+    'annotate.highlighter': '荧光笔',
+    'annotate.line': '直线',
+    'annotate.dashed': '虚线',
+    'annotate.board': '下拉白板',
+    'annotate.pdf': '导出 PDF',
+    'annotate.clear': '清空批注',
+    'annotate.closeBoard': '收起白板',
+    'annotate.confirmClear': '确定清空本文的全部批注吗？',
+    'annotate.cleared': '批注已清空',
+    'annotate.exporting': '正在准备 PDF…',
+    'annotate.drag': '拖动批注栏；靠近任务栏可自动合并',
+    'annotate.merged': '批注已合并到任务栏'
   },
   en: {
     'nav.posts': 'Posts',
@@ -288,7 +303,22 @@ const DICT = {
     'translate.title': 'Translate this page',
     'translate.toEn': 'View in English',
     'translate.toZh': '查看中文',
-    'translate.note': 'Article body is original; titles and summaries follow the selected language.'
+    'translate.note': 'Article body is original; titles and summaries follow the selected language.',
+    'annotate.title': 'Annotations',
+    'annotate.pen': 'Pen',
+    'annotate.eraser': 'Eraser',
+    'annotate.highlighter': 'Highlighter',
+    'annotate.line': 'Line',
+    'annotate.dashed': 'Dashed line',
+    'annotate.board': 'Drop-down whiteboard',
+    'annotate.pdf': 'Export PDF',
+    'annotate.clear': 'Clear annotations',
+    'annotate.closeBoard': 'Close whiteboard',
+    'annotate.confirmClear': 'Clear all annotations on this post?',
+    'annotate.cleared': 'Annotations cleared',
+    'annotate.exporting': 'Preparing PDF…',
+    'annotate.drag': 'Drag the toolbar; drop near the dock to merge',
+    'annotate.merged': 'Annotations merged into the dock'
   }
 };
 

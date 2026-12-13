@@ -19,10 +19,11 @@ function saved() {
     return {
       edge: EDGES.includes(data.edge) ? data.edge : 'top',
       navOffset: clamp(data.navOffset ?? 0.28),
-      toolOffset: clamp(data.toolOffset ?? 0.62)
+      toolOffset: clamp(data.toolOffset ?? 0.62),
+      hOffset: clamp(data.hOffset ?? 0.5) // 横排坞的水平吸附位置 0~1
     };
   } catch (_) {
-    return { edge: 'top', navOffset: 0.28, toolOffset: 0.62 };
+    return { edge: 'top', navOffset: 0.28, toolOffset: 0.62, hOffset: 0.5 };
   }
 }
 
@@ -34,6 +35,48 @@ function persist(state) {
 
 function clamp(v) {
   return Math.max(0.08, Math.min(0.92, v));
+}
+
+const EDGE_MARGIN = 12;
+
+/** 竖排坞可用的垂直范围（像素），保证完整可见 */
+function verticalRange(height) {
+  const min = EDGE_MARGIN;
+  const max = Math.max(min, window.innerHeight - height - EDGE_MARGIN);
+  return { min, max };
+}
+
+/** offset(0~1) 映射为不会超出屏幕的顶部像素 */
+function offsetToTop(height, offset) {
+  const { min, max } = verticalRange(height);
+  return min + clamp(offset) * (max - min);
+}
+
+/** 顶部像素反算回 offset(0~1) */
+function topToOffset(height, top) {
+  const { min, max } = verticalRange(height);
+  if (max <= min) return 0;
+  return clamp((top - min) / (max - min));
+}
+
+/** 横排坞可用的水平范围（像素），保证完整可见 */
+function horizontalRange(width) {
+  const min = EDGE_MARGIN;
+  const max = Math.max(min, window.innerWidth - width - EDGE_MARGIN);
+  return { min, max };
+}
+
+/** offset(0~1) 映射为不越界的左侧像素 */
+function offsetToLeft(width, offset) {
+  const { min, max } = horizontalRange(width);
+  return min + clamp(offset) * (max - min);
+}
+
+/** 左侧像素反算 offset(0~1) */
+function leftToOffset(width, left) {
+  const { min, max } = horizontalRange(width);
+  if (max <= min) return 0.5;
+  return clamp((left - min) / (max - min));
 }
 
 function escape(s) {
@@ -49,7 +92,7 @@ function navItems(iconOnly) {
     const label = escape(item.i18n ? t(item.i18n) : pick(item, 'label', 'labelEn'));
     return `
       <a class="dock-nav-link${iconOnly ? ' icon-only' : ''}" href="#${item.route}" data-route="${item.route}" title="${label}">
-        <span class="dock-nav-icon">${icon(item.icon, 18)}</span>
+        <span class="dock-nav-icon">${icon(item.icon, 16)}</span>
         ${iconOnly ? '' : `<span class="dock-nav-label">${label}</span>`}
       </a>`;
   }).join('');
@@ -57,10 +100,10 @@ function navItems(iconOnly) {
 
 function toolItems() {
   return `
-    <button class="dock-btn" id="dock-search" aria-label="${t('action.search')}" title="${t('action.search')} (Ctrl+K)">${icon('search', 19)}</button>
-    <button class="dock-btn" id="dock-lang" aria-label="Language" title="Language">${icon('globe', 19)}</button>
-    <button class="dock-btn" id="dock-theme" aria-label="${t('action.theme')}" title="${t('action.theme')}">${icon(themeIcon(), 19)}</button>
-    <button class="dock-btn" id="dock-top" aria-label="Back to top" title="Back to top">${icon('arrow-up', 19)}</button>
+    <button class="dock-btn" id="dock-search" aria-label="${t('action.search')}" title="${t('action.search')} (Ctrl+K)">${icon('search', 16)}</button>
+    <button class="dock-btn" id="dock-lang" aria-label="Language" title="Language">${icon('globe', 16)}</button>
+    <button class="dock-btn" id="dock-theme" aria-label="${t('action.theme')}" title="${t('action.theme')}">${icon(themeIcon(), 16)}</button>
+    <button class="dock-btn" id="dock-top" aria-label="Back to top" title="Back to top">${icon('arrow-up', 16)}</button>
   `;
 }
 
@@ -89,7 +132,7 @@ export function renderDocks() {
   } else {
     // 上下模式 / 小屏：合并居中
     const edge = small && isVertical(state.edge) ? 'bottom' : state.edge;
-    const main = createDock('kz-dock-main', 'main', edge, 0.5,
+    const main = createDock('kz-dock-main', 'main', edge, state.hOffset,
       `${grip()}${navItems(small)}<span class="dock-sep"></span>${toolItems()}`);
     main.dataset.mode = 'merged';
     if (small) main.dataset.small = 'true';
@@ -121,10 +164,11 @@ function applyPosition(dock, edge, offset) {
   dock.style.right = '';
   dock.style.transform = '';
   if (isVertical(edge)) {
-    dock.style.top = `${clamp(offset) * 100}%`;
+    // 用像素定位，超出部分由 offsetToTop 收敛，坞完整留在屏幕内
+    dock.style.top = `${offsetToTop(dock.offsetHeight, offset)}px`;
   } else {
-    // 合并坞水平居中：CSS 用 transform 处理
-    dock.style.left = '50%';
+    // 横排坞水平吸附：按 offset 收敛，可贴左/居中/贴右
+    dock.style.left = `${offsetToLeft(dock.offsetWidth, offset)}px`;
   }
 }
 
@@ -168,8 +212,10 @@ function bindDrag(dock, kind, edge, offset) {
     if (!dragging) return;
     dragging = false;
     dock.classList.remove('dragging');
-    const x = e?.clientX ?? lastX;
-    const y = e?.clientY ?? lastY;
+    // 用元素实际落点判断边与偏移，而非指针位置：竖排坞有高度，指针位置会让它越界
+    const rect = dock.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
     const distances = {
       top: y,
       bottom: window.innerHeight - y,
@@ -185,18 +231,19 @@ function bindDrag(dock, kind, edge, offset) {
     }
 
     if (isVertical(newEdge)) {
-      // 切到左右模式：更新两个坞的垂直位置
-      const off = clamp(y / window.innerHeight);
+      // 以元素顶部反算 offset，保证重新定位后完整可见
+      const off = topToOffset(rect.height, rect.top);
       if (kind === 'nav') state.navOffset = off;
       else state.toolOffset = off;
       // 若从合并坞拖来，给功能坞一个默认错开位置
       if (kind === 'main') {
         state.navOffset = off;
-        state.toolOffset = clamp(off + 0.3);
+        state.toolOffset = clamp(off + 0.25);
       }
       state.edge = newEdge;
     } else {
-      // 切到上下模式：合并居中
+      // 切到上下模式：保存水平吸附位置，可贴左/居中/贴右
+      state.hOffset = leftToOffset(rect.width, rect.left);
       state.edge = newEdge;
     }
     persist(state);
@@ -206,6 +253,20 @@ function bindDrag(dock, kind, edge, offset) {
   dock.addEventListener('pointerup', endDrag);
   dock.addEventListener('pointercancel', endDrag);
 }
+
+// 窗口尺寸变化后按当前边重新收敛位置，避免坞越界
+window.addEventListener('resize', () => {
+  const state = saved();
+  document.querySelectorAll('.kz-dock').forEach((dock) => {
+    const edge = dock.dataset.edge;
+    if (edge === 'left' || edge === 'right') {
+      const offset = dock.classList.contains('kz-dock-nav') ? state.navOffset : state.toolOffset;
+      dock.style.top = `${offsetToTop(dock.offsetHeight, offset)}px`;
+    } else if (dock.id === 'kz-dock-main') {
+      dock.style.left = `${offsetToLeft(dock.offsetWidth, state.hOffset)}px`;
+    }
+  });
+});
 
 /** 高亮当前导航 */
 export function highlightDockNav(path) {

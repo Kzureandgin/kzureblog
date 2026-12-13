@@ -133,7 +133,7 @@ html[data-device="phone"] .nav-link {
   padding: 11px 14px;
 }
 html[data-device="phone"] .site-main {
-  padding: 22px 14px 56px;
+  padding: 46px 14px 56px; /* 顶部留出坞高度 */
 }
 html[data-device="phone"] .content-layout,
 html[data-device="phone"] .about-layout {
@@ -270,7 +270,7 @@ html[data-device="watch"] .site-nav.open {
   display: flex;
 }
 html[data-device="watch"] .site-main {
-  padding: 14px 8px 40px;
+  padding: 44px 6px 48px; /* 顶部留出坞高度，避免遮挡标题 */
 }
 html[data-device="watch"] .content-layout,
 html[data-device="watch"] .about-layout,
@@ -409,7 +409,7 @@ html[data-device-forced="true"] #app {
   min-height: 100vh;
   background: var(--bg);
 }
-html[data-device-forced="true"][data-device="watch"] #app { max-width: 300px; }
+html[data-device-forced="true"][data-device="watch"] #app { max-width: 220px; }
 html[data-device-forced="true"][data-device="phone"] #app { max-width: 400px; }
 html[data-device-forced="true"][data-device="fold"] #app { max-width: 720px; }
 html[data-device-forced="true"][data-device="tablet"] #app { max-width: 1024px; }
@@ -450,8 +450,8 @@ html[data-device-forced="true"]::after {
   z-index: 200;
   display: flex;
   align-items: center;
-  gap: 3px;
-  padding: 6px 8px;
+  gap: 2px;
+  padding: 4px 6px;
   /* 跟随主题的半透明磨砂底色 */
   background: color-mix(in srgb, var(--surface) 72%, transparent);
   backdrop-filter: blur(18px) saturate(160%);
@@ -469,9 +469,8 @@ html[data-device-forced="true"]::after {
   transition: none;
 }
 
-/* 合并模式（上/下）：Win11 横排坞，水平居中 */
+/* 合并模式（上/下）：Win11 横排坞，水平可吸附 */
 .kz-dock.is-horizontal {
-  transform: translateX(-50%);
   flex-direction: row;
   border-radius: 12px;
 }
@@ -480,7 +479,6 @@ html[data-device-forced="true"]::after {
 
 /* 拆分模式（左/右）：灵动岛竖排坞，各占一侧 */
 .kz-dock.is-vertical {
-  transform: translateY(-50%);
   flex-direction: column;
   border-radius: 12px;
   padding: 10px 6px;
@@ -492,8 +490,8 @@ html[data-device-forced="true"]::after {
 /* 合并坞中的分隔线 */
 .dock-sep {
   width: 1px;
-  height: 22px;
-  margin: 0 6px;
+  height: 18px;
+  margin: 0 4px;
   background: var(--border-strong);
   opacity: 0.6;
 }
@@ -503,11 +501,11 @@ html[data-device-forced="true"]::after {
 .dock-nav-link {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: 12px;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 10px;
   color: var(--text-soft);
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   white-space: nowrap;
   transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
@@ -533,13 +531,13 @@ html[data-device-forced="true"]::after {
 
 /* 功能坞按钮 */
 .dock-btn {
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
   border: none;
-  border-radius: 12px;
+  border-radius: 10px;
   background: transparent;
   color: var(--text-soft);
   cursor: pointer;
@@ -865,4 +863,304 @@ html[data-device] .content-layout {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
+}
+
+/* ---------- 文章批注：工具栏 / 画布 / 下拉白板 ---------- */
+.annotate-bar {
+  position: fixed;
+  z-index: 210;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid color-mix(in srgb, var(--border-strong) 55%, transparent);
+  border-radius: 12px;
+  color: var(--text);
+  user-select: none;
+  touch-action: none;
+}
+.annotate-bar.is-horizontal {
+  flex-direction: row;
+  transform: translateX(-50%);
+  gap: 2px;
+}
+.annotate-bar.dragging { opacity: 0.92; cursor: grabbing; }
+/* 折叠开关按钮：仅窄屏可见 */
+.annotate-toggle { display: none; }
+html[data-device="watch"] .annotate-toggle {
+  display: flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+html[data-device="watch"] .annotate-toggle.active { background: var(--accent); color: var(--accent-contrast); }
+html[data-device="watch"] .annotate-bar.collapsed > :not(.annotate-toggle) { display: none !important; }
+html[data-device="watch"] .annotate-bar.collapsed {
+  max-width: none;
+  overflow: visible;
+  padding: 3px;
+}
+.annotate-grip {
+  padding: 2px 0 3px;
+  font-size: 0.7rem;
+  letter-spacing: -3px;
+  color: var(--text-mute);
+  opacity: 0.5;
+  cursor: grab;
+}
+.annotate-bar.is-horizontal .annotate-grip { padding: 0 3px 0 1px; letter-spacing: 0; }
+.annotate-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.annotate-btn:hover { background: var(--accent-soft); color: var(--accent); }
+.annotate-btn.active { background: var(--accent); color: var(--accent-contrast); }
+.annotate-sep { width: 18px; height: 1px; margin: 2px 0; background: var(--border-strong); opacity: 0.6; }
+.annotate-bar.is-horizontal .annotate-sep { width: 1px; height: 18px; margin: 0 3px; }
+.annotate-colors {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  padding: 3px 0;
+}
+.annotate-bar.is-horizontal .annotate-colors { display: flex; gap: 5px; padding: 0 3px; }
+.annotate-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: var(--swatch);
+  cursor: pointer;
+  padding: 0;
+}
+.annotate-color.active { border-color: var(--text); box-shadow: 0 0 0 2px var(--surface); }
+
+/* 合并进任务栏：横向排布 */
+.dock-annotate-group { display: flex; align-items: center; gap: 3px; }
+.kz-dock.is-vertical .dock-annotate-group { flex-direction: column; }
+.dock-annotate-group .annotate-colors { display: flex; flex-direction: row; padding: 0 4px; }
+.kz-dock.is-vertical .dock-annotate-group .annotate-colors { flex-direction: column; }
+.dock-annotate-group .annotate-sep { width: 1px; height: 22px; margin: 0 4px; }
+.kz-dock.is-vertical .dock-annotate-group .annotate-sep { width: 22px; height: 1px; margin: 4px 0; }
+
+.annotate-canvas { pointer-events: none; cursor: default; }
+.annotate-canvas.annotate-active { pointer-events: auto; cursor: crosshair; }
+.annotate-canvas.eraser-cursor { cursor: cell; }
+
+.annotate-board {
+  display: none;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.annotate-board.open { display: block; }
+.annotate-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+}
+.annotate-board-head strong { font-size: 0.9rem; }
+.annotate-board-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.annotate-board-close:hover { color: var(--accent); }
+.annotate-board-canvas {
+  display: block;
+  width: 100%;
+  height: 320px;
+  background: #fff;
+  cursor: crosshair;
+  touch-action: none;
+  pointer-events: auto;
+}
+html[data-theme="dark"] .annotate-board-canvas { background: #f7f7f7; }
+
+/* ============================================================
+   设备档位适配补充：首页发布区 / 分类栏 / 外链确认页 / 批注栏 / 文章页
+   ============================================================ */
+
+/* ---------- 首页三发布卡片 ---------- */
+html[data-device="tablet"] .home-release { grid-template-columns: 1fr 1.3fr 1fr; }
+html[data-device="fold"] .home-release { grid-template-columns: 1fr 1fr; }
+html[data-device="fold"] .home-release-card:first-child { display: none; }
+html[data-device="phone"] .home-release { grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; }
+html[data-device="phone"] .home-release-card { min-height: 0; padding: 14px 16px; }
+html[data-device="phone"] .home-release-card:first-child,
+html[data-device="phone"] .home-release-card:last-child { display: none; }
+html[data-device="phone"] .home-release-first { order: 0; min-height: 0; }
+html[data-device="watch"] .home-release { grid-template-columns: 1fr; gap: 8px; margin-bottom: 20px; }
+html[data-device="watch"] .home-release-card { min-height: 0; padding: 10px 12px; gap: 4px; }
+html[data-device="watch"] .home-release-card:first-child,
+html[data-device="watch"] .home-release-card:last-child { display: none; }
+html[data-device="watch"] .home-release-title { font-size: 0.9rem; }
+html[data-device="watch"] .home-release-first .home-release-title { font-size: 1rem; }
+
+/* ---------- 首页分类横滑栏 ---------- */
+html[data-device="tablet"] .home-column { flex-basis: 260px; padding: 14px; }
+html[data-device="fold"] .home-column { flex-basis: 240px; padding: 14px; }
+html[data-device="phone"] .home-column { flex-basis: 220px; padding: 12px; }
+html[data-device="phone"] .home-column-list { max-height: 380px; }
+html[data-device="watch"] .home-column { flex-basis: 190px; padding: 10px; }
+html[data-device="watch"] .home-column-list { max-height: 320px; }
+html[data-device="watch"] .home-article-cover { display: none; }
+html[data-device="watch"] .home-columns-head { flex-wrap: wrap; }
+
+/* ---------- 分类总览横滑栏 ---------- */
+html[data-device="tablet"] .cat-column { flex-basis: 270px; padding: 14px; }
+html[data-device="fold"] .cat-column { flex-basis: 250px; padding: 14px; }
+html[data-device="phone"] .cat-column { flex-basis: 230px; padding: 12px; }
+html[data-device="phone"] .cat-column-list { max-height: 380px; }
+html[data-device="phone"] .cat-tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 6px; }
+html[data-device="phone"] .cat-tab { flex: none; }
+html[data-device="watch"] .cat-column { flex-basis: 190px; padding: 10px; }
+html[data-device="watch"] .cat-column-list { max-height: 300px; }
+html[data-device="watch"] .cat-post-cover { display: none; }
+html[data-device="watch"] .cat-toolbar { flex-direction: column; align-items: flex-start; }
+
+/* ---------- 外链确认页 ---------- */
+html[data-device="tablet"] .redirect-card { max-width: 440px; }
+html[data-device="fold"] .redirect-card { max-width: 100%; padding: 26px; }
+html[data-device="phone"] .redirect-page { min-height: 60vh; padding: 16px 0; }
+html[data-device="phone"] .redirect-card { max-width: 100%; padding: 20px; }
+html[data-device="phone"] .redirect-title { font-size: 1.35rem; }
+html[data-device="phone"] .redirect-target-url { font-size: 0.68rem; }
+html[data-device="phone"] .redirect-actions { flex-direction: column; }
+html[data-device="phone"] .redirect-actions .btn { width: 100%; justify-content: center; }
+html[data-device="watch"] .redirect-page { min-height: auto; padding: 12px 0; }
+html[data-device="watch"] .redirect-card { max-width: 100%; padding: 14px; }
+html[data-device="watch"] .redirect-mark { width: 44px; height: 44px; margin-bottom: 10px; }
+html[data-device="watch"] .redirect-mark img { width: 30px; height: 30px; }
+html[data-device="watch"] .redirect-title { font-size: 1.15rem; }
+html[data-device="watch"] .redirect-desc { font-size: 0.78rem; margin-bottom: 14px; }
+html[data-device="watch"] .redirect-target { padding: 10px 0; margin-bottom: 14px; }
+html[data-device="watch"] .redirect-target-host { font-size: 0.95rem; }
+html[data-device="watch"] .redirect-actions { flex-direction: column; gap: 8px; }
+html[data-device="watch"] .redirect-actions .btn { width: 100%; justify-content: center; font-size: 0.8rem; padding: 8px 10px; }
+
+/* ---------- 文章页补充 ---------- */
+html[data-device="tablet"] .post-title { font-size: 2rem; }
+html[data-device="fold"] .post-title { font-size: 1.75rem; }
+html[data-device="phone"] .post-detail-head { padding-top: 12px; }
+html[data-device="phone"] .post-title { font-size: 1.5rem; line-height: 1.35; }
+html[data-device="phone"] .post-summary { font-size: 0.88rem; }
+html[data-device="phone"] .post-meta { flex-wrap: wrap; gap: 8px 14px; }
+html[data-device="watch"] .post-title { font-size: 1.25rem; line-height: 1.35; }
+html[data-device="watch"] .post-summary { font-size: 0.8rem; }
+html[data-device="watch"] .post-meta { flex-wrap: wrap; gap: 6px 10px; font-size: 0.72rem; }
+html[data-device="watch"] .post-taxonomy { flex-wrap: wrap; gap: 6px; }
+html[data-device="watch"] .prose p,
+html[data-device="watch"] .prose li { font-size: 0.85rem; line-height: 1.65; }
+/* 表格在窄屏限宽并可横向滚动，避免撑破视口 */
+html[data-device="phone"] .prose table,
+html[data-device="watch"] .prose table { display: block; max-width: 100%; overflow-x: auto; }
+html[data-device="phone"] .prose .table-wrap,
+html[data-device="watch"] .prose .table-wrap { max-width: 100%; overflow-x: auto; }
+/* 相关推荐在窄屏单列，避免网格撑破文章 */
+html[data-device="phone"] .related-grid { grid-template-columns: 1fr; }
+html[data-device="watch"] .related-grid { grid-template-columns: 1fr; }
+html[data-device="fold"] .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html[data-device="watch"] .related-card { padding: 12px; }
+html[data-device="watch"] .related-card strong { font-size: 0.9rem; }
+
+/* ---------- 关于页：技能/信息网格在窄屏改单列，避免最小列宽撑破 ---------- */
+html[data-device="phone"] .about-panel { padding: 18px 14px; }
+html[data-device="phone"] .about-skills,
+html[data-device="phone"] .about-facts { grid-template-columns: minmax(0, 1fr); }
+html[data-device="watch"] .about-page { max-width: 100%; overflow-x: hidden; }
+html[data-device="watch"] .about-panel { padding: 14px 10px; }
+html[data-device="watch"] .about-skills,
+html[data-device="watch"] .about-facts { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+html[data-device="watch"] .about-timeline-item { grid-template-columns: 1fr; gap: 4px; }
+html[data-device="watch"] .about-skill-head,
+html[data-device="watch"] .about-fact { font-size: 0.78rem; }
+html[data-device="watch"] .about-avatar { width: 56px; height: 56px; font-size: 1.1rem; }
+
+/* ---------- 友链/收藏卡片在窄屏单列并限制内容宽度 ---------- */
+html[data-device="phone"] .site-grid { grid-template-columns: minmax(0, 1fr); }
+html[data-device="watch"] .site-grid { grid-template-columns: minmax(0, 1fr); }
+html[data-device="watch"] .site-card { padding: 12px; min-width: 0; }
+html[data-device="watch"] .site-card-title h3 { font-size: 0.95rem; overflow-wrap: anywhere; }
+html[data-device="watch"] .site-card-host,
+html[data-device="watch"] .site-card-desc,
+html[data-device="watch"] .site-card-intro { overflow-wrap: anywhere; }
+html[data-device="watch"] .site-card-actions { flex-wrap: wrap; }
+html[data-device="watch"] .site-card-actions .btn { flex: 1 1 100%; justify-content: center; }
+/* 提示框长文案（邮箱等）在窄屏可断行，避免撑破容器 */
+html[data-device="phone"] .link-note { padding: 14px; font-size: 0.84rem; }
+html[data-device="watch"] .link-note { padding: 10px; gap: 6px; font-size: 0.76rem; overflow-x: hidden; }
+html[data-device="phone"] .link-note p,
+html[data-device="watch"] .link-note p { min-width: 0; overflow-wrap: anywhere; }
+html[data-device="watch"] .link-note .icon { flex: none; }
+
+/* ---------- 批注栏在窄屏的紧凑化 ---------- */
+html[data-device="fold"] .annotate-btn { width: 28px; height: 28px; }
+html[data-device="phone"] .annotate-bar.is-vertical .annotate-btn { width: 26px; height: 26px; }
+html[data-device="phone"] .annotate-bar.is-horizontal { gap: 1px; padding: 4px; }
+html[data-device="phone"] .annotate-color { width: 12px; height: 12px; }
+html[data-device="watch"] .annotate-bar { padding: 3px; }
+html[data-device="watch"] .annotate-btn { width: 22px; height: 22px; }
+html[data-device="watch"] .annotate-btn svg { width: 14px; height: 14px; }
+html[data-device="watch"] .annotate-color { width: 10px; height: 10px; }
+html[data-device="watch"] .annotate-grip { display: none; }
+html[data-device="watch"] .annotate-board-canvas { height: 220px; }
+/* 手表视口极窄：批注栏贴底横排、可横向滚动，永不遮挡正文 */
+html[data-device="watch"] .annotate-bar {
+  max-width: calc(100vw - 16px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  gap: 1px;
+  padding: 3px;
+}
+html[data-device="watch"] .annotate-bar.is-vertical {
+  max-height: none;
+}
+html[data-device="watch"] .annotate-colors { flex: none; }
+html[data-device="watch"] .annotate-sep { flex: none; }
+
+/* 导出 PDF 时：隐藏界面元素，保留正文与批注 */
+@media print {
+  .kz-dock,
+  .annotate-bar,
+  .dock-annotate-group,
+  .annotate-board,
+  .site-footer,
+  .post-nav,
+  .related-section,
+  .post-end { display: none !important; }
+  .site-main { padding: 0 !important; max-width: none !important; }
+  .post-content { position: static !important; }
+  .annotate-canvas { position: absolute !important; top: 0; left: 0; }
 }

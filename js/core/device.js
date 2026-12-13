@@ -8,7 +8,8 @@
 import { debounce } from './utils.js';
 
 export const DEVICE_TIERS = [
-  { name: 'watch', label: '手表', max: 320 },
+  // Apple Watch 真实 CSS 视口 162~211px，老款手表/窄屏可穿戴 ≤240px
+  { name: 'watch', label: '手表 / Apple Watch', max: 240 },
   { name: 'phone', label: '手机', max: 599 },
   { name: 'fold', label: '折叠屏', max: 899 },
   { name: 'tablet', label: '平板', max: 1199 },

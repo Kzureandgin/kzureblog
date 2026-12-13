@@ -46,7 +46,11 @@ const paths = {
   layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5M3 17l9 5 9-5"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
   target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>',
-  spinner: '<path d="M12 3a9 9 0 1 0 9 9"/>'
+  spinner: '<path d="M12 3a9 9 0 1 0 9 9"/>',
+  eraser: '<path d="m7 21-4-4a2 2 0 0 1 0-2.8L14 3.2a2 2 0 0 1 2.8 0l4 4a2 2 0 0 1 0 2.8L11 21H7Z"/><path d="M22 21H9"/><path d="m7 7 8 8"/>',
+  highlighter: '<path d="m4 20 5-1L20 8a2 2 0 0 0-3-3L6 16l-2 4Z"/><path d="M14 6l4 4"/><path d="M3 22h18"/>',
+  line: '<path d="M4 20 20 4"/><circle cx="4" cy="20" r="1.2"/><circle cx="20" cy="4" r="1.2"/>',
+  dashed: '<path d="M3 20 7 16M10 13l4-4M17 6l3-3"/>'
 };
 
 /**
