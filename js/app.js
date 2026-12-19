@@ -11,8 +11,12 @@ import { initDevice, exposeDevAPI } from './core/device.js';
 import { initSEO, seoHome, seoPost, seoPage } from './core/seo.js';
 import { initI18n, toggleLang, setLang, lang, pick } from './core/i18n.js';
 import { renderShell, rerenderCurrent } from './ui/layout.js';
-import { renderDocks, highlightDockNav } from './ui/dock.js';
-import { syncAnnotator, notifyDockRebuilt } from './ui/annotate.js';
+import { renderDocks, highlightDockNav, syncDockAnnotate } from './ui/dock.js';
+import {
+  syncAnnotator, notifyDockRebuilt, toggleAnnotator,
+  isAnnotatorVisible, hasAnnotator
+} from './ui/annotate.js';
+import { initCookieConsent } from './ui/cookie-consent.js';
 import { renderHome } from './views/home.js';
 import { renderPost } from './views/post.js';
 import { renderArchive } from './views/archive.js';
@@ -29,6 +33,7 @@ import { renderSiteDetail } from './views/site-detail.js';
 import { renderSearch } from './views/search.js';
 import { renderRedirect } from './views/redirect.js';
 import { renderNotFound } from './views/notfound.js';
+import { initContextMenu, glassConfirm } from './ui/glass-ui.js';
 
 /** 绑定全局交互事件 */
 function bindEvents() {
@@ -57,6 +62,11 @@ function bindEvents() {
     }
     if (event.target.closest('#dock-search')) {
       router.navigate('/search');
+      return;
+    }
+    if (event.target.closest('#dock-annotate')) {
+      toggleAnnotator();
+      syncDockAnnotate(hasAnnotator(), isAnnotatorVisible());
       return;
     }
     if (event.target.closest('#dock-top')) {
@@ -201,6 +211,7 @@ async function boot() {
     initI18n();
     initDevice();
     exposeDevAPI({
+      confirm: glassConfirm,
       lang: {
         get: lang,
         set: setLang,
@@ -215,6 +226,13 @@ async function boot() {
       }
     });
     await store.init();
+
+    // 维护模式开关：data/site.json 中 maintenanceMode 为 true 时显示维护页
+    if (store.site && store.site.maintenanceMode === true) {
+      window.location.replace('test/index.html');
+      return;
+    }
+
     initSEO();
     renderShell();
     renderDocks();
@@ -247,9 +265,12 @@ async function boot() {
       notifyDockRebuilt();
       applySeo(path);
       syncAnnotator(path);
+      syncDockAnnotate(hasAnnotator(), isAnnotatorVisible());
     };
 
     bindEvents();
+    initContextMenu();
+    initCookieConsent();
     router.start();
   } catch (err) {
     console.error('应用启动失败：', err);

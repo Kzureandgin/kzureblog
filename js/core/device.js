@@ -75,12 +75,13 @@ export function exposeDevAPI(api) {
       force: forceDevice,
       clear: clearDevice
     },
-    theme: api.theme
+    theme: api.theme,
+    confirm: api.confirm
   });
   window.__forceDevice = forceDevice;
   window.__clearDevice = clearDevice;
   console.info(
-    '%c[KZ. 手记] 开发者接口已就绪',
+    '%c[Kzure Lab] 开发者接口已就绪',
     'color:#c2410c;font-weight:bold',
     '\n__kz.device.list() 查看档位 · __forceDevice("phone") 强制预览 · __clearDevice() 恢复'
   );

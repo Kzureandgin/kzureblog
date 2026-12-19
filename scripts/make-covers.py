@@ -45,7 +45,7 @@ def hexrgb(h):
     h = h.lstrip('#')
     return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 
-def draw_browser(d, box, color_accent, title='KZ. Notes'):
+def draw_browser(d, box, color_accent, title='Kzureblog'):
     """画一个简化的浏览器窗口（带标题栏与内容块）"""
     x, y, w, h = box
     # 窗口阴影效果用双层矩形

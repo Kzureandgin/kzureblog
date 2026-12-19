@@ -241,7 +241,7 @@ export function renderHome(params, path) {
   setMain(`
     <header class="home-intro">
       <p class="home-kicker">${escapeHtml(pick(site || {}, 'subtitle', 'subtitleEn'))}</p>
-      <h1>${escapeHtml(site?.brand || 'KZ.')}</h1>
+      <h1>${escapeHtml(site?.brand || 'Kzure Lab')}</h1>
     </header>
 
     <section class="home-release" aria-label="${tr(labels.first)}">

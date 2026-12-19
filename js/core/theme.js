@@ -140,6 +140,13 @@ export function refreshThemeMenu() {
     btn.innerHTML = `${themeIconMarkup()}<span class="theme-current">${themeLabel()}</span>`;
     btn.setAttribute('title', `主题：${themeLabel()}（点击切换）`);
   }
+  const dockBtn = document.getElementById('dock-theme');
+  if (dockBtn) {
+    const svg = themeIconMarkup();
+    dockBtn.innerHTML = svg;
+    dockBtn.setAttribute('data-tip', `主题：${themeLabel()}`);
+    dockBtn.setAttribute('aria-label', `主题：${themeLabel()}`);
+  }
 }
 
 function themeIconMarkup() {

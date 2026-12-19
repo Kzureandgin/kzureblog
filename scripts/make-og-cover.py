@@ -53,7 +53,7 @@ d.ellipse([975, 235, 1005, 265], fill='#c2410c')
 # 品牌标识
 d.rounded_rectangle([72, 72, 160, 160], radius=18, fill='#c2410c')
 d.text((116, 116), 'KZ', font=f_kz, fill='#ffffff', anchor='mm')
-d.text((180, 116), 'KZ. 手记', font=font(44, True), fill='#24231f', anchor='lm')
+d.text((180, 116), 'Kzure Lab', font=font(44, True), fill='#24231f', anchor='lm')
 
 # 主标语
 d.text((72, 280), '把想法写下来，', font=f_title, fill='#24231f')

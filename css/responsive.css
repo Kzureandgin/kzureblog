@@ -454,8 +454,8 @@ html[data-device-forced="true"]::after {
   padding: 4px 6px;
   /* 跟随主题的半透明磨砂底色 */
   background: color-mix(in srgb, var(--surface) 72%, transparent);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   border: 1px solid color-mix(in srgb, var(--border-strong) 55%, transparent);
   border-radius: 12px;
   color: var(--text);
@@ -875,8 +875,8 @@ html[data-device] .content-layout {
   gap: 2px;
   padding: 5px;
   background: color-mix(in srgb, var(--surface) 80%, transparent);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   border: 1px solid color-mix(in srgb, var(--border-strong) 55%, transparent);
   border-radius: 12px;
   color: var(--text);

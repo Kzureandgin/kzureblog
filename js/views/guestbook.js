@@ -5,6 +5,7 @@
 import { icon } from '../core/icons.js';
 import { escapeHtml } from '../core/utils.js';
 import { t } from '../core/i18n.js';
+import { glassConfirm } from '../ui/glass-ui.js';
 import { loadMessages, addMessage, clearMessages, exportMessages, importMessages } from '../core/guestbook-store.js';
 import { setMain } from '../ui/layout.js';
 import { pageHeader, sidebar } from '../ui/components.js';
@@ -105,7 +106,7 @@ export function renderGuestbook() {
   });
 
   document.getElementById('gb-clear').addEventListener('click', async () => {
-    if (window.confirm(t('page.guestbook.confirmClear'))) {
+    if (await glassConfirm(t('page.guestbook.confirmClear'))) {
       await clearMessages();
       rerender();
     }

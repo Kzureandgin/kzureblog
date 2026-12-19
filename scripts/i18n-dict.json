@@ -1,7 +1,7 @@
 {
   "posts": {
     "hello-kz": {
-      "titleEn": "Hello, KZ. Notes: Birth of a Static Blog",
+      "titleEn": "Hello, Kzure Lab: Birth of a Static Blog",
       "summaryEn": "How a static blog was built from scratch: no backend, data in JSON, posts in Markdown, and how minimal vanilla HTML/CSS/JS powers archives, categories, tags and search."
     },
     "class1-1": {

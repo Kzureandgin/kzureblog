@@ -1,4 +1,4 @@
-# Hello, KZ. Notes
+# Hello, Kzure Lab
 
 This is the first post. It was born from a simple idea: **I wanted a blog entirely my own**.
 

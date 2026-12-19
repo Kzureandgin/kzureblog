@@ -8,6 +8,7 @@ import { escapeHtml } from '../core/utils.js';
 import { t, pick, lang } from '../core/i18n.js';
 import { setMain } from '../ui/layout.js';
 import { pageHeader } from '../ui/components.js';
+import { openCookieSettings } from '../ui/cookie-consent.js';
 
 export function renderAbout() {
   const data = store.about || {};
@@ -79,6 +80,15 @@ export function renderAbout() {
         <p>${t('about.contactDesc')}</p>
         ${email ? `<a class="btn btn-ghost" href="mailto:${escapeHtml(email)}">${icon('mail', 16)}${t('about.send')}</a>` : ''}
       </section>
+
+      <section class="about-panel about-settings">
+        <h2 class="about-section-title">${icon('info', 18)}${t('cookie.settings')}</h2>
+        <p>${t('cookie.desc')}</p>
+        <button type="button" class="btn btn-ghost" id="about-cookie-settings">${icon('palette', 16)}${t('cookie.settings')}</button>
+      </section>
     </div>
   `);
+
+  const settingsBtn = document.getElementById('about-cookie-settings');
+  if (settingsBtn) settingsBtn.addEventListener('click', openCookieSettings);
 }

@@ -64,8 +64,8 @@
   "timeline": [
     {
       "date": "2026.12",
-      "title": "搭建 KZ. 手记",
-      "titleEn": "Built KZ. Notes",
+      "title": "搭建 Kzure Lab",
+      "titleEn": "Built Kzure Lab",
       "desc": "用纯静态方式重建个人博客，内置 Markdown 组件与多类型文章支持。",
       "descEn": "Rebuilt a personal blog as a pure static site with a built-in Markdown component and multi-type post support."
     },

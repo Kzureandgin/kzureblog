@@ -1,6 +1,93 @@
 {
   "posts": [
     {
+      "id": "kzureblog-26h6-1205-release",
+      "title": "Kzureblog 26H6 1205 版发行说明",
+      "date": "2026-12-19",
+      "updated": "2026-12-19",
+      "type": "md",
+      "file": "content/posts/ch/kzureblog-26h6-1205-release.md",
+      "summary": "Kzureblog 第一个正式发行版 26H6 1205：液态玻璃界面、WinUI3 风格导航、独立批注栏、Cookie 同意、SEO 骨架，以及使用介绍。",
+      "keywords": [
+        "Kzureblog",
+        "26H6",
+        "1205",
+        "发行说明",
+        "液态玻璃",
+        "WinUI3",
+        "批注",
+        "Cookie",
+        "SEO"
+      ],
+      "categories": [
+        "公告",
+        "开发"
+      ],
+      "tags": [
+        "Kzureblog",
+        "发行说明",
+        "站点信息"
+      ],
+      "featured": true,
+      "cover": "./assets/covers/kzureblog-26h6-1205-release.webp",
+      "titleEn": "Kzureblog 26H6 1205 Release Notes",
+      "summaryEn": "The first official Kzureblog release 26H6 1205: liquid glass UI, WinUI3-style navigation, independent annotation bar, cookie consent, SEO skeleton and a getting-started guide.",
+      "keywordsEn": [
+        "Kzureblog",
+        "26H6",
+        "1205",
+        "Release Notes",
+        "Liquid Glass",
+        "WinUI3",
+        "Annotations",
+        "Cookie",
+        "SEO"
+      ],
+      "fileEn": "content/posts/en/kzureblog-26h6-1205-release-en.md"
+    },
+    {
+      "id": "kzureblog-guide",
+      "title": "Kzureblog 使用介绍",
+      "date": "2026-12-19",
+      "updated": "2026-12-19",
+      "type": "md",
+      "file": "content/posts/ch/kzureblog-guide.md",
+      "summary": "用截图一步步介绍 Kzureblog：首页浏览、高级搜索、文章批注、任务栏四边吸附、Cookie 同意与设置、主题语言切换。",
+      "keywords": [
+        "Kzureblog",
+        "使用介绍",
+        "搜索",
+        "批注",
+        "任务栏",
+        "Cookie",
+        "主题",
+        "语言"
+      ],
+      "categories": [
+        "开发"
+      ],
+      "tags": [
+        "Kzureblog",
+        "使用介绍",
+        "静态站点"
+      ],
+      "featured": false,
+      "cover": "./assets/covers/kzureblog-guide.webp",
+      "titleEn": "Using Kzureblog",
+      "summaryEn": "A screenshot-by-screenshot guide to Kzureblog: browsing, advanced search, annotations, edge-snapping taskbar, cookie consent and settings, theme and language switching.",
+      "keywordsEn": [
+        "Kzureblog",
+        "Guide",
+        "Search",
+        "Annotations",
+        "Taskbar",
+        "Cookie",
+        "Theme",
+        "Language"
+      ],
+      "fileEn": "content/posts/en/kzureblog-guide-en.md"
+    },
+    {
       "id": "class1-9",
       "title": "按钮、接触器双重联锁正反转控制线路",
       "date": "2026-12-12",
@@ -61,7 +148,7 @@
         "博客迁移",
         "新博客",
         "静态博客",
-        "KZ. 手记"
+        "Kzure Lab"
       ],
       "categories": [
         "公告"
@@ -627,7 +714,7 @@
     },
     {
       "id": "hello-kz",
-      "title": "你好，KZ. 手记：一个纯静态博客的诞生",
+      "title": "你好，Kzure Lab：一个纯静态博客的诞生",
       "date": "2026-12-5",
       "updated": "2026-12-5",
       "type": "md",
@@ -651,7 +738,7 @@
       ],
       "featured": true,
       "cover": "./assets/covers/hello-kz.webp",
-      "titleEn": "Hello, KZ. Notes: Birth of a Static Blog",
+      "titleEn": "Hello, Kzure Lab: Birth of a Static Blog",
       "summaryEn": "How a static blog was built from scratch: no backend, data in JSON, posts in Markdown, and how minimal vanilla HTML/CSS/JS powers archives, categories, tags and search.",
       "keywordsEn": [
         "Static blog",

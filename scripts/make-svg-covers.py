@@ -20,7 +20,7 @@ COVERS = {
     'class2-3': ('Conduction & Cutoff', 'Transistor Switching', '#2563eb', 'chip'),
     'class1-7': ('AC Contactor', 'Structure & Working Principle', '#c2410c', 'circuit'),
     'harry-potter-preview': ('Harry Potter Trailer', 'The World Returns', '#059669', 'pen'),
-    'hello-kz': ('Hello, KZ. Notes', 'A Static Blog Is Born', '#059669', 'pen'),
+    'hello-kz': ('Hello, Kzure Lab', 'A Static Blog Is Born', '#059669', 'pen'),
 }
 
 ICONS = {
@@ -44,7 +44,7 @@ TEMPLATE = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
   <text x="110" y="270" font-family="Arial, sans-serif" font-size="28" fill="#5c5950">{subtitle}</text>
   <rect x="80" y="540" width="52" height="52" rx="12" fill="{color}"/>
   <text x="106" y="574" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">KZ</text>
-  <text x="148" y="574" font-family="Arial, sans-serif" font-size="20" fill="#918d80">KZ. Notes · Electrical &amp; Electronics</text>
+  <text x="148" y="574" font-family="Arial, sans-serif" font-size="20" fill="#918d80">Kzure Lab · Electrical &amp; Electronics</text>
 </svg>
 '''
 

@@ -60,7 +60,7 @@ export function renderFooter() {
     <div class="footer-inner">
       <div class="footer-top">
         <div class="footer-brand">
-          <span class="brand-mark">${escapeHtml(site?.brand || 'KZ.')}</span>
+          <span class="brand-mark">${escapeHtml(site?.brand || 'Kzure Lab')}</span>
           <p>${escapeHtml(pick(site, 'subtitle', 'subtitleEn'))}</p>
         </div>
         <nav class="footer-nav" aria-label="${t('label.categoriesWidget')}">${pages}</nav>
@@ -92,6 +92,10 @@ export function highlightNav(path) {
 export function setMain(html) {
   const main = document.getElementById('main');
   main.innerHTML = html;
+  // WinUI3 风格页面切换：重放淡入 + 轻微上滑动效
+  main.classList.remove('page-enter');
+  void main.offsetWidth;
+  main.classList.add('page-enter');
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 

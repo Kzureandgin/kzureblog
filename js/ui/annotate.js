@@ -2,69 +2,44 @@
  * 文章批注工具
  * - 仅在文章页存在，离开文章页自动销毁
  * - 工具：钢笔 / 橡皮 / 荧光笔 / 直线 / 虚线 / 下拉白板 / 导出 PDF / 清空
- * - 批注栏默认靠左，可拖动；拖到任务栏附近时合并进任务栏
+ * - 批注栏为独立浮动工具条，四边吸附，不与任务栏合并，保证稳定
  * - 批注按文章 id 存入 localStorage，刷新后恢复
  */
 
 import { icon } from '../core/icons.js';
 import { t } from '../core/i18n.js';
+import { glassConfirm } from './glass-ui.js';
+import { canUse } from './cookie-consent.js';
+import {
+  EDGES, isVertical, readPos, writePos, applyEdge, bindDrag
+} from './dock-drag.js';
 
 const STORAGE_PREFIX = 'kz-annotate-';
-const MERGE_KEY = 'kz-annotate-merged';
+const VISIBLE_KEY = 'kz-annotate-visible';
 const POS_KEY = 'kz-annotate-pos'; // 四边吸附位置 { edge, offset }
-const MERGE_DISTANCE = 90;
-const EDGES = ['top', 'right', 'bottom', 'left'];
 
 let active = null; // 当前批注实例
-let merged = false; // 是否与任务栏合并
+let visible = true; // 批注栏是否显示（用户可通过任务栏按钮切换）
 
 try {
-  merged = localStorage.getItem(MERGE_KEY) === '1';
+  visible = !canUse('prefs') || localStorage.getItem(VISIBLE_KEY) !== '0';
 } catch (_) { /* ignore */ }
 
-function setMerged(value) {
-  merged = value;
-  try { localStorage.setItem(MERGE_KEY, value ? '1' : '0'); } catch (_) { /* ignore */ }
-}
-
-function clamp(v, min, max) {
-  return Math.max(min, Math.min(max, v));
-}
-
-function isVertical(edge) {
-  return edge === 'left' || edge === 'right';
+function setVisible(value) {
+  visible = value;
+  if (canUse('prefs')) {
+    try { localStorage.setItem(VISIBLE_KEY, value ? '1' : '0'); } catch (_) { /* ignore */ }
+  }
 }
 
 /** 读取/保存批注栏的吸附位置，默认左侧居中 */
 function savedPos() {
-  try {
-    const data = JSON.parse(localStorage.getItem(POS_KEY) || '{}');
-    return {
-      edge: EDGES.includes(data.edge) ? data.edge : 'left',
-      offset: clamp(Number(data.offset) || 0, 0.08, 0.92)
-    };
-  } catch (_) {
-    return { edge: 'left', offset: 0.5 };
-  }
+  if (!canUse('prefs')) return { edge: 'left', offset: 0.5 };
+  return readPos(POS_KEY, { edge: 'left', offset: 0.5 });
 }
 
 function persistPos(pos) {
-  try { localStorage.setItem(POS_KEY, JSON.stringify(pos)); } catch (_) { /* ignore */ }
-}
-
-/** 竖排时把 offset 映射为完整可见的顶部像素 */
-function offsetToTop(height, offset) {
-  const min = 12;
-  const max = Math.max(min, window.innerHeight - height - 12);
-  return min + clamp(offset, 0, 1) * (max - min);
-}
-
-/** 顶部像素反算 offset */
-function topToOffset(height, top) {
-  const min = 12;
-  const max = Math.max(min, window.innerHeight - height - 12);
-  if (max <= min) return 0.5;
-  return clamp((top - min) / (max - min), 0, 1);
+  if (canUse('prefs')) writePos(POS_KEY, pos);
 }
 
 /** 创建一块按设备像素比缩放的画布，并把坐标换算回 CSS 像素 */
@@ -126,6 +101,11 @@ class Annotator {
   }
 
   load() {
+    if (!canUse('storage')) {
+      this.strokes = [];
+      this.boardStrokes = [];
+      return;
+    }
     try {
       const data = JSON.parse(localStorage.getItem(STORAGE_PREFIX + this.postId) || '{}');
       this.strokes = Array.isArray(data.strokes) ? data.strokes : [];
@@ -134,6 +114,7 @@ class Annotator {
   }
 
   save() {
+    if (!canUse('storage')) return;
     try {
       localStorage.setItem(STORAGE_PREFIX + this.postId, JSON.stringify({
         strokes: this.strokes,
@@ -180,6 +161,7 @@ class Annotator {
     this.collapsed = window.innerWidth <= 240;
     this.bar.classList.toggle('collapsed', this.collapsed);
     this.applyBarPosition();
+    this.setVisible(visible);
 
     this.resize();
     this.paint();
@@ -189,7 +171,6 @@ class Annotator {
 
     // 窗口变化后按吸附边重新收敛，避免越界
     this._onWinResize = () => {
-      if (this.bar.style.display === 'none') return; // 合并态由任务栏管理
       this.applyBarPosition();
     };
     window.addEventListener('resize', this._onWinResize);
@@ -241,7 +222,6 @@ class Annotator {
       else if (act === 'close-board') this.toggleBoard(false);
       else if (act === 'clear') this.clear();
       else if (act === 'pdf') this.exportPdf();
-      else if (act === 'detach') this.detach();
     };
     document.addEventListener('click', this.onClick, true);
 
@@ -333,8 +313,8 @@ class Annotator {
     if (this.boardOpen) requestAnimationFrame(() => this.resizeBoard());
   }
 
-  clear() {
-    if (!window.confirm(t('annotate.confirmClear'))) return;
+  async clear() {
+    if (!await glassConfirm(t('annotate.confirmClear'))) return;
     this.strokes = [];
     this.boardStrokes = [];
     this.save();
@@ -366,144 +346,40 @@ class Annotator {
       offset = 0.5;
     }
     const vertical = isVertical(edge);
-    bar.dataset.edge = edge;
     bar.classList.toggle('is-vertical', vertical);
     bar.classList.toggle('is-horizontal', !vertical);
-    bar.style.left = '';
-    bar.style.top = '';
-    bar.style.right = '';
-    bar.style.bottom = '';
-    bar.style.transform = '';
-    if (vertical) {
-      bar.style[edge] = '12px';
-      bar.style.top = `${offsetToTop(bar.offsetHeight, offset)}px`;
-    } else {
-      bar.style[edge] = '12px';
-      bar.style.left = '50%';
-    }
+    applyEdge(bar, edge, offset);
   }
 
-  /** 四边吸附：根据元素落点找最近边，竖排再算 offset */
-  snapToEdge() {
-    const rect = this.bar.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-    const distances = {
-      top: y,
-      bottom: window.innerHeight - y,
-      left: x,
-      right: window.innerWidth - x
-    };
-    const edge = EDGES.reduce((a, b) => distances[a] < distances[b] ? a : b);
-    const offset = isVertical(edge) ? topToOffset(rect.height, rect.top) : 0.5;
-    this.pos = { edge, offset };
+  /** 四边吸附：根据元素落点找最近边与偏移 */
+  snapToEdge(pos) {
+    const next = pos || this.pos;
+    this.pos = { edge: next.edge, offset: next.offset };
     persistPos(this.pos);
     this.applyBarPosition();
   }
 
   bindDrag() {
     const bar = this.bar;
-    let dragging = false;
-    let offX = 0;
-    let offY = 0;
     const grip = bar.querySelector('.annotate-grip');
     if (!grip) return;
-
-    grip.addEventListener('pointerdown', (e) => {
-      const rect = bar.getBoundingClientRect();
-      offX = e.clientX - rect.left;
-      offY = e.clientY - rect.top;
-      dragging = true;
-      bar.classList.add('dragging');
-      bar.style.left = `${rect.left}px`;
-      bar.style.top = `${rect.top}px`;
-      bar.style.right = 'auto';
-      bar.style.transform = 'none';
-      try { grip.setPointerCapture(e.pointerId); } catch (_) { /* 合成事件无活动指针时忽略 */ }
-      e.preventDefault();
+    // 独立浮动：仅做四边吸附，不再与任务栏合并
+    this._drag = bindDrag(bar, {
+      getGrip: () => grip,
+      onSnap: (pos) => this.snapToEdge(pos)
     });
-    grip.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      bar.style.left = `${clamp(e.clientX - offX, 0, window.innerWidth - bar.offsetWidth)}px`;
-      bar.style.top = `${clamp(e.clientY - offY, 0, window.innerHeight - bar.offsetHeight)}px`;
-    });
-    const end = (e) => {
-      if (!dragging) return;
-      dragging = false;
-      bar.classList.remove('dragging');
-      const rect = bar.getBoundingClientRect();
-      // 用指针释放位置判断与任务栏的距离（竖排长条的中心点不适合做判断）
-      const px = e?.clientX ?? (rect.left + rect.width / 2);
-      const py = e?.clientY ?? (rect.top + rect.height / 2);
-      const docks = [...document.querySelectorAll('.kz-dock')];
-      const near = docks.some((dock) => {
-        const r = dock.getBoundingClientRect();
-        const dx = Math.max(r.left - px, 0, px - r.right);
-        const dy = Math.max(r.top - py, 0, py - r.bottom);
-        return Math.hypot(dx, dy) < MERGE_DISTANCE;
-      });
-      if (near) this.merge(px, py);
-      else this.snapToEdge();
-    };
-    grip.addEventListener('pointerup', end);
-    grip.addEventListener('pointercancel', end);
-    // 兜底：pointer capture 在部分场景（如合成事件）下不派发到 grip
-    this._dragEnd = end;
-    this._onDocUp = (e) => { if (dragging) end(e); };
-    document.addEventListener('pointerup', this._onDocUp);
-    document.addEventListener('pointercancel', this._onDocUp);
   }
 
-  merge(px, py) {
-    const docks = [...document.querySelectorAll('.kz-dock')];
-    if (!docks.length) return;
-    // 选距离最近的任务栏
-    if (px === undefined) {
-      const rect = this.bar.getBoundingClientRect();
-      px = rect.left + rect.width / 2;
-      py = rect.top + rect.height / 2;
-    }
-    const target = docks.sort((a, b) => {
-      const ra = a.getBoundingClientRect(); const rb = b.getBoundingClientRect();
-      const da = Math.hypot(Math.max(ra.left - px, 0, px - ra.right), Math.max(ra.top - py, 0, py - ra.bottom));
-      const db = Math.hypot(Math.max(rb.left - px, 0, px - rb.right), Math.max(rb.top - py, 0, py - rb.bottom));
-      return da - db;
-    })[0];
-    this.bar.style.display = 'none';
-    const group = document.createElement('div');
-    group.className = 'dock-annotate-group';
-    group.innerHTML = `<span class="dock-sep"></span>${this.toolbarHtml()}<button type="button" class="annotate-btn" data-act="detach" title="${t('annotate.drag')}">${icon('external', 16)}</button>`;
-    target.appendChild(group);
-    // 隐藏合并组里的 grip（任务栏自带把手）
-    const g = group.querySelector('.annotate-grip');
-    if (g) g.style.display = 'none';
-    setMerged(true);
-  }
-
-  detach() {
-    document.querySelectorAll('.dock-annotate-group').forEach((g) => g.remove());
-    this.bar.style.display = '';
-    this.applyBarPosition();
-    setMerged(false);
-  }
-
-  /** 任务栏重建后若处于合并态，重新合并 */
-  resyncMerge() {
-    if (!merged) return;
-    if (this.bar.style.display === 'none' && document.querySelector('.dock-annotate-group')) return;
-    document.querySelectorAll('.dock-annotate-group').forEach((g) => g.remove());
-    this.merge();
+  setVisible(value) {
+    this.bar.hidden = !value;
+    this.bar.classList.toggle('is-hidden', !value);
   }
 
   destroy() {
     try { this.ro?.disconnect(); } catch (_) { /* ignore */ }
     if (this._onWinResize) window.removeEventListener('resize', this._onWinResize);
     document.removeEventListener('click', this.onClick, true);
-    if (this._onDocUp) {
-      document.removeEventListener('pointerup', this._onDocUp);
-      document.removeEventListener('pointercancel', this._onDocUp);
-    }
-    document.querySelectorAll('.dock-annotate-group').forEach((g) => g.remove());
+    this._drag?.destroy();
     this.canvas?.remove();
     this.board?.remove();
     this.bar?.remove();
@@ -515,6 +391,22 @@ class Annotator {
   }
 }
 
+/** 任务栏批注按钮：切换批注栏显示 */
+export function toggleAnnotator() {
+  if (!active) return false;
+  setVisible(!visible);
+  active.setVisible(visible);
+  return visible;
+}
+
+export function isAnnotatorVisible() {
+  return visible;
+}
+
+export function hasAnnotator() {
+  return Boolean(active);
+}
+
 /** 路由层调用：文章页挂载，离开文章页销毁 */
 export function syncAnnotator(path) {
   const match = /^\/post\/([^/]+)$/.exec(path || '');
@@ -523,22 +415,32 @@ export function syncAnnotator(path) {
     return;
   }
   const id = decodeURIComponent(match[1]);
-  if (active && active.postId === id) {
-    active.resyncMerge();
-    return;
-  }
+  if (active && active.postId === id) return;
   if (active) { active.destroy(); active = null; }
   const content = document.querySelector('.post-content');
   if (!content) return;
   try {
     active = new Annotator(id);
-    if (merged) active.merge();
   } catch (err) {
     console.warn('批注初始化失败：', err);
   }
 }
 
-/** 任务栏重建后通知批注栏重新合并 */
+/** 任务栏重建不再影响批注栏（保留接口兼容） */
 export function notifyDockRebuilt() {
-  active?.resyncMerge();
+  /* 批注栏独立浮动，无需随任务栏重挂 */
 }
+
+/** 右键菜单指令：吸附 / 清空 / 导出 / 折叠 / 显示切换 */
+document.addEventListener('kz:annotate-command', (event) => {
+  if (!active) return;
+  const { action, edge } = event.detail || {};
+  if (action === 'snap' && EDGES.includes(edge)) {
+    active.snapToEdge({ edge, offset: 0.5 });
+  } else if (action === 'clear') active.clear();
+  else if (action === 'pdf') active.exportPdf();
+  else if (action === 'toggle') {
+    active.collapsed = !active.collapsed;
+    active.bar.classList.toggle('collapsed', active.collapsed);
+  } else if (action === 'visible') toggleAnnotator();
+});

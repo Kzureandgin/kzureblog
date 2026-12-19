@@ -90,10 +90,10 @@ write_json(posts_path, posts_data)
 # ---------- 3. 站点/分类/标签/友链/关于/收藏 ----------
 COMMON_EN = {
     'site.json': {
-        'titleEn': 'KZ. Notes',
+        'titleEn': 'Kzure Lab',
         'seoTitleEn': 'Notes on Electrical Control & Frontend Dev',
         'subtitleEn': 'Notes between code, design and life',
-        'descriptionEn': "KZ. Notes — Kzure's personal tech blog about low-voltage electrical components, circuit analysis, frontend development and indie web building.",
+        'descriptionEn': "Kzure Lab — Kzure's personal tech blog about low-voltage electrical components, circuit analysis, frontend development and indie web building.",
     },
     'categories.json': {
         'categories': {
@@ -213,7 +213,7 @@ SKILL_EN = {'SVG / 动效':'SVG / Animation','Node.js 工具链':'Node.js Toolin
 for s in d.get('skills', []):
     fill(s, 'nameEn', SKILL_EN.get(s.get('name'), s.get('name')), 'skill')
 TIME_EN = {
-    '搭建 KZ. 手记': ('Built KZ. Notes','Rebuilt a personal blog as a pure static site with a built-in Markdown component.'),
+    '搭建 Kzure Lab': ('Built Kzure Lab','Rebuilt a personal blog as a pure static site with a built-in Markdown component.'),
     '使用hexo技术': ('Started with Hexo','Built my first blog and learned Markdown.'),
 }
 for t in d.get('timeline', []):

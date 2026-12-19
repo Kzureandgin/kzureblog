@@ -101,7 +101,7 @@ export function initSEO() {
  */
 export function updateSEO({ title, description, keywords, path = '/', image, type = 'website' }) {
   const s = site();
-  const fullTitle = title ? `${title} | ${s.title || 'KZ. 手记'}` : (s.title || 'KZ. 手记');
+  const fullTitle = title ? `${title} | ${s.title || 'Kzure Lab'}` : (s.title || 'Kzure Lab');
   const desc = description || s.description || '';
   const kw = [...new Set([...(keywords || []), ...(s.keywords || [])])].join(', ');
   // 站点使用 hash 路由，规范 URL 需带 # 前缀，避免爬虫误判为不存在的路径

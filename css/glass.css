@@ -1,0 +1,595 @@
+/* ============================================================
+   glass.css — 液态玻璃：全局右键菜单 + 所有弹窗统一外观
+   磨砂玻璃质感：半透明底色 + 细白边 + 模糊背景（无高光）
+   ============================================================ */
+
+:root {
+  --glass-bg: rgba(18, 18, 18, 0.6);
+  --glass-bg-soft: rgba(24, 24, 24, 0.6);
+  --dock-bg: rgba(18, 18, 18, 0.6);
+  --ctx-bg: rgba(18, 18, 18, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-fg: #f2f2f2;
+  --glass-fg-mute: #a0a0a0;
+  --glass-item-hover: rgba(255, 255, 255, 0.12);
+  --glass-item-active: rgba(255, 255, 255, 0.2);
+  --glass-divider: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+  --glass-blur: 11px;
+  --glass-saturate: 60%;
+}
+
+[data-theme="sepia"] {
+  --glass-bg: rgba(60, 56, 48, 0.6);
+  --glass-bg-soft: rgba(70, 66, 56, 0.6);
+  --dock-bg: rgba(60, 56, 48, 0.6);
+  --ctx-bg: rgba(60, 56, 48, 0.6);
+  --glass-fg: #f5f2ea;
+  --glass-fg-mute: #c9c2b2;
+  --glass-item-hover: rgba(255, 255, 255, 0.14);
+  --glass-item-active: rgba(255, 255, 255, 0.22);
+  --glass-divider: rgba(255, 255, 255, 0.16);
+}
+
+/* 浅色主题：磨砂白玻璃，仍保留细白边与高光 */
+html:not([data-theme="dark"]):not([data-theme="sepia"]) {
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-bg-soft: rgba(255, 255, 255, 0.6);
+  --dock-bg: rgba(255, 255, 255, 0.6);
+  --ctx-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-fg: #1a1a1a;
+  --glass-fg-mute: #6b6b6b;
+  --glass-item-hover: rgba(0, 0, 0, 0.06);
+  --glass-item-active: rgba(0, 0, 0, 0.11);
+  --glass-divider: rgba(0, 0, 0, 0.09);
+  --glass-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- 液态玻璃通用表面 ---------- */
+.glass-surface {
+  position: relative;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: var(--glass-bg);
+  color: var(--glass-fg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-shadow);
+  overflow: visible;
+}
+
+/* ============================================================
+   全局自定义右键菜单
+   ============================================================ */
+.ctx-menu {
+  position: fixed;
+  z-index: 10000;
+  background: var(--ctx-bg);
+  min-width: 188px;
+  max-width: min(280px, calc(100vw - 24px));
+  padding: 6px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  animation: ctx-in 140ms ease-out;
+}
+
+.ctx-menu.is-open {
+  display: flex;
+}
+
+@keyframes ctx-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ctx-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--glass-fg);
+  font: inherit;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease;
+}
+
+.ctx-item:hover,
+.ctx-item:focus-visible {
+  background: var(--glass-item-hover);
+  outline: none;
+}
+
+.ctx-item:active {
+  background: var(--glass-item-active);
+}
+
+.ctx-item svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--glass-fg-mute);
+}
+
+.ctx-item[data-tone="danger"] {
+  color: #e5484d;
+}
+
+.ctx-item[data-tone="danger"] svg {
+  color: #e5484d;
+}
+
+.ctx-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--glass-divider);
+}
+
+.ctx-label {
+  padding: 4px 10px 6px;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--glass-fg-mute);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   自定义确认弹窗（替代 window.confirm）
+   ============================================================ */
+.glass-confirm {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.36);
+  animation: ctx-in 140ms ease-out;
+}
+
+.glass-confirm[hidden] {
+  display: none;
+}
+
+.glass-confirm-box {
+  width: min(400px, 100%);
+  padding: 22px 24px 18px;
+}
+
+.glass-confirm-title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.glass-confirm-msg {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--glass-fg-mute);
+  overflow-wrap: anywhere;
+}
+
+.glass-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.glass-confirm-actions button {
+  appearance: none;
+  padding: 8px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  background: var(--glass-item-hover);
+  color: var(--glass-fg);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.glass-confirm-actions button:hover {
+  background: var(--glass-item-active);
+}
+
+.glass-confirm-actions button[data-role="ok"] {
+  background: var(--glass-fg);
+  color: var(--glass-bg);
+  border-color: var(--glass-fg);
+}
+
+/* ============================================================
+   已有弹窗统一液态玻璃：搜索框 / 主题菜单 / 批注白板 / 任务栏
+   ============================================================ */
+.home-search-dialog,
+.theme-menu,
+.annotate-board,
+.kz-dock {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-shadow);
+}
+
+/* 任务栏：90% 不透明 */
+.kz-dock { background: var(--dock-bg); }
+
+.home-search-dialog { color: var(--glass-fg); }
+.home-search-dialog-head strong { color: var(--glass-fg); }
+.home-search-close {
+  background: var(--glass-item-hover);
+  color: var(--glass-fg);
+  border-color: var(--glass-border);
+}
+.home-search-field { border-color: var(--glass-border); color: var(--glass-fg-mute); }
+.home-search-field input { color: var(--glass-fg); }
+.home-search-field input::placeholder { color: var(--glass-fg-mute); }
+.home-search-filters select,
+.home-search-filters input[type="date"] {
+  background: var(--glass-bg-soft);
+  color: var(--glass-fg);
+  border-color: var(--glass-border);
+}
+.home-search-dropdown { border-color: var(--glass-border); }
+.home-search-option {
+  background: transparent;
+  color: var(--glass-fg);
+  border-bottom-color: var(--glass-divider);
+}
+.home-search-option:hover { background: var(--glass-item-hover); }
+.home-search-hint,
+.home-search-dialog-foot span,
+.home-search-option-meta { color: var(--glass-fg-mute); }
+.home-search-dialog-foot button {
+  background: var(--glass-item-hover);
+  color: var(--glass-fg);
+  border-color: var(--glass-border);
+}
+.home-search-dialog-foot button:hover { background: var(--glass-item-active); }
+
+.theme-menu { color: var(--glass-fg); }
+.theme-menu-title,
+.theme-option-text small { color: var(--glass-fg-mute); }
+.theme-option { color: var(--glass-fg); }
+.theme-option:hover { background: var(--glass-item-hover); }
+.theme-option.active { background: var(--glass-item-active); color: var(--glass-fg); }
+
+.annotate-board { border-color: var(--glass-border); }
+.annotate-board-head { border-bottom-color: var(--glass-divider); }
+.annotate-board-head strong,
+.annotate-board-close { color: var(--glass-fg); }
+
+/* 维护页跳转弹层（test/ 独立页面） */
+.redirect-box {
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-shadow);
+  color: var(--glass-fg);
+  padding: 28px 24px;
+}
+.redirect-domain,
+.redirect-countdown,
+.redirect-label { color: var(--glass-fg-mute); }
+.redirect-countdown span { color: var(--glass-fg); }
+.redirect-actions .btn {
+  border-color: var(--glass-border);
+  background: var(--glass-item-hover);
+  color: var(--glass-fg);
+}
+.redirect-actions .btn-primary {
+  background: var(--glass-fg);
+  border-color: var(--glass-fg);
+  color: var(--glass-bg);
+}
+
+/* 批注栏隐藏（任务栏批注按钮切换） */
+.annotate-bar[hidden],
+.annotate-bar.is-hidden {
+  display: none !important;
+}
+
+/* 拖动中提升层级与反馈 */
+.kz-dock.dragging,
+.annotate-bar.dragging {
+  z-index: 10002;
+  opacity: 0.92;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================================
+   Cookie 同意弹窗 / 设置模态框（液态玻璃）
+   ============================================================ */
+.cookie-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 10004;
+  width: min(680px, calc(100vw - 32px));
+  display: none;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  transform: translateX(-50%);
+  animation: cookie-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.cookie-banner.is-open { display: flex; }
+@keyframes cookie-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+.cookie-banner-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--glass-item-hover);
+  color: var(--glass-fg);
+}
+.cookie-banner-body { flex: 1; min-width: 0; }
+.cookie-banner-title { display: block; font-size: 0.92rem; margin-bottom: 4px; }
+.cookie-banner-desc { margin: 0; font-size: 0.78rem; line-height: 1.55; color: var(--glass-fg-mute); }
+.cookie-banner-actions { display: flex; flex: none; gap: 8px; }
+
+.cookie-btn {
+  appearance: none;
+  padding: 8px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  background: var(--glass-item-hover);
+  color: var(--glass-fg);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease;
+}
+.cookie-btn:hover { background: var(--glass-item-active); }
+.cookie-btn-primary {
+  background: var(--glass-fg);
+  color: var(--glass-bg);
+  border-color: var(--glass-fg);
+}
+
+.cookie-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10005;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.36);
+  animation: ctx-in 140ms ease-out;
+}
+.cookie-modal[hidden] { display: none; }
+.cookie-modal-box {
+  width: min(520px, 100%);
+  max-height: min(86vh, 720px);
+  overflow: auto;
+  padding: 22px 24px 18px;
+  color: var(--glass-fg);
+}
+.cookie-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cookie-modal-head strong { font-size: 1rem; }
+.cookie-modal-close {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  background: var(--glass-item-hover);
+  color: var(--glass-fg);
+  cursor: pointer;
+}
+.cookie-modal-desc {
+  margin: 12px 0 18px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--glass-fg-mute);
+}
+.cookie-modal-rows { display: flex; flex-direction: column; gap: 10px; }
+.cookie-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  background: var(--glass-item-hover);
+  cursor: pointer;
+}
+.cookie-row-main { flex: 1; min-width: 0; }
+.cookie-row-main strong { display: block; font-size: 0.86rem; }
+.cookie-row-main small { display: block; margin-top: 3px; font-size: 0.72rem; line-height: 1.5; color: var(--glass-fg-mute); }
+.cookie-row input[type="checkbox"] { flex: none; width: 18px; height: 18px; accent-color: var(--accent); }
+.cookie-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .cookie-banner { flex-wrap: wrap; }
+  .cookie-banner-actions { width: 100%; }
+  .cookie-banner-actions .cookie-btn { flex: 1; }
+}
+
+/* ============================================================
+   SEO 静态骨架：源码中保留语义标题，JS 接管后立即替换
+   正常浏览时隐藏，避免闪烁；爬虫读取 HTML 源码仍可见
+   ============================================================ */
+.seo-skeleton {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   WinUI3 风格页面切换
+   ============================================================ */
+.site-main.page-enter {
+  animation: winui-page-in 240ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes winui-page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-main.page-enter { animation: none; }
+}
+
+/* ============================================================
+   WinUI3 风格导航坞
+   ============================================================ */
+.kz-dock .dock-nav-link,
+.kz-dock .dock-btn {
+  position: relative;
+}
+
+/* 选中指示条：横向在底部，竖向在左侧 */
+.kz-dock .dock-nav-link::before {
+  content: "";
+  position: absolute;
+  background: var(--accent);
+  border-radius: 3px;
+  opacity: 0;
+  transform: scaleY(0.4);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.kz-dock.is-horizontal .dock-nav-link::before {
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 2px;
+  transform: scaleX(0.4);
+}
+.kz-dock.is-vertical .dock-nav-link::before {
+  left: 2px;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+}
+.kz-dock .dock-nav-link.active::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 选中态：WinUI3 亚克力高亮 */
+.kz-dock .dock-nav-link.active {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.kz-dock .dock-nav-link:hover {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.kz-dock .dock-btn:hover {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.kz-dock .dock-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.kz-dock .dock-btn:disabled:hover {
+  background: transparent;
+}
+.kz-dock .dock-btn.active#dock-annotate {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+
+/* 竖向坞：只显示图标，不显示文字 */
+.kz-dock.is-vertical .dock-nav-link .dock-nav-label { display: none; }
+.kz-dock.is-vertical .dock-nav-link,
+.kz-dock.is-vertical .dock-btn {
+  width: 30px;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+}
+
+/* WinUI3 悬停提示（data-tip） */
+.kz-dock [data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 10003;
+  padding: 6px 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-shadow);
+  color: var(--glass-fg);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+.kz-dock.is-horizontal [data-tip]::after {
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+}
+.kz-dock.is-vertical[data-edge="left"] [data-tip]::after {
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.kz-dock.is-vertical[data-edge="right"] [data-tip]::after {
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.kz-dock [data-tip]:hover::after {
+  opacity: 1;
+}
+
+/* 竖向坞功能按钮的当前主题图标同步 */
+.kz-dock.is-vertical .dock-btn svg { width: 18px; height: 18px; }
+
+/* 触摸设备：去掉 hover 残影 */
+@media (hover: none) {
+  .ctx-item:hover { background: transparent; }
+  .ctx-item:active { background: var(--glass-item-active); }
+}
+
+/* 窄屏：右键菜单与确认弹窗缩放 */
+@media (max-width: 480px) {
+  .ctx-menu { min-width: 168px; }
+  .glass-confirm-box { padding: 18px 18px 14px; }
+}
