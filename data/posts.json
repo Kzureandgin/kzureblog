@@ -1,6 +1,88 @@
 {
   "posts": [
     {
+      "id": "whaleisland-ui",
+      "title": "Whaleisland UI：两个文件搭起一套网站架构",
+      "date": "2026-12-20",
+      "updated": "2026-12-20",
+      "type": "md",
+      "file": "content/posts/ch/whaleisland-ui.md",
+      "summary": "介绍 Whaleisland UI：把液态玻璃、悬浮任务栏、JSON 右键菜单、页面导航、主题与五级设备响应式打包成两个零依赖文件，输入网址即可使用。",
+      "keywords": [
+        "Whaleisland UI",
+        "前端框架",
+        "液态玻璃",
+        "悬浮任务栏",
+        "JSON 配置",
+        "零依赖",
+        "CDN"
+      ],
+      "categories": [
+        "开发"
+      ],
+      "tags": [
+        "前端开发",
+        "UI 框架",
+        "静态站点"
+      ],
+      "featured": false,
+      "cover": "./assets/covers/whaleisland-ui.webp",
+      "titleEn": "Whaleisland UI: A Website Architecture in Two Files",
+      "summaryEn": "Introducing Whaleisland UI: liquid glass, a floating taskbar, JSON context menus, page navigation, themes and five-level responsiveness packed into two zero-dependency files.",
+      "keywordsEn": [
+        "Whaleisland UI",
+        "frontend",
+        "liquid glass",
+        "floating dock",
+        "JSON config",
+        "zero dependency",
+        "CDN"
+      ],
+      "fileEn": "content/posts/en/whaleisland-ui-en.md"
+    },
+    {
+      "id": "kzureblog-guide",
+      "title": "Kzureblog 使用介绍",
+      "date": "2026-12-19",
+      "updated": "2026-12-19",
+      "type": "md",
+      "file": "content/posts/ch/kzureblog-guide.md",
+      "summary": "用截图一步步介绍 Kzureblog：首页浏览、高级搜索、文章批注、任务栏四边吸附、Cookie 同意与设置、主题语言切换。",
+      "keywords": [
+        "Kzureblog",
+        "使用介绍",
+        "搜索",
+        "批注",
+        "任务栏",
+        "Cookie",
+        "主题",
+        "语言"
+      ],
+      "categories": [
+        "开发"
+      ],
+      "tags": [
+        "Kzureblog",
+        "使用介绍",
+        "静态站点"
+      ],
+      "featured": false,
+      "cover": "./assets/covers/kzureblog-guide.webp",
+      "titleEn": "Using Kzureblog",
+      "summaryEn": "A screenshot-by-screenshot guide to Kzureblog: browsing, advanced search, annotations, edge-snapping taskbar, cookie consent and settings, theme and language switching.",
+      "keywordsEn": [
+        "Kzureblog",
+        "Guide",
+        "Search",
+        "Annotations",
+        "Taskbar",
+        "Cookie",
+        "Theme",
+        "Language"
+      ],
+      "fileEn": "content/posts/en/kzureblog-guide-en.md"
+    },
+    {
       "id": "kzureblog-26h6-1205-release",
       "title": "Kzureblog 26H6 1205 版发行说明",
       "date": "2026-12-19",
@@ -46,46 +128,91 @@
       "fileEn": "content/posts/en/kzureblog-26h6-1205-release-en.md"
     },
     {
-      "id": "kzureblog-guide",
-      "title": "Kzureblog 使用介绍",
+      "id": "dynamic-braking",
+      "title": "能耗制动：让电机把动能变成热量",
       "date": "2026-12-19",
       "updated": "2026-12-19",
       "type": "md",
-      "file": "content/posts/ch/kzureblog-guide.md",
-      "summary": "用截图一步步介绍 Kzureblog：首页浏览、高级搜索、文章批注、任务栏四边吸附、Cookie 同意与设置、主题语言切换。",
+      "file": "content/posts/ch/dynamic-braking.md",
+      "summary": "讲清能耗制动的原理与接线：直流通入定子建立静止磁场，产生反向转矩，把动能变成电阻热量；含控制电路互锁、制动电阻选择、与反接制动的对比及故障排查。",
       "keywords": [
-        "Kzureblog",
-        "使用介绍",
-        "搜索",
-        "批注",
-        "任务栏",
-        "Cookie",
-        "主题",
-        "语言"
+        "能耗制动",
+        "直流制动",
+        "异步电动机",
+        "制动电阻",
+        "接触器互锁",
+        "反接制动",
+        "电气控制"
       ],
       "categories": [
-        "开发"
+        "电工基础",
+        "工厂电气"
       ],
       "tags": [
-        "Kzureblog",
-        "使用介绍",
-        "静态站点"
+        "能耗制动",
+        "电气控制",
+        "电动机"
       ],
       "featured": false,
-      "cover": "./assets/covers/kzureblog-guide.webp",
-      "titleEn": "Using Kzureblog",
-      "summaryEn": "A screenshot-by-screenshot guide to Kzureblog: browsing, advanced search, annotations, edge-snapping taskbar, cookie consent and settings, theme and language switching.",
+      "cover": "./assets/covers/dynamic-braking.webp",
+      "titleEn": "Dynamic Braking: Turning Motion into Heat",
+      "summaryEn": "How dynamic braking works: DC into the stator creates a stationary field and reverse torque, turning kinetic energy into heat. Includes interlocking, resistor selection, comparison with plugging and troubleshooting.",
       "keywordsEn": [
-        "Kzureblog",
-        "Guide",
-        "Search",
-        "Annotations",
-        "Taskbar",
-        "Cookie",
-        "Theme",
-        "Language"
+        "dynamic braking",
+        "DC braking",
+        "induction motor",
+        "braking resistor",
+        "interlocking",
+        "plugging",
+        "electrical control"
       ],
-      "fileEn": "content/posts/en/kzureblog-guide-en.md"
+      "fileEn": "content/posts/en/dynamic-braking-en.md"
+    },
+    {
+      "id": "class2-4",
+      "title": "放大器的反馈：概念、类型判断与典型应用",
+      "date": "2026-12-13",
+      "updated": "2026-12-13",
+      "type": "md",
+      "file": "content/posts/ch/class2-4.md",
+      "fileEn": "content/posts/en/class2-4en.md",
+      "summary": "放大器反馈入门：反馈的概念与闭环增益、负反馈对性能的改善、正/负与电压/电流、串联/并联的判断方法，含瞬时极性法示例、练习与四种组态应用。",
+      "keywords": [
+        "反馈",
+        "负反馈",
+        "正反馈",
+        "电压反馈",
+        "电流反馈",
+        "串联反馈",
+        "并联反馈",
+        "瞬时极性法",
+        "闭环增益",
+        "放大器"
+      ],
+      "categories": [
+        "电子技术"
+      ],
+      "tags": [
+        "电子技术",
+        "反馈",
+        "放大电路"
+      ],
+      "featured": false,
+      "cover": "./assets/covers/class2-4.webp",
+      "titleEn": "Feedback in Amplifiers: Concepts, Type Judgment and Applications",
+      "summaryEn": "A guide to amplifier feedback: closed-loop gain, how negative feedback improves performance, and how to judge positive/negative, voltage/current and series/shunt feedback, with examples, exercises and four topologies.",
+      "keywordsEn": [
+        "Feedback",
+        "Negative feedback",
+        "Positive feedback",
+        "Voltage feedback",
+        "Current feedback",
+        "Series feedback",
+        "Shunt feedback",
+        "Instantaneous polarity",
+        "Closed-loop gain",
+        "Amplifier"
+      ]
     },
     {
       "id": "class1-9",
@@ -133,93 +260,6 @@
         "Motor control",
         "Double interlocking"
       ]
-    },
-    {
-      "id": "notice-migration",
-      "title": "公告：旧博客迁移完成，新博客正式启用",
-      "date": "2026-12-5",
-      "updated": "2026-12-5",
-      "type": "md",
-      "file": "content/posts/ch/notice-migration.md",
-      "fileEn": "content/posts/en/notice-migrationen.md",
-      "summary": "旧博客全部文章已迁移至新站，所有迁移文章日期统一标注为 2026 年 12 月 5 日。同时介绍新博客的纯静态架构、双语阅读、悬浮任务栏、四种主题、五档设备适配等新功能。",
-      "keywords": [
-        "公告",
-        "博客迁移",
-        "新博客",
-        "静态博客",
-        "Kzure Lab"
-      ],
-      "categories": [
-        "公告"
-      ],
-      "tags": [
-        "公告",
-        "迁移",
-        "博客"
-      ],
-      "featured": true,
-      "cover": "./assets/covers/notice-migration.webp",
-      "titleEn": "Announcement: Old Blog Migration Complete, New Site Live",
-      "summaryEn": "All posts from the old blog have been migrated, dated December 5, 2026. This post also introduces the new static site with bilingual reading, floating dock, four themes and five device tiers."
-    },
-    {
-      "id": "aiuse",
-      "title": "和 AI 在 2023 相见年，我认为每个人必须会用",
-      "date": "2026-12-5",
-      "updated": "2026-12-5",
-      "type": "md",
-      "file": "content/posts/ch/aiuse.md",
-      "fileEn": "content/posts/en/aiuseen.md",
-      "summary": "关于 AI 的个人观察：为什么要用 AI、它能做什么、网页版 AI 的隐私问题、本地部署的重要性，以及如何真正掌握 AI。",
-      "keywords": [
-        "AI",
-        "DeepSeek",
-        "开发",
-        "随笔"
-      ],
-      "categories": [
-        "随笔"
-      ],
-      "tags": [
-        "随笔",
-        "AI",
-        "技术思考"
-      ],
-      "featured": false,
-      "cover": "./assets/covers/aiuse.webp",
-      "titleEn": "Meeting AI in 2023 — I Think Everyone Must Know How to Use It",
-      "summaryEn": "Personal observations on AI: why use it, what it can do, privacy issues with web AI, the importance of local deployment, and how to truly master it."
-    },
-    {
-      "id": "harry-potter-preview",
-      "title": "哈利波特剧版预告：那个世界又回来了",
-      "date": "2026-12-5",
-      "updated": "2026-12-5",
-      "type": "md",
-      "file": "content/posts/ch/harry-potter-preview.md",
-      "fileEn": "content/posts/en/harry-potter-previewen.md",
-      "summary": "哈利波特电视剧预告观后感：场景、选角、剧版与电影版的差异，以及为什么我们依然会被那个魔法世界打动。一篇技术之外的随笔。",
-      "keywords": [
-        "哈利波特",
-        "电视剧",
-        "预告",
-        "霍格沃茨",
-        "随笔",
-        "HBO"
-      ],
-      "categories": [
-        "随笔"
-      ],
-      "tags": [
-        "随笔",
-        "影视",
-        "哈利波特"
-      ],
-      "featured": false,
-      "cover": "./assets/covers/harry-potter-preview.webp",
-      "titleEn": "The Harry Potter Series Trailer: That World Is Back",
-      "summaryEn": "Thoughts on the Harry Potter TV trailer: settings, casting, differences from the films, and why that magical world still moves us. A post outside of tech."
     },
     {
       "id": "class1-8",
@@ -312,50 +352,101 @@
       ]
     },
     {
-      "id": "class2-4",
-      "title": "放大器的反馈：概念、类型判断与典型应用",
-      "date": "2026-12-13",
-      "updated": "2026-12-13",
+      "id": "notice-migration",
+      "title": "公告：旧博客迁移完成，新博客正式启用",
+      "date": "2026-12-5",
+      "updated": "2026-12-5",
       "type": "md",
-      "file": "content/posts/ch/class2-4.md",
-      "fileEn": "content/posts/en/class2-4en.md",
-      "summary": "放大器反馈入门：反馈的概念与闭环增益、负反馈对性能的改善、正/负与电压/电流、串联/并联的判断方法，含瞬时极性法示例、练习与四种组态应用。",
+      "file": "content/posts/ch/notice-migration.md",
+      "fileEn": "content/posts/en/notice-migrationen.md",
+      "summary": "旧博客全部文章已迁移至新站，所有迁移文章日期统一标注为 2026 年 12 月 5 日。同时介绍新博客的纯静态架构、双语阅读、悬浮任务栏、四种主题、五档设备适配等新功能。",
       "keywords": [
-        "反馈",
-        "负反馈",
-        "正反馈",
-        "电压反馈",
-        "电流反馈",
-        "串联反馈",
-        "并联反馈",
-        "瞬时极性法",
-        "闭环增益",
-        "放大器"
+        "公告",
+        "博客迁移",
+        "新博客",
+        "静态博客",
+        "Kzure Lab"
       ],
       "categories": [
-        "电子技术"
+        "公告"
       ],
       "tags": [
-        "电子技术",
-        "反馈",
-        "放大电路"
+        "公告",
+        "迁移",
+        "博客"
+      ],
+      "featured": true,
+      "cover": "./assets/covers/notice-migration.webp",
+      "titleEn": "Announcement: Old Blog Migration Complete, New Site Live",
+      "summaryEn": "All posts from the old blog have been migrated, dated December 5, 2026. This post also introduces the new static site with bilingual reading, floating dock, four themes and five device tiers."
+    },
+    {
+      "id": "hello-kz",
+      "title": "你好，Kzure Lab：一个纯静态博客的诞生",
+      "date": "2026-12-5",
+      "updated": "2026-12-5",
+      "type": "md",
+      "file": "content/posts/ch/hello-kz.md",
+      "summary": "从零搭建纯静态博客的完整记录：无服务端、数据存放于 JSON、文章用 Markdown 书写。了解为什么选择原生 HTML/CSS/JS，以及如何用最少依赖实现归档、分类、标签与搜索。",
+      "keywords": [
+        "静态博客",
+        "无服务端",
+        "JSON",
+        "Markdown",
+        "原生 JavaScript",
+        "独立开发"
+      ],
+      "categories": [
+        "开发"
+      ],
+      "tags": [
+        "开始",
+        "独立开发",
+        "静态站点"
+      ],
+      "featured": true,
+      "cover": "./assets/covers/hello-kz.webp",
+      "titleEn": "Hello, Kzure Lab: Birth of a Static Blog",
+      "summaryEn": "How a static blog was built from scratch: no backend, data in JSON, posts in Markdown, and how minimal vanilla HTML/CSS/JS powers archives, categories, tags and search.",
+      "keywordsEn": [
+        "Static blog",
+        "Serverless",
+        "JSON",
+        "Markdown",
+        "Vanilla JavaScript",
+        "Indie development"
+      ],
+      "fileEn": "content/posts/en/hello-kzen.md"
+    },
+    {
+      "id": "harry-potter-preview",
+      "title": "哈利波特剧版预告：那个世界又回来了",
+      "date": "2026-12-5",
+      "updated": "2026-12-5",
+      "type": "md",
+      "file": "content/posts/ch/harry-potter-preview.md",
+      "fileEn": "content/posts/en/harry-potter-previewen.md",
+      "summary": "哈利波特电视剧预告观后感：场景、选角、剧版与电影版的差异，以及为什么我们依然会被那个魔法世界打动。一篇技术之外的随笔。",
+      "keywords": [
+        "哈利波特",
+        "电视剧",
+        "预告",
+        "霍格沃茨",
+        "随笔",
+        "HBO"
+      ],
+      "categories": [
+        "随笔"
+      ],
+      "tags": [
+        "随笔",
+        "影视",
+        "哈利波特"
       ],
       "featured": false,
-      "cover": "./assets/covers/class2-4.webp",
-      "titleEn": "Feedback in Amplifiers: Concepts, Type Judgment and Applications",
-      "summaryEn": "A guide to amplifier feedback: closed-loop gain, how negative feedback improves performance, and how to judge positive/negative, voltage/current and series/shunt feedback, with examples, exercises and four topologies.",
-      "keywordsEn": [
-        "Feedback",
-        "Negative feedback",
-        "Positive feedback",
-        "Voltage feedback",
-        "Current feedback",
-        "Series feedback",
-        "Shunt feedback",
-        "Instantaneous polarity",
-        "Closed-loop gain",
-        "Amplifier"
-      ]
+      "cover": "./assets/covers/harry-potter-preview.webp",
+      "titleEn": "The Harry Potter Series Trailer: That World Is Back",
+      "summaryEn": "Thoughts on the Harry Potter TV trailer: settings, casting, differences from the films, and why that magical world still moves us. A post outside of tech."
     },
     {
       "id": "class2-3",
@@ -469,6 +560,48 @@
         "Amplifier circuit"
       ],
       "fileEn": "content/posts/en/class2-1en.md"
+    },
+    {
+      "id": "class1-6",
+      "title": "认识熔断器：结构原理、技术参数与选用方法",
+      "date": "2026-12-5",
+      "updated": "2026-12-5",
+      "type": "md",
+      "file": "content/posts/ch/class1-6.md",
+      "summary": "熔断器（FU）完全指南：定义与功能、插入式螺旋式等常见分类、熔体结构与电流热效应原理、安秒特性、技术参数、八条选用原则及与断路器的对比。",
+      "keywords": [
+        "熔断器",
+        "FU",
+        "熔体",
+        "短路保护",
+        "安秒特性",
+        "反时限",
+        "快速熔断器",
+        "低压电器"
+      ],
+      "categories": [
+        "工厂电气"
+      ],
+      "tags": [
+        "工厂电气",
+        "熔断器",
+        "低压电器"
+      ],
+      "featured": true,
+      "cover": "./assets/covers/class1-6.webp",
+      "titleEn": "Understanding Fuses: Structure, Parameters and Selection",
+      "summaryEn": "A complete guide to fuses (FU): definition, types, structure and the Joule-heating principle, time-current characteristics, parameters, eight selection rules and breaker comparison.",
+      "keywordsEn": [
+        "Fuse",
+        "FU",
+        "Fuse element",
+        "Short-circuit protection",
+        "Time-current characteristic",
+        "Inverse time",
+        "Fast-acting fuse",
+        "Low-voltage apparatus"
+      ],
+      "fileEn": "content/posts/en/class1-6en.md"
     },
     {
       "id": "class1-5",
@@ -589,48 +722,6 @@
       "fileEn": "content/posts/en/class1-3en.md"
     },
     {
-      "id": "class1-6",
-      "title": "认识熔断器：结构原理、技术参数与选用方法",
-      "date": "2026-12-5",
-      "updated": "2026-12-5",
-      "type": "md",
-      "file": "content/posts/ch/class1-6.md",
-      "summary": "熔断器（FU）完全指南：定义与功能、插入式螺旋式等常见分类、熔体结构与电流热效应原理、安秒特性、技术参数、八条选用原则及与断路器的对比。",
-      "keywords": [
-        "熔断器",
-        "FU",
-        "熔体",
-        "短路保护",
-        "安秒特性",
-        "反时限",
-        "快速熔断器",
-        "低压电器"
-      ],
-      "categories": [
-        "工厂电气"
-      ],
-      "tags": [
-        "工厂电气",
-        "熔断器",
-        "低压电器"
-      ],
-      "featured": true,
-      "cover": "./assets/covers/class1-6.webp",
-      "titleEn": "Understanding Fuses: Structure, Parameters and Selection",
-      "summaryEn": "A complete guide to fuses (FU): definition, types, structure and the Joule-heating principle, time-current characteristics, parameters, eight selection rules and breaker comparison.",
-      "keywordsEn": [
-        "Fuse",
-        "FU",
-        "Fuse element",
-        "Short-circuit protection",
-        "Time-current characteristic",
-        "Inverse time",
-        "Fast-acting fuse",
-        "Low-voltage apparatus"
-      ],
-      "fileEn": "content/posts/en/class1-6en.md"
-    },
-    {
       "id": "class1-2",
       "title": "认识低压断路器：结构原理、型号参数与选用方法",
       "date": "2026-12-5",
@@ -713,42 +804,32 @@
       "fileEn": "content/posts/en/class1-1en.md"
     },
     {
-      "id": "hello-kz",
-      "title": "你好，Kzure Lab：一个纯静态博客的诞生",
+      "id": "aiuse",
+      "title": "和 AI 在 2023 相见年，我认为每个人必须会用",
       "date": "2026-12-5",
       "updated": "2026-12-5",
       "type": "md",
-      "file": "content/posts/ch/hello-kz.md",
-      "summary": "从零搭建纯静态博客的完整记录：无服务端、数据存放于 JSON、文章用 Markdown 书写。了解为什么选择原生 HTML/CSS/JS，以及如何用最少依赖实现归档、分类、标签与搜索。",
+      "file": "content/posts/ch/aiuse.md",
+      "fileEn": "content/posts/en/aiuseen.md",
+      "summary": "关于 AI 的个人观察：为什么要用 AI、它能做什么、网页版 AI 的隐私问题、本地部署的重要性，以及如何真正掌握 AI。",
       "keywords": [
-        "静态博客",
-        "无服务端",
-        "JSON",
-        "Markdown",
-        "原生 JavaScript",
-        "独立开发"
+        "AI",
+        "DeepSeek",
+        "开发",
+        "随笔"
       ],
       "categories": [
-        "开发"
+        "随笔"
       ],
       "tags": [
-        "开始",
-        "独立开发",
-        "静态站点"
+        "随笔",
+        "AI",
+        "技术思考"
       ],
-      "featured": true,
-      "cover": "./assets/covers/hello-kz.webp",
-      "titleEn": "Hello, Kzure Lab: Birth of a Static Blog",
-      "summaryEn": "How a static blog was built from scratch: no backend, data in JSON, posts in Markdown, and how minimal vanilla HTML/CSS/JS powers archives, categories, tags and search.",
-      "keywordsEn": [
-        "Static blog",
-        "Serverless",
-        "JSON",
-        "Markdown",
-        "Vanilla JavaScript",
-        "Indie development"
-      ],
-      "fileEn": "content/posts/en/hello-kzen.md"
+      "featured": false,
+      "cover": "./assets/covers/aiuse.webp",
+      "titleEn": "Meeting AI in 2023 — I Think Everyone Must Know How to Use It",
+      "summaryEn": "Personal observations on AI: why use it, what it can do, privacy issues with web AI, the importance of local deployment, and how to truly master it."
     }
   ]
 }
