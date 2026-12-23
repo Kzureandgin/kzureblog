@@ -2,7 +2,7 @@
   "posts": [
     {
       "id": "aiuse",
-      "title": 学会使用 AI，提升自我能力",
+      "title": "学会使用 AI，提升自我能力",
       "date": "2026-12-23",
       "updated": "2026-12-23",
       "type": "md",
@@ -19,8 +19,8 @@
       ],
       "featured": false,
       "cover": "./assets/covers/whaleisland-ui.webp",
-      "titleEn": "，In this time how to use AI",
-      "summaryEn": "，In this time how to use AI?",
+      "titleEn": "In this time how to use AI",
+      "summaryEn": "In this time how to use AI?",
       "keywordsEn": [
         "Whaleisland UI",
         "frontend",
