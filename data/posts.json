@@ -1,6 +1,39 @@
 {
   "posts": [
     {
+      "id": "aiuse",
+      "title": 学会使用 AI，提升自我能力",
+      "date": "2026-12-23",
+      "updated": "2026-12-23",
+      "type": "md",
+      "file": "content/posts/ch/AI1.md",
+      "summary": "在当今时代如何使用AI来提高效率？",
+      "keywords": [
+        "AI学习"
+      ],
+      "categories": [
+        "开发"
+      ],
+      "tags": [
+        "前端开发"
+      ],
+      "featured": false,
+      "cover": "./assets/covers/whaleisland-ui.webp",
+      "titleEn": "，In this time how to use AI",
+      "summaryEn": "，In this time how to use AI?",
+      "keywordsEn": [
+        "Whaleisland UI",
+        "frontend",
+        "liquid glass",
+        "floating dock",
+        "JSON config",
+        "zero dependency",
+        "CDN"
+      ],
+      "fileEn": "content/posts/en/ai1-en.md"
+    },
+  "posts": [
+    {
       "id": "whaleisland-ui",
       "title": "Whaleisland UI：两个文件搭起一套网站架构",
       "date": "2026-12-20",
