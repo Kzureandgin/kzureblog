@@ -83,7 +83,7 @@ def head(title_zh, title_en, desc, keywords, canonical_name, page_css, jsonld=No
   <meta name="twitter:image" content="{OG_IMAGE}">
   <link rel="icon" href="assets/media/cover.svg" type="image/svg+xml">
   <link rel="canonical" href="{e(canonical)}">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Gingfish/WhaleislandUI@latest/dist/whaleisland-ui.css">
+  <link rel="stylesheet" href="assets/vendor/whaleisland-ui.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
@@ -108,7 +108,7 @@ def shell(name, title_zh, title_en, desc, keywords, canonical, page_css, main_ht
     </footer>
   </div>
   <noscript>本站静态内容可直接阅读；启用 JavaScript 可获得完整交互体验。</noscript>
-  <script src="https://cdn.jsdelivr.net/gh/Gingfish/WhaleislandUI@latest/dist/whaleisland-ui.js" defer></script>
+  <script src="assets/vendor/whaleisland-ui.js" defer></script>
   <script type="module" src="js/common.js"></script>
   <script type="module" src="js/pages/{name}.js"></script>
 </body>
