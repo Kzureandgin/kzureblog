@@ -1,0 +1,45 @@
+{
+  "theme": null,
+  "device": "auto",
+  "dock": {
+    "enabled": true,
+    "edge": "top",
+    "offset": 0.5,
+    "split": true,
+    "shape": "pill",
+    "height": 44,
+    "margin": 12,
+    "autoHide": false,
+    "storageKey": "kzureblog-dock",
+    "nav": [
+      { "label": "文章", "href": "index.html", "icon": "fileText" },
+      { "label": "壁纸", "href": "post.html?id=wallpapers", "icon": "image" },
+      { "label": "归档", "href": "archive.html", "icon": "archive" },
+      { "label": "标签", "href": "tags.html", "icon": "tag" },
+      { "label": "分类", "href": "categories.html", "icon": "grid" },
+      { "label": "关于", "href": "about.html", "icon": "user" },
+      { "label": "友情链接", "href": "links.html", "icon": "link" },
+      { "label": "留言板", "href": "guestbook.html", "icon": "pen" },
+      { "label": "网站收藏", "href": "bookmarks.html", "icon": "bookmark" }
+    ],
+    "tools": ["search", "annotate", "lang", "theme", "top"]
+  },
+  "glass": { "opacity": 0.6, "blur": 11, "saturate": 60 },
+  "router": { "enabled": false },
+  "navIndicator": { "enabled": true },
+  "pageNav": { "toc": false, "breadcrumb": false, "links": [] },
+  "contextMenu": {
+    "enabled": true,
+    "builtin": true,
+    "items": [
+      { "type": "label", "label": "快捷入口" },
+      { "label": "回到首页", "icon": "home", "action": "link", "value": "index.html" },
+      { "label": "搜索文章", "icon": "search", "action": "emit", "value": "fans:search" },
+      { "type": "separator" },
+      { "label": "任务栏贴左", "icon": "arrowLeft", "action": "dock", "value": "left" },
+      { "label": "任务栏贴底", "icon": "arrowDown", "action": "dock", "value": "bottom" }
+    ]
+  },
+  "externalConfirm": { "enabled": true, "seconds": 5 },
+  "cookie": { "enabled": true }
+}

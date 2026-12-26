@@ -1,0 +1,128 @@
+/* css/pages/search.css — 从原 css/pages.css 拆分，UI 保持一致 */
+/* ============================================================
+   十、搜索页
+   ============================================================ */
+.search-panel { margin-bottom: 18px; }
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  height: 58px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s ease;
+}
+.search-field:focus-within { border-color: var(--accent); }
+.search-field .icon { color: var(--accent); }
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+.search-field input::placeholder { color: var(--text-mute); }
+.search-kbd {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text-mute);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2px 7px;
+}
+.search-advanced {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.search-advanced summary {
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 0.86rem;
+  color: var(--text-soft);
+}
+.search-advanced-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  padding: 0 16px 16px;
+}
+.search-advanced-body label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.76rem;
+  color: var(--text-mute);
+}
+.search-advanced-body select,
+.search-advanced-body input[type="date"] {
+  min-width: 150px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.84rem;
+}
+.search-advanced-body button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+.search-advanced-body button:hover { border-color: var(--border-strong); }
+.search-meta { font-size: 0.85rem; color: var(--text-soft); margin: 0 2px 16px; min-height: 1.2em; }
+.search-results { display: flex; flex-direction: column; gap: 14px; }
+.search-placeholder,
+.search-no-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 220px;
+  padding: 40px 20px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--text-mute);
+  text-align: center;
+}
+.search-placeholder .icon,
+.search-no-result .icon { color: var(--accent); opacity: 0.55; }
+.search-placeholder p,
+.search-no-result p { font-size: 1rem; color: var(--text-soft); margin: 4px 0 0; }
+.search-placeholder span,
+.search-no-result span { font-size: 0.82rem; }
+.search-result {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.search-result:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+.search-result-title { font-size: 1.22rem; margin-bottom: 8px; }
+.search-result-title a { transition: color 0.2s ease; }
+.search-result-title a:hover { color: var(--accent); }
+.search-result-snippet { font-size: 0.9rem; color: var(--text-soft); line-height: 1.75; margin-bottom: 14px; }
+.search-result-snippet mark,
+.search-result-title mark {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 12px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+.search-result-footer { display: flex; align-items: center; gap: 12px; font-size: 0.8rem; color: var(--text-mute); }
+.search-result-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+

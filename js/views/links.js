@@ -32,7 +32,7 @@ export function renderLinks() {
           <a class="btn btn-primary btn-sm" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">
             ${icon('external', 15)}${t('action.visitNow')}
           </a>
-          <a class="btn btn-ghost btn-sm" href="#/site/links/${idx}">
+          <a class="btn btn-ghost btn-sm" href="site.html?source=links&id=${idx}">
             ${icon('eye', 15)}${t('action.view')}
           </a>
         </div>

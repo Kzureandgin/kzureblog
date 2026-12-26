@@ -1,0 +1,126 @@
+/* css/pages/categories.css — 从原 css/pages.css 拆分，UI 保持一致 */
+/* ============================================================
+   三、分类总览：分组标签 + 单行横向分类栏
+   ============================================================ */
+.cat-page { position: relative; margin-top: 8px; padding-bottom: 18px; }
+.cat-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cat-tab {
+  padding: 7px 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+.cat-tab:hover { border-color: var(--border-strong); }
+.cat-tab.active {
+  background: var(--bg-soft);
+  border-color: var(--border-strong);
+  color: var(--text);
+  font-weight: 600;
+}
+.cat-summary { font-size: 0.78rem; color: var(--text-mute); }
+.cat-rail-wrap {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 14px;
+}
+.cat-rail {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  width: max-content;
+  min-width: 100%;
+}
+.cat-column {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 300px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.cat-column[hidden] { display: none; }
+.cat-column-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.cat-column-icon {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  color: var(--text-soft);
+}
+.cat-column-text { flex: 1; min-width: 0; }
+.cat-column-text h2 { margin: 0 0 4px; font-size: 1rem; }
+.cat-column-text h2 a { color: var(--text); }
+.cat-column-text h2 a:hover { color: var(--accent); }
+.cat-column-text p {
+  font-size: 0.78rem;
+  color: var(--text-mute);
+  line-height: 1.5;
+}
+.cat-column-count {
+  flex: none;
+  font-size: 0.78rem;
+  color: var(--text-mute);
+}
+.cat-column-list-wrap { position: relative; }
+.cat-column-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 14px 0 0;
+  max-height: 440px;
+  overflow-y: auto;
+}
+.cat-column-list li + li { margin-top: 12px; }
+.cat-post { display: block; color: var(--text); }
+.cat-post-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.cat-post-cover img { width: 100%; height: 100%; object-fit: cover; }
+.cat-post-title {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.cat-post time {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--text-mute);
+}
+.cat-empty { color: var(--text-mute); padding: 32px 0; }
+

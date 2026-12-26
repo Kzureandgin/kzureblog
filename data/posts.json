@@ -1,6 +1,47 @@
 {
   "posts": [
     {
+      "id": "wallpapers",
+      "title": "流光玻璃壁纸合集（24 张 · 轻量高清可下载）",
+      "date": "2026-12-26",
+      "updated": "2026-12-26",
+      "type": "html",
+      "file": "content/posts/ch/wallpapers.html",
+      "summary": "24 张 Kzure 手绘底图、AI 辅助上色的流光玻璃壁纸，横屏 1824×1280 与竖屏 1152×2048 各 12 张；展示用 WebP，下载用轻量高清 JPG；禁止商业，仅个人使用。",
+      "keywords": [
+        "壁纸",
+        "高清壁纸",
+        "手绘底图",
+        "AI上色",
+        "轻量高清",
+        "WebP",
+        "禁止商业",
+        "个人使用"
+      ],
+      "categories": [
+        "壁纸"
+      ],
+      "tags": [
+        "壁纸",
+        "高清壁纸"
+      ],
+      "featured": true,
+      "cover": "./assets/wallpapers/webp/壁纸-03-深海蓝.webp",
+      "titleEn": "Hand-Drawn & AI-Colored Wallpapers (24 Lightweight HD Downloads)",
+      "summaryEn": "24 glass-ribbon wallpapers hand-drawn by Kzure and AI-colored, 12 landscape (1824×1280) and 12 portrait (1152×2048). WebP preview, lightweight HD JPG download. Non-commercial personal use only.",
+      "keywordsEn": [
+        "wallpaper",
+        "HD wallpaper",
+        "hand-drawn",
+        "AI coloring",
+        "lightweight HD",
+        "WebP",
+        "non-commercial",
+        "personal use"
+      ],
+      "fileEn": "content/posts/en/wallpapers-en.html"
+    },
+    {
       "id": "aiuse",
       "title": "学会使用 AI，提升自我能力",
       "date": "2026-12-23",
@@ -18,7 +59,7 @@
         "前端开发"
       ],
       "featured": false,
-      "cover": "./assets/covers/whaleisland-ui.webp",
+      "cover": "./assets/covers/ai1.webp",
       "titleEn": "In this time how to use AI",
       "summaryEn": "In this time how to use AI?",
       "keywordsEn": [

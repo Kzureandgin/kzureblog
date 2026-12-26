@@ -1159,7 +1159,8 @@ html[data-device="watch"] .annotate-sep { flex: none; }
   .site-footer,
   .post-nav,
   .related-section,
-  .post-end { display: none !important; }
+  .post-end,
+  .post-share { display: none !important; }
   .site-main { padding: 0 !important; max-width: none !important; }
   .post-content { position: static !important; }
   .annotate-canvas { position: absolute !important; top: 0; left: 0; }

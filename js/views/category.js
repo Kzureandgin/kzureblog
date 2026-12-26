@@ -16,10 +16,10 @@ export function renderCategory(params) {
   const group = store.getGroupOfCategory(name);
 
   const crumbs = [
-    { label: t('label.home'), href: '#/' },
-    { label: t('label.categories'), href: '#/categories' }
+    { label: t('label.home'), href: 'index.html' },
+    { label: t('label.categories'), href: 'categories.html' }
   ];
-  if (group) crumbs.push({ label: pick(group, 'name', 'nameEn'), href: `#/group/${encodeURIComponent(group.name)}` });
+  if (group) crumbs.push({ label: pick(group, 'name', 'nameEn'), href: `group.html?name=${encodeURIComponent(group.name)}` });
   crumbs.push({ label: cat ? pick(cat, 'name', 'nameEn') : name || '' });
 
   setMain(`

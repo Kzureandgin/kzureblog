@@ -1,0 +1,84 @@
+/* css/pages/guestbook.css — 从原 css/pages.css 拆分，UI 保持一致 */
+/* ============================================================
+   十二、留言板
+   ============================================================ */
+.guestbook-form {
+  padding: 22px;
+  margin-bottom: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.guestbook-form-row { margin-bottom: 14px; }
+.guestbook-form input,
+.guestbook-form textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.guestbook-form input:focus,
+.guestbook-form textarea:focus { border-color: var(--accent); }
+.guestbook-form textarea { resize: vertical; min-height: 100px; }
+.guestbook-form-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.guestbook-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--text-mute);
+  line-height: 1.6;
+}
+.guestbook-hint .icon { flex: none; margin-top: 3px; }
+.guestbook-notice {
+  display: none;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+.guestbook-notice.show { display: block; }
+.guestbook-notice.success { background: var(--surface-2); color: var(--text-soft); }
+.guestbook-list { display: flex; flex-direction: column; gap: 12px; }
+.guestbook-item {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.guestbook-avatar {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-family: var(--serif);
+  font-weight: 800;
+}
+.guestbook-body { flex: 1; min-width: 0; }
+.guestbook-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.guestbook-head strong { font-size: 0.95rem; }
+.guestbook-head time { font-size: 0.76rem; color: var(--text-mute); }
+.guestbook-body p { font-size: 0.9rem; color: var(--text-soft); line-height: 1.7; white-space: pre-wrap; }
+

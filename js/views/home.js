@@ -7,7 +7,6 @@ import { store } from '../core/store.js';
 import { escapeHtml, debounce, sortByDateDesc } from '../core/utils.js';
 import { icon } from '../core/icons.js';
 import { pick } from '../core/i18n.js';
-import { router } from '../core/router.js';
 import { search } from '../core/search.js';
 import { setMain } from '../ui/layout.js';
 
@@ -36,7 +35,7 @@ function isoDate(value) {
 function releaseCard(post, label, modifier) {
   if (!post) return '';
   return `
-    <a class="home-release-card home-release-${modifier}" href="#/post/${encodeURIComponent(post.id)}">
+    <a class="home-release-card home-release-${modifier}" href="post.html?id=${encodeURIComponent(post.id)}">
       <span class="home-release-label">${escapeHtml(pick(label, 'label', 'labelEn'))}</span>
       <span class="home-release-title">${escapeHtml(pick(post, 'title', 'titleEn'))}</span>
       <time>${formatDate(post.date)}</time>
@@ -48,7 +47,7 @@ function articleCard(post, fallbackCover) {
   const cover = post.cover || fallbackCover || '';
   return `
     <li class="home-column-item">
-      <a class="home-article" href="#/post/${encodeURIComponent(post.id)}">
+      <a class="home-article" href="post.html?id=${encodeURIComponent(post.id)}">
         <span class="home-article-cover">
           ${cover ? `<img src="${escapeHtml(cover)}" alt="" loading="lazy">` : ''}
         </span>
@@ -196,7 +195,7 @@ export function renderHome(params, path) {
   const columnsHtml = sections.map(({ category, posts: list }) => `
     <section class="home-column">
       <header class="home-column-head">
-        <h2><a href="#/category/${encodeURIComponent(category.name)}">${escapeHtml(pick(category, 'name', 'nameEn'))}</a></h2>
+        <h2><a href="category.html?name=${encodeURIComponent(category.name)}">${escapeHtml(pick(category, 'name', 'nameEn'))}</a></h2>
         <span class="home-column-count">${list.length}</span>
       </header>
       <div class="home-column-list-wrap">
@@ -378,7 +377,7 @@ export function renderHome(params, path) {
     const option = event.target.closest('.home-search-option');
     if (!option) return;
     closeModal();
-    router.navigate(`/post/${encodeURIComponent(option.dataset.id)}`);
+    location.href = 'post.html?id=' + encodeURIComponent(option.dataset.id);
   });
   $('#home-modal-submit').addEventListener('click', () => {
     const query = new URLSearchParams();
@@ -391,6 +390,6 @@ export function renderHome(params, path) {
     if (filters.to) query.set('to', filters.to);
     const queryString = query.toString();
     closeModal();
-    router.navigate(`/search${queryString ? `?${queryString}` : ''}`);
+    location.href = 'search.html' + (queryString ? '?' + queryString : '');
   });
 }

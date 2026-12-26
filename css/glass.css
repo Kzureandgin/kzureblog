@@ -593,3 +593,11 @@ html:not([data-theme="dark"]):not([data-theme="sepia"]) {
   .ctx-menu { min-width: 168px; }
   .glass-confirm-box { padding: 18px 18px 14px; }
 }
+
+/* 覆盖 CDN 样式：确认弹窗遮罩保持原站纯暗色半透明，不叠加背景模糊 */
+.glass-confirm,
+.cookie-modal,
+.dialog-overlay {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

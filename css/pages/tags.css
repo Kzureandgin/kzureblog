@@ -1,0 +1,36 @@
+/* css/pages/tags.css — 从原 css/pages.css 拆分，UI 保持一致 */
+/* ============================================================
+   四、标签
+   ============================================================ */
+.tag-cloud-large {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 36px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.tag-cloud-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 8px 15px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  font-family: var(--serif);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.tag-cloud-item .icon { align-self: center; color: var(--accent); opacity: 0.7; }
+.tag-cloud-item sup { font-family: var(--sans); font-size: 0.65rem; color: var(--text-mute); }
+.tag-cloud-item:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.tag-cloud-item:hover .icon,
+.tag-cloud-item:hover sup { color: var(--accent-contrast); opacity: 1; }
+

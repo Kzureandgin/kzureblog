@@ -24,6 +24,34 @@ function absolute(path) {
   return baseUrl() + (p.startsWith('/') ? '' : '/') + p;
 }
 
+/** 将旧路由路径转换为独立 HTML 页面 URL（多页面架构） */
+function pageUrl(path) {
+  const raw = String(path || '/');
+  const [rawPath, rawQuery] = raw.split('?');
+  let clean = rawPath.replace(/^\//, '').replace(/\/$/, '');
+  let query = rawQuery || '';
+  let file = 'index.html';
+  if (clean) {
+    const m = clean.match(/^(post|category|group|tag|site)\/(.+)$/);
+    if (m) {
+      const params = new URLSearchParams(query);
+      if (m[1] === 'site') {
+        const seg = m[2].split('/');
+        params.set('source', seg[0] || 'links');
+        params.set('id', seg[1] || '0');
+      } else {
+        const key = { post: 'id', category: 'name', group: 'name', tag: 'name' }[m[1]];
+        params.set(key, decodeURIComponent(m[2]));
+      }
+      file = m[1] + '.html';
+      query = params.toString();
+    } else {
+      file = clean + '.html';
+    }
+  }
+  return absolute('/' + file) + (query ? '?' + query : '');
+}
+
 /** 设置或更新 meta 标签 */
 function setMeta(attr, key, content) {
   if (!content) return;
@@ -83,7 +111,7 @@ export function initSEO() {
     },
     potentialAction: {
       '@type': 'SearchAction',
-      target: `${absolute('/')}#/search?q={search_term_string}`,
+      target: `${absolute('/')}search.html?q={search_term_string}`,
       'query-input': 'required name=search_term_string'
     }
   });
@@ -104,9 +132,7 @@ export function updateSEO({ title, description, keywords, path = '/', image, typ
   const fullTitle = title ? `${title} | ${s.title || 'Kzure Lab'}` : (s.title || 'Kzure Lab');
   const desc = description || s.description || '';
   const kw = [...new Set([...(keywords || []), ...(s.keywords || [])])].join(', ');
-  // 站点使用 hash 路由，规范 URL 需带 # 前缀，避免爬虫误判为不存在的路径
-  const cleanPath = String(path).replace(/^\//, '');
-  const url = cleanPath ? `${absolute('/')}#/${cleanPath}` : absolute('/');
+  const url = pageUrl(path);
   const img = absolute(image || s.ogImage || s.cover || '');
 
   document.title = fullTitle;
@@ -174,7 +200,7 @@ export function seoPost(post, wordCount = 0) {
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `${absolute('/')}#/post/${post.id}`
+      '@id': pageUrl(`/post/${post.id}`)
     },
     keywords: keywords.join(', '),
     articleSection: (post.categories || []).join(', '),
@@ -204,12 +230,11 @@ function breadcrumbLd(items) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: items.map((item, idx) => {
-      const clean = String(item.path).replace(/^\//, '');
       return {
         '@type': 'ListItem',
         position: idx + 1,
         name: item.name,
-        item: clean ? `${absolute('/')}#/${clean}` : absolute('/')
+        item: pageUrl(item.path)
       };
     })
   };

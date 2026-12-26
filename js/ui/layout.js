@@ -32,10 +32,12 @@ export function renderFooter() {
     }
   };
 
-  const pages = (Array.isArray(site?.nav) ? site.nav : []).map((item) => `
-    <a class="nav-link footer-nav-link" href="#${item.route}" data-route="${item.route}">
+  const pages = (Array.isArray(site?.nav) ? site.nav : []).map((item) => {
+    const href = item.route === '/' ? 'index.html' : item.route.replace(/^\//, '') + '.html';
+    return `<a class="nav-link footer-nav-link" href="${href}" data-route="${item.route}">
       ${safeIcon(item.icon, 16)}<span>${escapeHtml(item.i18n ? t(item.i18n) : pick(item, 'label', 'labelEn'))}</span>
-    </a>`).join('');
+    </a>`;
+  }).join('');
 
   // 友联数据做数组兜底，避免字段存在但不是数组时 .map 报错导致整个站点白屏
   const friendData =
@@ -67,7 +69,7 @@ export function renderFooter() {
         <div class="footer-social">${websites}</div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Kzure Lab ${t('footer.rights')}</p>
+        <p>© 2026 Kzure Lab ${t('footer.rights')} · <a class="footer-license" href="LICENSE" rel="license">${t('footer.license')}</a></p>
         <p class="footer-note">${escapeHtml(pick(site, 'footerNote', 'footerNoteEn'))}</p>
       </div>
     </div>`;

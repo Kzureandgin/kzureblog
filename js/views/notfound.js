@@ -13,7 +13,7 @@ export function renderNotFound() {
       <div class="not-found-icon">${icon('search', 40)}</div>
       <h1>${t('page.404.title')}</h1>
       <p>${t('notfound.desc')}</p>
-      <a class="btn btn-primary" href="#/">${icon('home', 16)}${t('action.backHome')}</a>
+      <a class="btn btn-primary" href="index.html">${icon('home', 16)}${t('action.backHome')}</a>
     </div>
   `);
 }

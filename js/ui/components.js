@@ -25,7 +25,7 @@ export function tagChip(name, link = true) {
   if (!name) return '';
   const label = store.tags.find((tag) => tag.name === name) ? pick(store.tags.find((tag) => tag.name === name), 'name', 'nameEn') : name;
   if (!link) return `<span class="chip chip-static">${icon('hash', 13)}${escapeHtml(label)}</span>`;
-  return `<a class="chip" href="#/tag/${encodeURIComponent(name)}">${icon('hash', 13)}${escapeHtml(label)}</a>`;
+  return `<a class="chip" href="tag.html?name=${encodeURIComponent(name)}">${icon('hash', 13)}${escapeHtml(label)}</a>`;
 }
 
 /** 分类胶囊 */
@@ -33,7 +33,7 @@ export function categoryChip(name) {
   if (!name) return '';
   const cat = store.categories.find((c) => c.name === name);
   const label = cat ? pick(cat, 'name', 'nameEn') : name;
-  return `<a class="chip chip-category" href="#/category/${encodeURIComponent(name)}">${icon('folder', 13)}${escapeHtml(label)}</a>`;
+  return `<a class="chip chip-category" href="category.html?name=${encodeURIComponent(name)}">${icon('folder', 13)}${escapeHtml(label)}</a>`;
 }
 
 /** 文章卡片 */
@@ -51,11 +51,11 @@ export function postCard(post) {
           <span class="meta-dot">·</span>
           <time datetime="${escapeHtml(post.date)}">${formatDate(post.date)}</time>
         </div>
-        <h2 class="post-card-title"><a href="#/post/${encodeURIComponent(post.id)}">${escapeHtml(pick(post, 'title', 'titleEn'))}</a></h2>
+        <h2 class="post-card-title"><a href="post.html?id=${encodeURIComponent(post.id)}">${escapeHtml(pick(post, 'title', 'titleEn'))}</a></h2>
         <p class="post-card-summary">${escapeHtml(truncate(pick(post, 'summary', 'summaryEn'), 120))}</p>
         <div class="post-card-footer">
           <div class="post-card-tags">${tags}</div>
-          <a class="read-more" href="#/post/${encodeURIComponent(post.id)}" aria-label="${t('action.readMore')} ${escapeHtml(pick(post, 'title', 'titleEn'))}">${t('action.readMore')} ${icon('arrow-right', 16)}</a>
+          <a class="read-more" href="post.html?id=${encodeURIComponent(post.id)}" aria-label="${t('action.readMore')} ${escapeHtml(pick(post, 'title', 'titleEn'))}">${t('action.readMore')} ${icon('arrow-right', 16)}</a>
         </div>
       </div>
       ${cover}
@@ -104,7 +104,7 @@ export function sidebarAbout() {
       <div class="widget-avatar">KZ</div>
       <h3>${escapeHtml(site?.name || '')}</h3>
       <p>${escapeHtml(site?.subtitle || '')}</p>
-      <a class="widget-link" href="#/about">${t('label.learnMore')} ${icon('arrow-right', 14)}</a>
+      <a class="widget-link" href="about.html">${t('label.learnMore')} ${icon('arrow-right', 14)}</a>
     </div>`;
 }
 
@@ -115,7 +115,7 @@ export function sidebarCategories() {
     <div class="widget">
       <h3 class="widget-title">${icon('folder', 16)}${t('label.categoriesWidget')}</h3>
       <ul class="widget-list">
-        ${stats.map((cat) => `<li><a href="#/category/${encodeURIComponent(cat.name)}"><span>${escapeHtml(cat.name)}</span><span class="count">${cat.count}</span></a></li>`).join('')}
+        ${stats.map((cat) => `<li><a href="category.html?name=${encodeURIComponent(cat.name)}"><span>${escapeHtml(cat.name)}</span><span class="count">${cat.count}</span></a></li>`).join('')}
       </ul>
     </div>`;
 }
@@ -130,7 +130,7 @@ export function sidebarTags() {
       <div class="tag-cloud">
         ${stats.map((tag) => {
           const scale = 0.85 + (tag.count / max) * 0.4;
-          return `<a class="chip" style="font-size:${scale.toFixed(2)}rem" href="#/tag/${encodeURIComponent(tag.name)}">${escapeHtml(tag.name)}</a>`;
+          return `<a class="chip" style="font-size:${scale.toFixed(2)}rem" href="tag.html?name=${encodeURIComponent(tag.name)}">${escapeHtml(tag.name)}</a>`;
         }).join('')}
       </div>
     </div>`;
@@ -143,7 +143,7 @@ export function sidebarRecent() {
     <div class="widget">
       <h3 class="widget-title">${icon('clock', 16)}${t('label.recentWidget')}</h3>
       <ul class="widget-list recent-list">
-        ${recent.map((post) => `<li><a href="#/post/${encodeURIComponent(post.id)}"><span>${escapeHtml(post.title)}</span></a><time>${formatDate(post.date, false)}</time></li>`).join('')}
+        ${recent.map((post) => `<li><a href="post.html?id=${encodeURIComponent(post.id)}"><span>${escapeHtml(post.title)}</span></a><time>${formatDate(post.date, false)}</time></li>`).join('')}
       </ul>
     </div>`;
 }

@@ -1,0 +1,113 @@
+/* css/pages/go.css — 从原 css/pages.css 拆分，UI 保持一致 */
+/* ============================================================
+   十二点五、外链跳转确认页
+   ============================================================ */
+.redirect-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  padding: 24px 0;
+}
+.redirect-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 32px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+  box-shadow: none !important;
+}
+.redirect-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  color: var(--text-soft);
+}
+.redirect-mark img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.redirect-kicker {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+}
+.redirect-title {
+  margin: 0 0 10px;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.redirect-desc {
+  margin: 0 0 24px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.redirect-target {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 0;
+  margin-bottom: 20px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  box-shadow: none !important;
+}
+.redirect-target-label {
+  font-size: 0.7rem;
+  color: var(--text-mute);
+}
+.redirect-target-host {
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.redirect-target-url {
+  font-size: 0.72rem;
+  color: var(--text-mute);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.redirect-progress {
+  height: 4px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.redirect-progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: var(--accent);
+  transition: width 1s linear;
+}
+.redirect-countdown {
+  margin: 10px 0 22px;
+  font-size: 0.78rem;
+  color: var(--text-mute);
+}
+.redirect-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.redirect-page .btn,
+.redirect-page .btn:hover {
+  border: 0;
+  box-shadow: none !important;
+  transform: none;
+}
+

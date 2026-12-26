@@ -29,7 +29,7 @@ export function renderArchive() {
               <div class="archive-month-label">${monthName}<span>${posts.length}</span></div>
               <div class="archive-items">
                 ${posts.map((post) => `
-                  <a class="archive-item" href="#/post/${encodeURIComponent(post.id)}">
+                  <a class="archive-item" href="post.html?id=${encodeURIComponent(post.id)}">
                     <time>${formatDate(post.date)}</time>
                     <span class="archive-item-title">${escapeHtml(pick(post, 'title', 'titleEn'))}</span>
                     ${icon('arrow-right', 15)}

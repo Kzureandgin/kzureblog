@@ -27,7 +27,7 @@ export function renderSiteDetail(params) {
       <div class="not-found-code">404</div>
       <h1>${t('page.404.title')}</h1>
       <p>${t('page.404.sub')}</p>
-      <a class="btn btn-primary" href="#/">${t('action.backHome')}</a>
+      <a class="btn btn-primary" href="index.html">${t('action.backHome')}</a>
     </div>`);
     return;
   }
@@ -37,7 +37,7 @@ export function renderSiteDetail(params) {
   const intro = pick(site, 'intro', 'introEn');
   const url = site.url || '';
   const category = pick(site, 'category', 'categoryEn');
-  const backRoute = source === 'links' ? '/links' : '/bookmarks';
+  const backRoute = source === 'links' ? 'links.html' : 'bookmarks.html';
   const backLabel = source === 'links' ? t('nav.links') : t('nav.bookmarks');
   const host = String(url).replace(/^https?:\/\//, '').replace(/\/$/, '');
 
@@ -48,8 +48,8 @@ export function renderSiteDetail(params) {
   setMain(`
     <article class="site-detail">
       ${breadcrumb([
-        { label: t('label.home'), href: '#/' },
-        { label: backLabel, href: `#${backRoute}` },
+        { label: t('label.home'), href: 'index.html' },
+        { label: backLabel, href: backRoute },
         { label: name }
       ])}
 
@@ -76,7 +76,7 @@ export function renderSiteDetail(params) {
         <a class="btn btn-primary" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
           ${icon('external', 18)}${t('action.visitNow')}
         </a>
-        <a class="btn btn-ghost" href="#${backRoute}">
+        <a class="btn btn-ghost" href="${backRoute}">
           ${icon('arrow-left', 18)}${t('action.exit')}
         </a>
       </div>

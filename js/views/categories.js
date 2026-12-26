@@ -36,7 +36,7 @@ export function renderCategories() {
         <header class="cat-column-head">
           <span class="cat-column-icon">${icon(cat.icon || 'folder', 20)}</span>
           <div class="cat-column-text">
-            <h2><a href="#/category/${encodeURIComponent(cat.name)}">${escapeHtml(pick(cat, 'name', 'nameEn'))}</a></h2>
+            <h2><a href="category.html?name=${encodeURIComponent(cat.name)}">${escapeHtml(pick(cat, 'name', 'nameEn'))}</a></h2>
             <p>${escapeHtml(pick(cat, 'description', 'descriptionEn'))}</p>
           </div>
           <span class="cat-column-count">${cat.count}</span>
@@ -45,7 +45,7 @@ export function renderCategories() {
           <ul class="cat-column-list">
             ${posts.map((post) => `
               <li>
-                <a class="cat-post" href="#/post/${encodeURIComponent(post.id)}">
+                <a class="cat-post" href="post.html?id=${encodeURIComponent(post.id)}">
                   <span class="cat-post-cover"><img src="${escapeHtml(post.cover || fallbackCover)}" alt="" loading="lazy"></span>
                   <span class="cat-post-title">${escapeHtml(pick(post, 'title', 'titleEn'))}</span>
                   <time>${escapeHtml(formatDate(post.date))}</time>

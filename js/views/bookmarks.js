@@ -43,7 +43,7 @@ export function renderBookmarks() {
                 <a class="btn btn-primary btn-sm" href="${escapeHtml(bm.url)}" target="_blank" rel="noopener noreferrer">
                   ${icon('external', 15)}${t('action.visitNow')}
                 </a>
-                <a class="btn btn-ghost btn-sm" href="#/site/bookmarks/${bm._idx}">
+                <a class="btn btn-ghost btn-sm" href="site.html?source=bookmarks&id=${bm._idx}">
                   ${icon('eye', 15)}${t('action.view')}
                 </a>
               </div>

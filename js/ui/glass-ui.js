@@ -193,7 +193,7 @@ function runAction(act, encoded) {
       try { document.execCommand('selectAll'); } catch (_) { /* ignore */ }
       break;
     case 'search':
-      router.navigate(`/search?q=${encodeURIComponent(payload)}`);
+      location.href = 'search.html?q=' + encodeURIComponent(payload);
       break;
     case 'back': history.back(); break;
     case 'forward': history.forward(); break;

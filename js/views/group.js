@@ -14,7 +14,7 @@ export function renderGroup(params) {
   const group = store.groups.find((g) => g.name === name);
 
   if (!group) {
-    setMain(`<div class="not-found">${icon('file-text', 48)}<h1>${t('notFound.group')}</h1><p>${t('notFound.groupSub', { name: name || '' })}</p><a class="btn btn-primary" href="#/categories">${t('action.backCategories')}</a></div>`);
+    setMain(`<div class="not-found">${icon('file-text', 48)}<h1>${t('notFound.group')}</h1><p>${t('notFound.groupSub', { name: name || '' })}</p><a class="btn btn-primary" href="categories.html">${t('action.backCategories')}</a></div>`);
     return;
   }
 
@@ -25,13 +25,13 @@ export function renderGroup(params) {
   const catChips = (group.categories || []).map((catName) => {
     const cat = byName.get(catName);
     if (!cat || !cat.count) return '';
-    return `<a class="chip chip-category" href="#/category/${encodeURIComponent(catName)}">${icon('folder', 13)}${escapeHtml(catName)} <span class="count">${cat.count}</span></a>`;
+    return `<a class="chip chip-category" href="category.html?name=${encodeURIComponent(catName)}">${icon('folder', 13)}${escapeHtml(catName)} <span class="count">${cat.count}</span></a>`;
   }).join('');
 
   setMain(`
     ${breadcrumb([
-      { label: t('label.home'), href: '#/' },
-      { label: t('label.categories'), href: '#/categories' },
+      { label: t('label.home'), href: 'index.html' },
+      { label: t('label.categories'), href: 'categories.html' },
       { label: group.name }
     ])}
     ${pageHeader(pick(group, 'name', 'nameEn'), pick(group, 'description', 'descriptionEn'), group.icon || 'layers')}

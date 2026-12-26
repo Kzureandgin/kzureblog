@@ -6,7 +6,6 @@ import { icon } from '../core/icons.js';
 import { escapeHtml, debounce } from '../core/utils.js';
 import { search, highlight } from '../core/search.js';
 import { store } from '../core/store.js';
-import { router } from '../core/router.js';
 import { t, pick } from '../core/i18n.js';
 import { setMain } from '../ui/layout.js';
 import { pageHeader, sidebar } from '../ui/components.js';
@@ -23,7 +22,7 @@ function option(value, label, current) {
 }
 
 export function renderSearch() {
-  const params = new URLSearchParams(location.hash.split('?')[1] || '');
+  const params = new URLSearchParams(location.search.replace(/^\?/, ''));
   const filters = {
     category: params.get('category') || '',
     tag: params.get('tag') || '',
@@ -113,7 +112,7 @@ export function renderSearch() {
         .map((tag) => `<span class="chip chip-static">${icon('hash', 12)}${escapeHtml(tag)}</span>`).join('');
       return `
         <article class="search-result">
-          <h2 class="search-result-title"><a href="#/post/${encodeURIComponent(post.id)}">${highlight(post.title, q)}</a></h2>
+          <h2 class="search-result-title"><a href="post.html?id=${encodeURIComponent(post.id)}">${highlight(post.title, q)}</a></h2>
           <p class="search-result-snippet">${highlight(snippet, q)}</p>
           <div class="search-result-footer">
             <time>${escapeHtml(post.date)}</time>
@@ -144,7 +143,7 @@ export function renderSearch() {
     if (from) next.set('from', from);
     if (to) next.set('to', to);
     const queryString = next.toString();
-    router.navigate(`/search${queryString ? `?${queryString}` : ''}`);
+    location.href = 'search.html' + (queryString ? '?' + queryString : '');
   });
 
   const initial = params.get('q') || '';

@@ -22,7 +22,8 @@
       "icon": "pen",
       "categories": [
         "开发",
-        "随笔"
+        "随笔",
+        "壁纸"
       ]
     },
     {
@@ -91,6 +92,15 @@
       "icon": "info",
       "description": "博客更新、公告与说明",
       "descriptionEn": "Blog updates, announcements and notes"
+    },
+    {
+      "name": "壁纸",
+      "nameEn": "Wallpapers",
+      "slug": "wallpapers",
+      "group": "创作与记录",
+      "icon": "image",
+      "description": "高清壁纸分享与轻量高清下载",
+      "descriptionEn": "HD wallpapers with lightweight downloads"
     }
   ]
 }

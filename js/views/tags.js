@@ -14,7 +14,7 @@ export function renderTags() {
   const max = Math.max(...stats.map((t) => t.count), 1);
   const tags = stats.map((tag) => {
     const scale = 0.9 + (tag.count / max) * 0.5;
-    return `<a class="tag-cloud-item" style="font-size:${scale.toFixed(2)}rem" href="#/tag/${encodeURIComponent(tag.name)}">
+    return `<a class="tag-cloud-item" style="font-size:${scale.toFixed(2)}rem" href="tag.html?name=${encodeURIComponent(tag.name)}">
       ${icon('hash', 14)}<span>${escapeHtml(pick(tag, 'name', 'nameEn'))}</span><sup>${tag.count}</sup>
     </a>`;
   }).join('');

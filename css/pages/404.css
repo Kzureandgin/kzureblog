@@ -1,0 +1,24 @@
+/* css/pages/404.css — 从原 css/pages.css 拆分，UI 保持一致 */
+/* ============================================================
+   十二、404
+   ============================================================ */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+}
+.not-found-code {
+  font-family: var(--serif);
+  font-size: 7rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.15;
+}
+.not-found-icon { color: var(--accent); margin: -18px 0 12px; }
+.not-found h1 { font-size: 1.8rem; margin-bottom: 10px; }
+.not-found p { color: var(--text-soft); margin-bottom: 24px; }
+

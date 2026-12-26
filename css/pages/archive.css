@@ -1,0 +1,62 @@
+/* css/pages/archive.css — 从原 css/pages.css 拆分，UI 保持一致 */
+/* ============================================================
+   二、归档
+   ============================================================ */
+.archive-list { display: flex; flex-direction: column; gap: 40px; }
+.archive-year-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 1.55rem;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent);
+  margin-bottom: 20px;
+}
+.archive-year-count {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--text-mute);
+}
+.archive-month {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 20px;
+  padding: 14px 0;
+}
+.archive-month-label {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-soft);
+  padding-top: 4px;
+}
+.archive-month-label span {
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  color: var(--text-mute);
+}
+.archive-items { display: flex; flex-direction: column; }
+.archive-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  transition: background 0.18s ease;
+}
+.archive-item:hover { background: var(--surface-2); }
+.archive-item time {
+  flex: none;
+  width: 92px;
+  font-size: 0.8rem;
+  color: var(--text-mute);
+}
+.archive-item-title { flex: 1; font-size: 0.94rem; color: var(--text); }
+.archive-item:hover .archive-item-title { color: var(--accent); }
+.archive-item .icon { color: var(--text-mute); opacity: 0; transition: opacity 0.18s ease; }
+.archive-item:hover .icon { opacity: 1; color: var(--accent); }
+

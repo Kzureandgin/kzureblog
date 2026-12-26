@@ -99,6 +99,16 @@
       "name": "复习",
       "nameEn": "Review",
       "slug": "review"
+    },
+    {
+      "name": "壁纸",
+      "nameEn": "Wallpaper",
+      "slug": "wallpaper"
+    },
+    {
+      "name": "高清壁纸",
+      "nameEn": "HD Wallpaper",
+      "slug": "hd-wallpaper"
     }
   ]
 }

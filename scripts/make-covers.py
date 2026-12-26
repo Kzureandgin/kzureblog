@@ -11,6 +11,15 @@
 from PIL import Image, ImageDraw, ImageFont
 import json
 import os
+import sys
+
+# 个别文章封面使用英文原文标题（posts.json 的 titleEn/summaryEn 尚未同步）
+COVER_TEXT = {
+    'content/posts/ch/AI1.md': {
+        'titleEn': 'Learn to Use AI and Improve Yourself',
+        'summaryEn': 'Learn smarter with AI, think clearly',
+    },
+}
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assets', 'covers')
@@ -81,9 +90,10 @@ def draw_browser(d, box, color_accent, title='Kzureblog'):
 def make_cover(post):
     pid = post['id']
     zh = post.get('title', pid)
-    en = post.get('titleEn', pid)
+    override = COVER_TEXT.get(post.get('file', ''), {})
+    en = override.get('titleEn') or post.get('titleEn', pid)
     summary = post.get('summary', '')
-    summary_en = post.get('summaryEn', '')
+    summary_en = override.get('summaryEn') or post.get('summaryEn', '')
     # 主题色按分类
     cats = post.get('categories', [])
     cat = cats[0] if cats else ''
@@ -121,19 +131,27 @@ def make_cover(post):
     f_desc = font(22)
     f_desc_en = font(17)
 
-    # 中文标题较长时折行
+    # 中文标题较长时折行，优先在逗号/冒号等标点处断开，避免末行孤字
     max_title_width = 500
     lines = []
-    current = ''
-    for ch in zh:
-        test = current + ch
-        if d.textlength(test, font=f_title) > max_title_width and current:
+    for i, ch in enumerate(zh):
+        if ch in '，：、' and i + 1 < len(zh):
+            first, second = zh[:i + 1], zh[i + 1:]
+            if (d.textlength(first, font=f_title) <= max_title_width and
+                    d.textlength(second, font=f_title) <= max_title_width):
+                lines = [first, second]
+                break
+    if not lines:
+        current = ''
+        for ch in zh:
+            test = current + ch
+            if d.textlength(test, font=f_title) > max_title_width and current:
+                lines.append(current)
+                current = ch
+            else:
+                current = test
+        if current:
             lines.append(current)
-            current = ch
-        else:
-            current = test
-    if current:
-        lines.append(current)
     y = 150
     for line in lines[:2]:
         d.text((110, y), line, font=f_title, fill=hexrgb(DARK))
@@ -172,15 +190,21 @@ def make_cover(post):
     d.rounded_rectangle([76, 570, 132, 626], radius=12, fill=hexrgb(accent))
     d.text((104, 598), 'KZ', font=font(22, True), fill=WHITE, anchor='mm')
 
-    path = os.path.join(OUT, pid + '.webp')
-    img.save(path, 'PNG', optimize=True)
-    print('created', pid + '.webp')
+    cover = post.get('cover', '')
+    name = os.path.basename(cover) if cover.startswith('./assets/covers/') else pid + '.webp'
+    path = os.path.join(OUT, name)
+    img.save(path, 'WEBP', quality=88, method=6)
+    print('created', name)
 
 # 从 posts.json 读取全部文章
 # 注意：harry-potter-preview 使用 AI 生成的电影质感封面，跳过模板生成
+# 可选传入文章文件名或 id 仅生成指定文章，如：python scripts/make-covers.py AI1.md
+targets = sys.argv[1:]
 data = json.load(open(POSTS, encoding='utf-8'))
 for post in data.get('posts', []):
     if post.get('id') in ('harry-potter-preview', 'notice-migration'):
         print('skip', post.get('id'), '(uses AI-generated cinematic cover)')
+        continue
+    if targets and not any(t in post.get('file', '') or t == post.get('id') for t in targets):
         continue
     make_cover(post)

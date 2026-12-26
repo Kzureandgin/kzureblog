@@ -6,7 +6,6 @@
 import { icon } from '../core/icons.js';
 import { escapeHtml } from '../core/utils.js';
 import { t } from '../core/i18n.js';
-import { router } from '../core/router.js';
 import { store } from '../core/store.js';
 import { setMain } from '../ui/layout.js';
 
@@ -49,7 +48,7 @@ function showInvalid() {
         <h1 class="redirect-title">${t('redirect.invalid')}</h1>
         <p class="redirect-desc">${t('redirect.invalidDesc')}</p>
         <div class="redirect-actions">
-          <a class="btn btn-primary" href="#/">${icon('arrow-left', 16)}${t('action.backHome')}</a>
+          <a class="btn btn-primary" href="index.html">${icon('arrow-left', 16)}${t('action.backHome')}</a>
         </div>
       </div>
     </section>`);
@@ -62,16 +61,16 @@ export function renderRedirect() {
     countdownTimer = null;
   }
 
-  const params = new URLSearchParams(location.hash.split('?')[1] || '');
+  const params = new URLSearchParams(location.search.replace(/^\?/, ''));
   const target = safeExternalUrl(params.get('url') || '');
-  const from = params.get('from') || '/';
+  const from = params.get('from') || 'index.html';
 
   if (!target) {
     showInvalid();
     return;
   }
 
-  const backRoute = from.startsWith('#/') ? from.slice(1) : (from.startsWith('/') ? from : '/');
+  const backRoute = from.startsWith('#/') ? from.slice(1).replace(/^\//, '').replace(/^([^/]+)$/, '$1.html') : from;
   const parsed = new URL(target);
   const host = displayHost(parsed);
   const siteIcon = findSiteIcon(target);
@@ -112,7 +111,7 @@ export function renderRedirect() {
 
   countdownTimer = setInterval(() => {
     // 用户已离开确认页（如浏览器后退）时停止计时
-    if (!location.hash.startsWith('#/go')) {
+    if (!location.pathname.endsWith('go.html')) {
       clearInterval(countdownTimer);
       countdownTimer = null;
       return;
@@ -133,6 +132,6 @@ export function renderRedirect() {
       clearInterval(countdownTimer);
       countdownTimer = null;
     }
-    router.navigate(backRoute);
+    location.href = backRoute || 'index.html';
   });
 }

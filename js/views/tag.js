@@ -15,8 +15,8 @@ export function renderTag(params) {
 
   setMain(`
     ${breadcrumb([
-      { label: t('label.home'), href: '#/' },
-      { label: t('label.tags'), href: '#/tags' },
+      { label: t('label.home'), href: 'index.html' },
+      { label: t('label.tags'), href: 'tags.html' },
       { label: label }
     ])}
     ${pageHeader(`# ${label}`, `${label} · ${t('label.allArticles')}`, 'tag')}

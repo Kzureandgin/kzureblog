@@ -35,6 +35,7 @@ const paths = {
   folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>',
   music: '<path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>',
   video: '<rect x="3" y="6" width="14" height="12" rx="2"/><path d="m17 10 4-2v8l-4-2"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5-6 6-2-2-5 5"/>',
   'file-text': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
   external: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
@@ -50,7 +51,12 @@ const paths = {
   eraser: '<path d="m7 21-4-4a2 2 0 0 1 0-2.8L14 3.2a2 2 0 0 1 2.8 0l4 4a2 2 0 0 1 0 2.8L11 21H7Z"/><path d="M22 21H9"/><path d="m7 7 8 8"/>',
   highlighter: '<path d="m4 20 5-1L20 8a2 2 0 0 0-3-3L6 16l-2 4Z"/><path d="M14 6l4 4"/><path d="M3 22h18"/>',
   line: '<path d="M4 20 20 4"/><circle cx="4" cy="20" r="1.2"/><circle cx="20" cy="4" r="1.2"/>',
-  dashed: '<path d="M3 20 7 16M10 13l4-4M17 6l3-3"/>'
+  dashed: '<path d="M3 20 7 16M10 13l4-4M17 6l3-3"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 13.5 6.6 4M15.3 6.5l-6.6 4"/>',
+  weibo: '<path d="M10.5 19c-4.1 0-7.5-2.3-7.5-5.2S6.4 8.6 10.5 8.6c1 0 1.9.2 2.7.5"/><path d="M18.7 8.4c.8.6 1.3 1.4 1.3 2.3 0 1.9-2.2 3.4-4.9 3.4s-4.9-1.5-4.9-3.4 2.2-3.4 4.9-3.4c.6 0 1.1.1 1.6.3"/><circle cx="15.1" cy="10.7" r=".9" fill="currentColor" stroke="none"/><path d="M16.5 4.2a5 5 0 0 1 4 4M15.6 6a2.8 2.8 0 0 1 2.2 2.2"/>',
+  wechat: '<path d="M9 4C5.1 4 2 6.6 2 9.8c0 1.7.9 3.2 2.4 4.3L4 17l2.9-1.4c.7.2 1.4.3 2.1.3.3 0 .6 0 .9-.1"/><path d="M22 14.2c0-2.9-2.8-5.2-6.2-5.2S9.6 11.3 9.6 14.2s2.8 5.2 6.2 5.2c.7 0 1.4-.1 2-.3l2.6 1.3-.6-2.1c1.4-.9 2.2-2.4 2.2-3.9Z"/><circle cx="7" cy="9" r=".7" fill="currentColor" stroke="none"/><circle cx="10.5" cy="9" r=".7" fill="currentColor" stroke="none"/><circle cx="13.5" cy="14" r=".7" fill="currentColor" stroke="none"/><circle cx="17" cy="14" r=".7" fill="currentColor" stroke="none"/>',
+  qq: '<path d="M12 3c-3.3 0-6 2.5-6 5.6 0 1.4.5 2.7 1.4 3.7-.4 1.2-1.4 2.4-1.4 3.6 0 2.4 2.7 4.1 6 4.1s6-1.7 6-4.1c0-1.2-1-2.4-1.4-3.6.9-1 1.4-2.3 1.4-3.7C18 5.5 15.3 3 12 3Z"/><path d="M9.5 8.5h.01M14.5 8.5h.01M10.5 11.5c.4.4 2.6.4 3 0"/>',
+  x: '<path d="M4 4l6.5 8.4L4.3 20h2.2l5-5.8L15.6 20H20l-6.8-8.8L19.3 4h-2.2l-4.6 5.3L8.4 4H4Z"/>'
 };
 
 /**

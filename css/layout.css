@@ -299,6 +299,8 @@
   color: var(--text-mute);
 }
 .footer-note { text-align: right; }
+.footer-license { color: var(--text-mute); text-decoration: underline; text-underline-offset: 3px; }
+.footer-license:hover { color: var(--text); }
 
 /* ---------- 返回顶部 ---------- */
 .back-to-top {
