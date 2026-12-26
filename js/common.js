@@ -184,6 +184,14 @@ export async function initCommon(opts = {}) {
   initDevice();
   initTheme();
   if (loadStore) await store.init();
+  // 维修模式：结束时间前跳转到维护页，到期自动恢复访问
+  if (loadStore && store.site && store.site.maintenanceMode === true) {
+    const end = store.site.maintenanceEnd ? Date.parse(store.site.maintenanceEnd) : NaN;
+    if (!Number.isFinite(end) || Date.now() < end) {
+      location.replace('test/index.html');
+      return { store, lang: lang() };
+    }
+  }
   applyBilingual();
   renderFooter();
   exposeDevAPI({

@@ -227,10 +227,13 @@ async function boot() {
     });
     await store.init();
 
-    // 维护模式开关：data/site.json 中 maintenanceMode 为 true 时显示维护页
+    // 维护模式开关：结束时间前跳转到维护页，到期自动恢复访问
     if (store.site && store.site.maintenanceMode === true) {
-      window.location.replace('test/index.html');
-      return;
+      const end = store.site.maintenanceEnd ? Date.parse(store.site.maintenanceEnd) : NaN;
+      if (!Number.isFinite(end) || Date.now() < end) {
+        window.location.replace('test/index.html');
+        return;
+      }
     }
 
     initSEO();

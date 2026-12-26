@@ -1,5 +1,5 @@
 const FALLBACK = {
-  maintenanceEnd: "2026-12-20T18:00:00+08:00",
+  maintenanceEnd: "2026-12-28T00:00:00+08:00",
   links: [
     { name: "Whaleisland", url: "https://codegin.top", domain: "codegin.top", icon: "W", favicon: "./assets/favicons/whaleisland.webp", color: "#1f2937", summary: "独立创作者项目总站，汇聚工具、游戏与人工智能。", description: "Whaleisland 是名为独立创作者的项目总站，集中展示实用工具、浏览器小游戏与个人博客，这里可以看到 Gin 和 cat 的最新作品，以及各个在线产品的入口与开发状态。" },
     { name: "Gin 的博客", url: "https://blog.codegin.top", domain: "blog.codegin.top", icon: "G", favicon: "./assets/favicons/codegin.webp", color: "#d97757", summary: "原 codegin.top 的新域名，写下一点思考。", description: "Gin 的个人博客，原 codegin.top 已迁移至 blog.codegin.top。记录技术实践、独立产品开发与个人思考，内容聚焦全栈开发、金融数据与产品设计。" },
@@ -123,10 +123,13 @@ function startMaintenanceCountdown(value) {
     hour12: false
   }).format(new Date(end));
 
+  let timer = null;
   const tick = () => {
     const diff = end - Date.now();
     if (diff <= 0) {
-      byId("maintenanceCountdown").textContent = "维护已完成，欢迎回来";
+      byId("maintenanceCountdown").textContent = "维护已完成，正在返回站点…";
+      clearInterval(timer);
+      setTimeout(() => location.replace("../index.html"), 1500);
       return;
     }
     const days = Math.floor(diff / 86400000);
@@ -138,7 +141,7 @@ function startMaintenanceCountdown(value) {
   };
 
   tick();
-  setInterval(tick, 1000);
+  timer = setInterval(tick, 1000);
 }
 
 function startRedirect(item) {

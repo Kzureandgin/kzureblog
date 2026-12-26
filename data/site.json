@@ -1,5 +1,6 @@
 {
-  "maintenanceMode": false,
+  "maintenanceMode": true,
+  "maintenanceEnd": "2026-12-28T00:00:00+08:00",
   "name": "Kzureblog",
   "brand": "Kzureblog",
   "title": "Kzureblog",
