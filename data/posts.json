@@ -1,6 +1,48 @@
 {
   "posts": [
     {
+      "id": "star-delta",
+      "title": "手把手教会你学会星三角降压启动互动教学",
+      "date": "2026-12-27",
+      "updated": "2026-12-27",
+      "type": "html",
+      "file": "content/posts/ch/star-delta.html",
+      "summary": "从六个出线端讲起，用可切换的星形/三角接线图、启动流程控制台、六端子接线练习、参数计算器、安全清单与随堂自测，手把手学会星三角降压启动的原理、接线、互锁与故障排查。",
+      "keywords": [
+        "星三角降压启动",
+        "星三角启动",
+        "Y-Δ启动",
+        "异步电动机",
+        "接触器互锁",
+        "时间继电器",
+        "电气控制",
+        "互动教学"
+      ],
+      "categories": [
+        "工厂电气",
+        "电工基础"
+      ],
+      "tags": [
+        "星三角启动",
+        "降压启动",
+        "电动机控制",
+        "互动教学",
+        "电气控制"
+      ],
+      "featured": false,
+      "cover": "./assets/covers/star-delta.webp",
+      "titleEn": "Hands-On Interactive Guide to Star-Delta (Y–Δ) Reduced-Voltage Starting",
+      "summaryEn": "Learn star-delta starting step by step with switchable Y/Δ wiring diagrams, a live start-sequence console, terminal wiring practice, parameter calculator, safety checklist and quiz.",
+      "keywordsEn": [
+        "star-delta starter",
+        "reduced voltage starting",
+        "induction motor",
+        "contactor interlock",
+        "timer relay",
+        "interactive tutorial"
+      ]
+    },
+    {
       "id": "wallpapers",
       "title": "流光玻璃壁纸合集（24 张 · 轻量高清可下载）",
       "date": "2026-12-26",

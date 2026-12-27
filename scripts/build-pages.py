@@ -16,7 +16,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE_URL = 'https://azurelab-azure.github.io/kzureblog/'
+SITE_URL = 'https://cat.codegin.top/'
 OG_IMAGE = 'assets/media/og-cover.webp'
 
 
@@ -147,7 +147,8 @@ PAGES = [
 
 
 def build_sitemap():
-    today = '2026-12-25'
+    from datetime import date
+    today = date.today().isoformat()
     entries = [
         ('index.html', today, 'weekly', '1.0'),
         ('archive.html', today, 'weekly', '0.6'),
@@ -166,12 +167,25 @@ def build_sitemap():
         if pid in seen:
             continue
         seen.add(pid)
-        entries.append(('post.html?id=' + H.escape(pid, quote=True), str(post.get('date', today))[:10], 'monthly', '0.8'))
-    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        lastmod = str(post.get('updated') or post.get('date') or today)[:10]
+        entries.append(('post.html?id=' + H.escape(pid, quote=True), lastmod, 'monthly', '0.8'))
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
+    ]
     for path, lastmod, freq, prio in entries:
         lines += ['  <url>', f'    <loc>{e(SITE_URL + path)}</loc>',
                   f'    <lastmod>{lastmod}</lastmod>', f'    <changefreq>{freq}</changefreq>',
-                  f'    <priority>{prio}</priority>', '  </url>']
+                  f'    <priority>{prio}</priority>']
+        if path.startswith('post.html?id='):
+            pid = H.unescape(path.split('id=', 1)[1])
+            match = next((p for p in POSTS if p['id'] == pid), None)
+            cover = (match or {}).get('cover')
+            if cover:
+                img = SITE_URL + cover.lstrip('./')
+                lines += ['    <image:image>', f'      <image:loc>{e(img)}</image:loc>', '    </image:image>']
+        lines.append('  </url>')
     lines.append('</urlset>')
     write('sitemap.xml', '\n'.join(lines) + '\n')
 

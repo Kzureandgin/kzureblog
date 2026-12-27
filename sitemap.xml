@@ -1,195 +1,270 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/index.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://cat.codegin.top/index.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/archive.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://cat.codegin.top/archive.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/categories.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://cat.codegin.top/categories.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/tags.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://cat.codegin.top/tags.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/about.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://cat.codegin.top/about.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/site-info.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://cat.codegin.top/site-info.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/links.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://cat.codegin.top/links.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/bookmarks.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://cat.codegin.top/bookmarks.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/guestbook.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://cat.codegin.top/guestbook.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/LICENSE</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://cat.codegin.top/LICENSE</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.1</priority>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=class1-8</loc>
+    <loc>https://cat.codegin.top/post.html?id=class1-8</loc>
     <lastmod>2026-12-6</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/class1-8.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=class1-7</loc>
+    <loc>https://cat.codegin.top/post.html?id=class1-7</loc>
     <lastmod>2026-12-6</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/class1-7.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=notice-migration</loc>
+    <loc>https://cat.codegin.top/post.html?id=notice-migration</loc>
     <lastmod>2026-12-5</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/notice-migration.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=hello-kz</loc>
+    <loc>https://cat.codegin.top/post.html?id=hello-kz</loc>
     <lastmod>2026-12-5</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/hello-kz.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=harry-potter-preview</loc>
+    <loc>https://cat.codegin.top/post.html?id=harry-potter-preview</loc>
     <lastmod>2026-12-5</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/harry-potter-preview.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=class2-3</loc>
+    <loc>https://cat.codegin.top/post.html?id=class2-3</loc>
     <lastmod>2026-12-5</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/class2-3.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=class2-2</loc>
+    <loc>https://cat.codegin.top/post.html?id=class2-2</loc>
     <lastmod>2026-12-5</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/class2-2.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=class2-1</loc>
+    <loc>https://cat.codegin.top/post.html?id=class2-1</loc>
     <lastmod>2026-12-5</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/class2-1.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=class1-6</loc>
+    <loc>https://cat.codegin.top/post.html?id=class1-6</loc>
     <lastmod>2026-12-5</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/class1-6.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=class1-5</loc>
+    <loc>https://cat.codegin.top/post.html?id=class1-5</loc>
     <lastmod>2026-12-5</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/class1-5.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=class1-4</loc>
+    <loc>https://cat.codegin.top/post.html?id=class1-4</loc>
     <lastmod>2026-12-5</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/class1-4.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=class1-3</loc>
+    <loc>https://cat.codegin.top/post.html?id=class1-3</loc>
     <lastmod>2026-12-5</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/class1-3.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=class1-2</loc>
+    <loc>https://cat.codegin.top/post.html?id=class1-2</loc>
     <lastmod>2026-12-5</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/class1-2.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=class1-1</loc>
+    <loc>https://cat.codegin.top/post.html?id=class1-1</loc>
     <lastmod>2026-12-5</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/class1-1.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=aiuse</loc>
+    <loc>https://cat.codegin.top/post.html?id=aiuse</loc>
     <lastmod>2026-12-5</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/aiuse.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=wallpapers</loc>
+    <loc>https://cat.codegin.top/post.html?id=star-delta</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/star-delta.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://cat.codegin.top/post.html?id=wallpapers</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/wallpapers/webp/壁纸-03-深海蓝.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=whaleisland-ui</loc>
+    <loc>https://cat.codegin.top/post.html?id=whaleisland-ui</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/whaleisland-ui.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=kzureblog-guide</loc>
+    <loc>https://cat.codegin.top/post.html?id=kzureblog-guide</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/kzureblog-guide.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=kzureblog-26h6-1205-release</loc>
+    <loc>https://cat.codegin.top/post.html?id=kzureblog-26h6-1205-release</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/kzureblog-26h6-1205-release.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=dynamic-braking</loc>
+    <loc>https://cat.codegin.top/post.html?id=dynamic-braking</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/dynamic-braking.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=class2-4</loc>
+    <loc>https://cat.codegin.top/post.html?id=class2-4</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/class2-4.webp</image:loc>
+    </image:image>
   </url>
   <url>
-    <loc>https://azurelab-azure.github.io/kzureblog/post.html?id=class1-9</loc>
+    <loc>https://cat.codegin.top/post.html?id=class1-9</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://cat.codegin.top/assets/covers/class1-9.webp</image:loc>
+    </image:image>
   </url>
 </urlset>

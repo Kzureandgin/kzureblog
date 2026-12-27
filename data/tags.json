@@ -109,6 +109,31 @@
       "name": "高清壁纸",
       "nameEn": "HD Wallpaper",
       "slug": "hd-wallpaper"
+    },
+    {
+      "name": "星三角启动",
+      "nameEn": "Star-Delta Start",
+      "slug": "star-delta"
+    },
+    {
+      "name": "降压启动",
+      "nameEn": "Reduced-Voltage Start",
+      "slug": "reduced-voltage"
+    },
+    {
+      "name": "电动机控制",
+      "nameEn": "Motor Control",
+      "slug": "motor-control"
+    },
+    {
+      "name": "互动教学",
+      "nameEn": "Interactive Tutorial",
+      "slug": "interactive"
+    },
+    {
+      "name": "电气控制",
+      "nameEn": "Electrical Control",
+      "slug": "electrical-control"
     }
   ]
 }

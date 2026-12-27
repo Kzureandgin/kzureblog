@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://azurelab-azure.github.io/kzureblog/sitemap.xml
+Sitemap: https://cat.codegin.top/sitemap.xml
