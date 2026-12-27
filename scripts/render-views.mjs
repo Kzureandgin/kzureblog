@@ -137,10 +137,9 @@ const views = {
   tag: (await import('../js/views/tag.js')).renderTag,
   links: (await import('../js/views/links.js')).renderLinks,
   about: (await import('../js/views/about.js')).renderAbout,
+  siteInfo: (await import('../js/views/site-info.js')).renderSiteInfo,
   guestbook: (await import('../js/views/guestbook.js')).renderGuestbook,
   bookmarks: (await import('../js/views/bookmarks.js')).renderBookmarks,
-  site: (await import('../js/views/site-detail.js')).renderSiteDetail,
-  search: (await import('../js/views/search.js')).renderSearch,
   post: (await import('../js/views/post.js')).renderPost,
   go: (await import('../js/views/redirect.js')).renderRedirect,
   notfound: (await import('../js/views/notfound.js')).renderNotFound
@@ -168,10 +167,9 @@ const cases = [
   ['tag', () => views.tag({ name: firstTag?.name || '' })],
   ['links', () => views.links()],
   ['about', () => views.about()],
+  ['siteInfo', () => views.siteInfo()],
   ['guestbook', () => views.guestbook()],
   ['bookmarks', () => views.bookmarks()],
-  ['site', () => views.site({ source: 'links', id: '0' })],
-  ['search', () => views.search()],
   ['post', () => views.post({ id: firstPost?.id || '' })],
   ['go', () => { locationObj.search = '?url=https%3A%2F%2Fexample.com'; views.go(); locationObj.search = ''; }],
   ['404', () => views.notfound()]

@@ -1005,7 +1005,8 @@ html[data-device="watch"] .annotate-bar.collapsed {
   touch-action: none;
   pointer-events: auto;
 }
-html[data-theme="dark"] .annotate-board-canvas { background: #f7f7f7; }
+html[data-theme="dark"] .annotate-board-canvas,
+html[data-theme="black"] .annotate-board-canvas { background: #f7f7f7; }
 
 /* ============================================================
    设备档位适配补充：首页发布区 / 分类栏 / 外链确认页 / 批注栏 / 文章页

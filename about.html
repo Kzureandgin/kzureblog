@@ -27,9 +27,12 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" href="css/pages/about.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/whaleisland-fold.css">
+  <link rel="stylesheet" href="css/whaleisland-player.css">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "WebSite", "name": "Kzureblog", "url": "https://azurelab-azure.github.io/kzureblog/", "description": "Kzureblog — Kzure 的个人技术博客，分享低压电器、电气控制、前端开发与独立建站的学习笔记与实践经验。", "inLanguage": "zh-CN", "publisher": {"@type": "Person", "name": "Kzure"}}
   </script>
@@ -46,103 +49,348 @@
         <p>关于我 — Kzureblog</p>
       </div>
     </header>
-    <div class="about-page">
-      <section class="about-panel about-profile">
-        <div class="about-avatar">KZ</div>
-        <h2>关于我</h2>
-        <p>Kzureblog</p>
-        <a class="about-profile-link" href="mailto:chzurelab@outlook.com"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>chzurelab@outlook.com</a>
+    <div class="dash-page">
+      <!-- 身份横幅（纯色，无渐变） -->
+      <section class="dash-hero glass-surface">
+        <div class="dash-avatar">KZ</div>
+        <div class="dash-hero-main">
+          <div class="dash-hero-head">
+            <h2>关于我</h2>
+            <span class="dash-status"><i class="status-dot"></i>在线</span>
+          </div>
+          <p class="dash-hero-sub">Kzureblog</p>
+          <a class="dash-hero-mail" href="mailto:chzurelab@outlook.com"><svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>chzurelab@outlook.com</a>
+        </div>
       </section>
 
-      <section class="about-panel">
-        <h2 class="about-section-title"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>关于我</h2>
-        <div class="about-intro"><p>你好，我是 Kzure。一个喜欢把复杂问题拆成简单模块的人。</p><p>沉淀自己，换位思考</p><p>如果你对这些内容有想法或者异议，欢迎通过邮件联系我。</p></div>
+      <!-- 关键指标：全部可点击跳转 -->
+      <section class="dash-stats" aria-label="站点概览">
+        
+    <a class="dash-stat glass-surface" href="archive.html">
+      <span class="dash-stat-icon"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+      <strong class="dash-stat-value">23</strong>
+      <span class="dash-stat-label">篇文章</span>
+    </a>
+    <a class="dash-stat glass-surface" href="categories.html">
+      <span class="dash-stat-icon"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+      <strong class="dash-stat-value">7</strong>
+      <span class="dash-stat-label">个分类</span>
+    </a>
+    <a class="dash-stat glass-surface" href="tags.html">
+      <span class="dash-stat-icon"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+      <strong class="dash-stat-value">22</strong>
+      <span class="dash-stat-label">个标签</span>
+    </a>
+    <a class="dash-stat glass-surface" href="tags.html">
+      <span class="dash-stat-icon"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5M3 17l9 5 9-5"/></svg></span>
+      <strong class="dash-stat-value">40</strong>
+      <span class="dash-stat-label">次标签引用</span>
+    </a>
+    <a class="dash-stat glass-surface" href="archive.html">
+      <span class="dash-stat-icon"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+      <strong class="dash-stat-value">22</strong>
+      <span class="dash-stat-label">天写作跨度</span>
+    </a>
+    <a class="dash-stat glass-surface" href="index.html">
+      <span class="dash-stat-icon"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg></span>
+      <strong class="dash-stat-value">2021</strong>
+      <span class="dash-stat-label">年建站</span>
+    </a>
       </section>
 
-      <section class="about-panel">
-        <h2 class="about-section-title"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>技能栈</h2>
-        <div class="about-skills">
-    <div class="about-skill">
-      <div class="about-skill-head">
-        <span>JavaScript / TypeScript</span>
-        <span>40%</span>
-      </div>
-      <div class="about-skill-bar"><span style="width:40%"></span></div>
+      <div class="dash-grid">
+        <section class="dash-card glass-surface dash-card-wide">
+          <h3 class="dash-card-title"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>文章分析</h3>
+          <div class="dash-kv-grid">
+            <div class="dash-kv"><span>首篇文章</span><strong>2026-12-5</strong></div>
+            <div class="dash-kv"><span>最近更新</span><strong>2026-12-26</strong></div>
+            <div class="dash-kv"><span>日均产出</span><strong>1.05</strong></div>
+            <div class="dash-kv"><span>分类覆盖</span><strong>7 / 7</strong></div>
+          </div>
+          <div class="dash-subhead">内容类型</div>
+          <div class="dash-kv-grid">
+    <div class="dash-kv">
+      <span>HTML</span>
+      <strong>1 <small>4%</small></strong>
     </div>
-    <div class="about-skill">
-      <div class="about-skill-head">
-        <span>HTML / CSS</span>
-        <span>75%</span>
-      </div>
-      <div class="about-skill-bar"><span style="width:75%"></span></div>
-    </div>
-    <div class="about-skill">
-      <div class="about-skill-head">
-        <span>SVG / 动效</span>
-        <span>58%</span>
-      </div>
-      <div class="about-skill-bar"><span style="width:58%"></span></div>
-    </div>
-    <div class="about-skill">
-      <div class="about-skill-head">
-        <span>Node.js 工具链</span>
-        <span>56%</span>
-      </div>
-      <div class="about-skill-bar"><span style="width:56%"></span></div>
+    <div class="dash-kv">
+      <span>文章</span>
+      <strong>22 <small>96%</small></strong>
     </div></div>
-      </section>
+        </section>
 
-      <section class="about-panel">
-        <h2 class="about-section-title"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>时间线</h2>
-        <div class="about-timeline">
-    <div class="about-timeline-item">
+        <section class="dash-card glass-surface">
+          <h3 class="dash-card-title"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>分类</h3>
+          <div class="dash-bars">
+      <a class="dash-bar-row" href="category.html?name=%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF">
+        <span class="dash-bar-label">电子技术</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill" style="width:57%"></span></span>
+        <span class="dash-bar-num">4 <small>17%</small></span>
+      </a>
+      <a class="dash-bar-row" href="category.html?name=%E7%94%B5%E5%B7%A5%E5%9F%BA%E7%A1%80">
+        <span class="dash-bar-label">电工基础</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill" style="width:57%"></span></span>
+        <span class="dash-bar-num">4 <small>17%</small></span>
+      </a>
+      <a class="dash-bar-row" href="category.html?name=%E5%B7%A5%E5%8E%82%E7%94%B5%E6%B0%94">
+        <span class="dash-bar-label">工厂电气</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill" style="width:100%"></span></span>
+        <span class="dash-bar-num">7 <small>30%</small></span>
+      </a>
+      <a class="dash-bar-row" href="category.html?name=%E5%BC%80%E5%8F%91">
+        <span class="dash-bar-label">开发</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill" style="width:71%"></span></span>
+        <span class="dash-bar-num">5 <small>22%</small></span>
+      </a>
+      <a class="dash-bar-row" href="category.html?name=%E9%9A%8F%E7%AC%94">
+        <span class="dash-bar-label">随笔</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill" style="width:29%"></span></span>
+        <span class="dash-bar-num">2 <small>9%</small></span>
+      </a>
+      <a class="dash-bar-row" href="category.html?name=%E5%85%AC%E5%91%8A">
+        <span class="dash-bar-label">公告</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill" style="width:29%"></span></span>
+        <span class="dash-bar-num">2 <small>9%</small></span>
+      </a>
+      <a class="dash-bar-row" href="category.html?name=%E5%A3%81%E7%BA%B8">
+        <span class="dash-bar-label">壁纸</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill" style="width:14%"></span></span>
+        <span class="dash-bar-num">1 <small>4%</small></span>
+      </a></div>
+        </section>
+
+        <section class="dash-card glass-surface">
+          <h3 class="dash-card-title"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>标签 <small class="dash-card-more"><a href="tags.html">查看全部 →</a></small></h3>
+          <div class="dash-bars">
+      <a class="dash-bar-row" href="tag.html?name=%E5%BC%80%E5%A7%8B">
+        <span class="dash-bar-label">开始</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill dash-bar-fill-alt" style="width:17%"></span></span>
+        <span class="dash-bar-num">1</span>
+      </a>
+      <a class="dash-bar-row" href="tag.html?name=%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91">
+        <span class="dash-bar-label">独立开发</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill dash-bar-fill-alt" style="width:17%"></span></span>
+        <span class="dash-bar-num">1</span>
+      </a>
+      <a class="dash-bar-row" href="tag.html?name=%E9%9D%99%E6%80%81%E7%AB%99%E7%82%B9">
+        <span class="dash-bar-label">静态站点</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill dash-bar-fill-alt" style="width:50%"></span></span>
+        <span class="dash-bar-num">3</span>
+      </a>
+      <a class="dash-bar-row" href="tag.html?name=%E5%B7%A5%E5%8E%82%E7%94%B5%E6%B0%94">
+        <span class="dash-bar-label">工厂电气</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill dash-bar-fill-alt" style="width:100%"></span></span>
+        <span class="dash-bar-num">6</span>
+      </a>
+      <a class="dash-bar-row" href="tag.html?name=%E4%BD%8E%E5%8E%8B%E7%94%B5%E5%99%A8">
+        <span class="dash-bar-label">低压电器</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill dash-bar-fill-alt" style="width:100%"></span></span>
+        <span class="dash-bar-num">6</span>
+      </a>
+      <a class="dash-bar-row" href="tag.html?name=%E4%BD%8E%E5%8E%8B%E6%96%AD%E8%B7%AF%E5%99%A8">
+        <span class="dash-bar-label">低压断路器</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill dash-bar-fill-alt" style="width:17%"></span></span>
+        <span class="dash-bar-num">1</span>
+      </a>
+      <a class="dash-bar-row" href="tag.html?name=%E7%94%B5%E5%99%A8%E5%88%86%E7%B1%BB">
+        <span class="dash-bar-label">电器分类</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill dash-bar-fill-alt" style="width:17%"></span></span>
+        <span class="dash-bar-num">1</span>
+      </a>
+      <a class="dash-bar-row" href="tag.html?name=%E7%86%94%E6%96%AD%E5%99%A8">
+        <span class="dash-bar-label">熔断器</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill dash-bar-fill-alt" style="width:17%"></span></span>
+        <span class="dash-bar-num">1</span>
+      </a>
+      <a class="dash-bar-row" href="tag.html?name=%E7%94%B5%E5%B7%A5%E5%9F%BA%E7%A1%80">
+        <span class="dash-bar-label">电工基础</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill dash-bar-fill-alt" style="width:50%"></span></span>
+        <span class="dash-bar-num">3</span>
+      </a>
+      <a class="dash-bar-row" href="tag.html?name=%E7%94%B5%E8%B7%AF%E6%A6%82%E5%BF%B5">
+        <span class="dash-bar-label">电路概念</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill dash-bar-fill-alt" style="width:17%"></span></span>
+        <span class="dash-bar-num">1</span>
+      </a>
+      <a class="dash-bar-row" href="tag.html?name=%E5%85%83%E5%99%A8%E4%BB%B6">
+        <span class="dash-bar-label">元器件</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill dash-bar-fill-alt" style="width:17%"></span></span>
+        <span class="dash-bar-num">1</span>
+      </a>
+      <a class="dash-bar-row" href="tag.html?name=%E7%94%B5%E9%98%BB">
+        <span class="dash-bar-label">电阻</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill dash-bar-fill-alt" style="width:17%"></span></span>
+        <span class="dash-bar-num">1</span>
+      </a></div>
+        </section>
+
+        <section class="dash-card glass-surface">
+          <h3 class="dash-card-title"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>最近文章 <small class="dash-card-more"><a href="archive.html">归档 →</a></small></h3>
+          <div class="dash-posts">
+    <a class="dash-post-row" href="post.html?id=wallpapers">
+      <span class="dash-post-title">流光玻璃壁纸合集（24 张 · 轻量高清可下载）</span>
+      <span class="dash-post-meta">壁纸 · 2026-12-26</span>
+    </a>
+    <a class="dash-post-row" href="post.html?id=aiuse">
+      <span class="dash-post-title">学会使用 AI，提升自我能力</span>
+      <span class="dash-post-meta">开发 · 2026-12-23</span>
+    </a>
+    <a class="dash-post-row" href="post.html?id=whaleisland-ui">
+      <span class="dash-post-title">Whaleisland UI：两个文件搭起一套网站架构</span>
+      <span class="dash-post-meta">开发 · 2026-12-20</span>
+    </a>
+    <a class="dash-post-row" href="post.html?id=kzureblog-guide">
+      <span class="dash-post-title">Kzureblog 使用介绍</span>
+      <span class="dash-post-meta">开发 · 2026-12-19</span>
+    </a>
+    <a class="dash-post-row" href="post.html?id=kzureblog-26h6-1205-release">
+      <span class="dash-post-title">Kzureblog 26H6 1205 版发行说明</span>
+      <span class="dash-post-meta">公告 · 2026-12-19</span>
+    </a>
+    <a class="dash-post-row" href="post.html?id=dynamic-braking">
+      <span class="dash-post-title">能耗制动：让电机把动能变成热量</span>
+      <span class="dash-post-meta">电工基础 · 2026-12-19</span>
+    </a>
+    <a class="dash-post-row" href="post.html?id=class2-4">
+      <span class="dash-post-title">放大器的反馈：概念、类型判断与典型应用</span>
+      <span class="dash-post-meta">电子技术 · 2026-12-13</span>
+    </a>
+    <a class="dash-post-row" href="post.html?id=class1-9">
+      <span class="dash-post-title">按钮、接触器双重联锁正反转控制线路</span>
+      <span class="dash-post-meta">工厂电气 · 2026-12-12</span>
+    </a></div>
+        </section>
+
+        <section class="dash-card glass-surface">
+          <h3 class="dash-card-title"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg>快捷入口</h3>
+          <div class="dash-nav-grid">
+    <a class="dash-nav-link" href="index.html">
+      <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>文章</span>
+    </a>
+    <a class="dash-nav-link" href="archive.html">
+      <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8"/><path d="M10 12h4"/></svg><span>归档</span>
+    </a>
+    <a class="dash-nav-link" href="categories.html">
+      <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>分类</span>
+    </a>
+    <a class="dash-nav-link" href="tags.html">
+      <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>标签</span>
+    </a>
+    <a class="dash-nav-link" data-open-search>
+      <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span>
+    </a>
+    <a class="dash-nav-link" href="links.html">
+      <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg><span>友情链接</span>
+    </a>
+    <a class="dash-nav-link" href="bookmarks.html">
+      <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg><span>网站收藏</span>
+    </a>
+    <a class="dash-nav-link" href="guestbook.html">
+      <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5 4 4L8 20H4v-4L15 5Z"/><path d="m13 7 4 4"/></svg><span>留言板</span>
+    </a>
+    <a class="dash-nav-link" href="post.html?id=wallpapers">
+      <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5-6 6-2-2-5 5"/></svg><span>壁纸</span>
+    </a>
+    <a class="dash-nav-link" href="site-info.html">
+      <svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>站点说明</span>
+    </a></div>
+        </section>
+
+        <section class="dash-card glass-surface dash-card-wide">
+          <h3 class="dash-card-title"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>关于我</h3>
+          <div class="dash-intro"><p>你好，我是 Kzure。一个喜欢把复杂问题拆成简单模块的人。</p><p>沉淀自己，换位思考</p><p>如果你对这些内容有想法或者异议，欢迎通过邮件联系我。</p></div>
+        </section>
+
+        <section class="dash-card glass-surface">
+          <h3 class="dash-card-title"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>技能栈</h3>
+          <div class="dash-skills">
+    <div class="dash-skill">
+      <div class="dash-skill-head">
+        <span>JavaScript / TypeScript</span>
+        <span class="dash-skill-pct">40%</span>
+      </div>
+      <div class="dash-skill-bar"><span style="width:40%"></span></div>
+    </div>
+    <div class="dash-skill">
+      <div class="dash-skill-head">
+        <span>HTML / CSS</span>
+        <span class="dash-skill-pct">75%</span>
+      </div>
+      <div class="dash-skill-bar"><span style="width:75%"></span></div>
+    </div>
+    <div class="dash-skill">
+      <div class="dash-skill-head">
+        <span>SVG / 动效</span>
+        <span class="dash-skill-pct">58%</span>
+      </div>
+      <div class="dash-skill-bar"><span style="width:58%"></span></div>
+    </div>
+    <div class="dash-skill">
+      <div class="dash-skill-head">
+        <span>Node.js 工具链</span>
+        <span class="dash-skill-pct">56%</span>
+      </div>
+      <div class="dash-skill-bar"><span style="width:56%"></span></div>
+    </div></div>
+        </section>
+
+        <section class="dash-card glass-surface">
+          <h3 class="dash-card-title"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>时间线</h3>
+          <div class="dash-timeline">
+    <div class="dash-timeline-item">
       <time>2026.12</time>
       <div>
         <h3>搭建 Kzure Lab</h3>
         <p>用纯静态方式重建个人博客，内置 Markdown 组件与多类型文章支持。</p>
       </div>
     </div>
-    <div class="about-timeline-item">
+    <div class="dash-timeline-item">
       <time>2026.4</time>
       <div>
         <h3>使用hexo技术</h3>
         <p>搭建第一个博客，学习新的语言 Markdown</p>
       </div>
     </div></div>
-      </section>
+        </section>
 
-      <section class="about-panel">
-        <h2 class="about-section-title"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>一些信息</h2>
-        <div class="about-facts">
-    <div class="about-fact">
-      <span>身份</span>
-      <strong>学生</strong>
-    </div>
-    <div class="about-fact">
-      <span>所在地</span>
-      <strong>中国</strong>
-    </div>
-    <div class="about-fact">
-      <span>开始写作</span>
-      <strong>2026</strong>
-    </div>
-    <div class="about-fact">
-      <span>邮箱</span>
-      <strong>chzurelab@outlook.com</strong>
-    </div></div>
-      </section>
+        <section class="dash-card glass-surface">
+          <h3 class="dash-card-title"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>一些信息</h3>
+          <div class="dash-facts">
+      <div class="dash-fact">
+        <span class="dash-fact-label">身份</span>
+        <strong class="dash-fact-value">学生</strong>
+      </div>
+      <div class="dash-fact">
+        <span class="dash-fact-label">所在地</span>
+        <strong class="dash-fact-value">中国</strong>
+      </div>
+      <div class="dash-fact">
+        <span class="dash-fact-label">开始写作</span>
+        <strong class="dash-fact-value">2026</strong>
+      </div>
+      <div class="dash-fact">
+        <span class="dash-fact-label">邮箱</span>
+        <a class="dash-fact-value" href="mailto:chzurelab@outlook.com">chzurelab@outlook.com</a>
+      </div></div>
+        </section>
 
-      <section class="about-panel about-contact">
-        <h2 class="about-section-title"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>联系我</h2>
-        <p>有想法、建议或只是想打个招呼，欢迎来信。</p>
-        <a class="btn btn-ghost" href="mailto:chzurelab@outlook.com"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>发送邮件</a>
-      </section>
+        <section class="dash-card glass-surface">
+          <h3 class="dash-card-title"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>联系我</h3>
+          <p class="dash-contact-desc">有想法、建议或只是想打个招呼，欢迎来信。</p>
+          <a class="btn btn-primary btn-sm" href="mailto:chzurelab@outlook.com"><svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>发送邮件</a>
+        </section>
 
-      <section class="about-panel about-settings">
-        <h2 class="about-section-title"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Cookie 设置</h2>
-        <p>本站使用 Cookie 与浏览器本地存储来保存主题、语言、批注和留言等偏好。你可以选择允许的范围。</p>
-        <button type="button" class="btn btn-ghost" id="about-cookie-settings"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0 0 18h1.2a2 2 0 0 0 1.6-3.2 2 2 0 0 1 1.6-3.2H20a2 2 0 0 0 2-2A9 9 0 0 0 12 3Z"/><circle cx="7.5" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg>Cookie 设置</button>
-      </section>
+        <section class="dash-card glass-surface">
+          <h3 class="dash-card-title"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>站点说明与隐私</h3>
+          <p class="dash-contact-desc">查看站点说明、Cookie 详细说明与隐私政策。</p>
+          <div class="dash-nav-grid">
+            <a class="dash-nav-link" href="site-info.html"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>站点说明</span></a>
+            <a class="dash-nav-link" href="site-info.html#cookie"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0 0 18h1.2a2 2 0 0 0 1.6-3.2 2 2 0 0 1 1.6-3.2H20a2 2 0 0 0 2-2A9 9 0 0 0 12 3Z"/><circle cx="7.5" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg><span>Cookie 详细</span></a>
+            <a class="dash-nav-link" href="site-info.html#privacy"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>隐私政策</span></a>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="about-cookie-settings" style="margin-top:14px"><svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0 0 18h1.2a2 2 0 0 0 1.6-3.2 2 2 0 0 1 1.6-3.2H20a2 2 0 0 0 2-2A9 9 0 0 0 12 3Z"/><circle cx="7.5" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg>Cookie 设置</button>
+        </section>
+      </div>
     </div>
   
     </main>
@@ -174,7 +422,10 @@
         <div class="footer-social"></div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Kzure Lab 保留所有权利 · <a class="footer-license" href="LICENSE" rel="license">MIT 开源协议</a></p>
+        <p>© 2026 Kzure Lab 保留所有权利 · <a class="footer-license" href="LICENSE" rel="license">MIT 开源协议</a>
+          · <a class="footer-license" href="site-info.html">站点说明</a>
+          · <a class="footer-license" href="site-info.html#cookie">Cookie 说明</a>
+          · <a class="footer-license" href="site-info.html#privacy">隐私政策</a></p>
         <p class="footer-note">沉淀自己，换位思考</p>
       </div>
     </div>

@@ -31,14 +31,19 @@ function isoDate(value) {
   return parts.map((part) => part.padStart(2, '0')).join('-');
 }
 
-/** 发布区卡片 */
-function releaseCard(post, label, modifier) {
+/** 发布区卡片：封面背景 + 渐变遮罩 + 标题 */
+function releaseCard(post, label, modifier, fallbackCover) {
   if (!post) return '';
+  const cover = post.cover || fallbackCover || '';
   return `
     <a class="home-release-card home-release-${modifier}" href="post.html?id=${encodeURIComponent(post.id)}">
-      <span class="home-release-label">${escapeHtml(pick(label, 'label', 'labelEn'))}</span>
-      <span class="home-release-title">${escapeHtml(pick(post, 'title', 'titleEn'))}</span>
-      <time>${formatDate(post.date)}</time>
+      ${cover ? `<span class="home-release-cover"><img src="${escapeHtml(cover)}" alt="" loading="lazy"></span>` : ''}
+      <span class="home-release-scrim"></span>
+      <span class="home-release-body">
+        <span class="home-release-label">${escapeHtml(pick(label, 'label', 'labelEn'))}</span>
+        <span class="home-release-title">${escapeHtml(pick(post, 'title', 'titleEn'))}</span>
+        <time>${formatDate(post.date)}</time>
+      </span>
     </a>`;
 }
 
@@ -207,6 +212,7 @@ export function renderHome(params, path) {
 
   // 发布区取按日期倒序的前三篇，标签由日期顺序自动决定
   const latest = sortByDateDesc(posts).slice(0, 3);
+  const releaseCover = fallbackCover;
   const labels = {
     first: { label: '最新发布', labelEn: 'Latest' },
     second: { label: '近期发布', labelEn: 'Recent' },
@@ -244,9 +250,9 @@ export function renderHome(params, path) {
     </header>
 
     <section class="home-release" aria-label="${tr(labels.first)}">
-      ${releaseCard(latest[2], labels.third, 'third')}
-      ${releaseCard(latest[0], labels.first, 'first')}
-      ${releaseCard(latest[1], labels.second, 'second')}
+      ${releaseCard(latest[2], labels.third, 'third', releaseCover)}
+      ${releaseCard(latest[0], labels.first, 'first', releaseCover)}
+      ${releaseCard(latest[1], labels.second, 'second', releaseCover)}
     </section>
 
     <section class="home-columns-wrap">
@@ -380,16 +386,8 @@ export function renderHome(params, path) {
     location.href = 'post.html?id=' + encodeURIComponent(option.dataset.id);
   });
   $('#home-modal-submit').addEventListener('click', () => {
-    const query = new URLSearchParams();
     const q = input.value.trim();
-    const filters = modalFilters();
-    if (q) query.set('q', q);
-    if (filters.category) query.set('category', filters.category);
-    if (filters.tag) query.set('tag', filters.tag);
-    if (filters.from) query.set('from', filters.from);
-    if (filters.to) query.set('to', filters.to);
-    const queryString = query.toString();
     closeModal();
-    location.href = 'search.html' + (queryString ? '?' + queryString : '');
+    document.dispatchEvent(new CustomEvent('fans:search', { detail: { query: q } }));
   });
 }

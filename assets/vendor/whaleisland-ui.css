@@ -13,7 +13,10 @@
    1. 设计令牌 Design Tokens
    ========================================================================== */
 :root,
-[data-theme="light"] {
+[data-theme="light"],
+[data-theme="white"],
+[data-theme="color"],
+[data-theme="blue"] {
   color-scheme: light;
   --bg: #ffffff;
   --bg-soft: #f4f4f4;
@@ -60,7 +63,8 @@
   --glass-saturate: 180%;
 }
 
-[data-theme="dark"] {
+[data-theme="dark"],
+[data-theme="black"] {
   color-scheme: dark;
   --bg: #09090b;
   --bg-soft: #111114;

@@ -1,8 +1,10 @@
 /**
  * 设备档位识别
  * 按视口宽度划分 5 档：手表 / 手机 / 折叠屏 / 平板 / 电脑。
- * 结果写入 <html data-device="...">，CSS 据此适配。
- * 开发者可在控制台强制指定档位预览效果，普通用户无界面入口。
+ * 结果写入 <html data-device="...">，并写入细分属性：
+ *   data-watch-variant = "applewatch" | "watch"（手表档）
+ *   data-fold-state    = "cover" | "book" | "unfolded"（折叠屏档）
+ * CSS 据此做专门适配。开发者可在控制台强制指定档位预览。
  */
 
 import { debounce } from './utils.js';
@@ -24,17 +26,43 @@ function detect() {
   return tier.name;
 }
 
+/** 手表细分：Apple Watch 与其他智能手表 */
+function detectWatchVariant(width) {
+  const ua = navigator.userAgent || '';
+  const dpr = window.devicePixelRatio || 1;
+  if (/Apple\s*Watch/i.test(ua)) return 'applewatch';
+  if (width >= 162 && width <= 225 && dpr >= 2) return 'applewatch';
+  return 'watch';
+}
+
+/** 折叠屏细分（fold 档 600~899px）：窄展开/对折书态 / 完全展开
+ *  外屏（≤599px）归入 phone 档，共用手机适配。 */
+function detectFoldState(width) {
+  if (width < 720) return 'book';
+  return 'unfolded';
+}
+
 function current() {
   return document.documentElement.getAttribute('data-device') || 'desktop';
 }
 
 function apply() {
+  const root = document.documentElement;
+  const width = window.innerWidth;
   const name = forced || detect();
-  document.documentElement.setAttribute('data-device', name);
-  if (forced) {
-    document.documentElement.setAttribute('data-device-forced', 'true');
+  root.setAttribute('data-device', name);
+  if (forced) root.setAttribute('data-device-forced', 'true');
+  else root.removeAttribute('data-device-forced');
+
+  if (name === 'watch') {
+    root.setAttribute('data-watch-variant', detectWatchVariant(width));
+    root.removeAttribute('data-fold-state');
+  } else if (name === 'fold') {
+    root.setAttribute('data-fold-state', detectFoldState(width));
+    root.removeAttribute('data-watch-variant');
   } else {
-    document.documentElement.removeAttribute('data-device-forced');
+    root.removeAttribute('data-watch-variant');
+    root.removeAttribute('data-fold-state');
   }
   return name;
 }

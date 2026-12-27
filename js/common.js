@@ -13,6 +13,8 @@ import { initSEO, seoHome, seoPost, seoPage } from './core/seo.js';
 import { icon } from './core/icons.js';
 import { escapeHtml, formatDate, sortByDateDesc } from './core/utils.js';
 import { renderFooter as renderOriginalFooter } from './ui/layout.js';
+import { openSearchModal, bindModalTriggers } from './ui/modal.js';
+import { initPlayer } from './ui/player.js';
 
 export {
   store, initI18n, toggleLang, setLang, lang, pick, t, icon,
@@ -144,10 +146,10 @@ function bindWhaleislandEvents() {
   document.addEventListener('fans:dock', highlightCurrentNav);
   setTimeout(syncDock, 300);
 
-  // 主题：WhaleislandUI 切换后同步原站主题偏好（保证 kz-theme 一致）
+  // 主题：WhaleislandUI 切换后同步原站主题偏好（白色/黑色/彩色/蓝色）
   document.addEventListener('fans:theme', (event) => {
     const name = event.detail;
-    if (name === 'light' || name === 'dark' || name === 'sepia') {
+    if (['white', 'black', 'color', 'blue'].includes(name)) {
       setTheme(name);
     }
   });
@@ -159,16 +161,16 @@ function bindWhaleislandEvents() {
     syncDockLang();
     document.dispatchEvent(new CustomEvent('kz:lang', { detail: { lang: lang() } }));
   });
-  // 搜索：跳转独立搜索页
+  // 搜索：打开 WhaleislandUI 模态框（取代独立搜索页）
   document.addEventListener('fans:search', (event) => {
     const q = (event.detail && event.detail.query) || '';
-    location.href = 'search.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+    openSearchModal(q);
   });
   // Ctrl/⌘ + K 搜索
   document.addEventListener('keydown', (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
-      location.href = 'search.html';
+      openSearchModal();
     }
   });
 }
@@ -206,6 +208,8 @@ export async function initCommon(opts = {}) {
     }
   });
   bindWhaleislandEvents();
+  bindModalTriggers();
+  initPlayer();
   bindCodeCopy();
   document.addEventListener('kz:post-rendered', enableAnnotator);
   document.dispatchEvent(new CustomEvent('kz:ready', { detail: { lang: lang() } }));

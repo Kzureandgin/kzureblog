@@ -27,9 +27,12 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" href="css/pages/archive.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/whaleisland-fold.css">
+  <link rel="stylesheet" href="css/whaleisland-player.css">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "WebSite", "name": "Kzureblog", "url": "https://azurelab-azure.github.io/kzureblog/", "description": "Kzureblog — Kzure 的个人技术博客，分享低压电器、电气控制、前端开发与独立建站的学习笔记与实践经验。", "inLanguage": "zh-CN", "publisher": {"@type": "Person", "name": "Kzure"}}
   </script>
@@ -46,136 +49,179 @@
         <p>按时间与月份整理的全部文章</p>
       </div>
     </header>
-    <div class="content-layout">
-      <div class="content-primary">
-        <div class="archive-list">
-      <section class="archive-year">
-        <h2 class="archive-year-title">2026<span class="archive-year-count">23 篇文章</span></h2>
+    <div class="dash-page">
+      <section class="dash-stats" aria-label="归档概览">
         
-            <div class="archive-month">
-              <div class="archive-month-label">12月<span>23</span></div>
-              <div class="archive-items">
+    <a class="dash-stat glass-surface" href="archive.html">
+      <span class="dash-stat-icon"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8"/><path d="M10 12h4"/></svg></span>
+      <strong class="dash-stat-value">23</strong>
+      <span class="dash-stat-label">篇文章</span>
+    </a>
+    <a class="dash-stat glass-surface" href="#timeline">
+      <span class="dash-stat-icon"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+      <strong class="dash-stat-value">1</strong>
+      <span class="dash-stat-label">个年份</span>
+    </a>
+    <a class="dash-stat glass-surface" href="#distribution">
+      <span class="dash-stat-icon"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <strong class="dash-stat-value">1</strong>
+      <span class="dash-stat-label">个月份</span>
+    </a>
+    <a class="dash-stat glass-surface" href="categories.html">
+      <span class="dash-stat-icon"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+      <strong class="dash-stat-value">7</strong>
+      <span class="dash-stat-label">个分类</span>
+    </a>
+    <a class="dash-stat glass-surface" href="tags.html">
+      <span class="dash-stat-icon"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+      <strong class="dash-stat-value">22</strong>
+      <span class="dash-stat-label">个标签</span>
+    </a>
+    <a class="dash-stat glass-surface dash-stat-text" href="post.html?id=wallpapers">
+      <span class="dash-stat-icon"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5-6 6-2-2-5 5"/></svg></span>
+      <strong class="dash-stat-value">壁纸</strong>
+      <span class="dash-stat-label">最新专题</span>
+    </a>
+      </section>
+
+      <div class="dash-grid">
+        <section class="dash-card glass-surface dash-card-wide" id="distribution">
+          <h3 class="dash-card-title"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>月度分布</h3>
+          <div class="dash-kv-grid" style="margin-bottom:16px">
+            <div class="dash-kv"><span>首篇文章</span><strong>2026-12-5</strong></div>
+            <div class="dash-kv"><span>最近更新</span><strong>2026-12-26</strong></div>
+            <div class="dash-kv"><span>最高产月份</span><strong>2026 年 12 月</strong></div>
+          </div>
+          <div class="dash-bars">
+      <a class="dash-bar-row" href="#m-2026-12">
+        <span class="dash-bar-label">2026 年 12 月</span>
+        <span class="dash-bar-track"><span class="dash-bar-fill" style="width:100%"></span></span>
+        <span class="dash-bar-num">23 <small>100%</small></span>
+      </a></div>
+        </section>
+
+        <section class="dash-card glass-surface dash-card-wide" id="timeline">
+          <h3 class="dash-card-title"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8"/><path d="M10 12h4"/></svg>全部文章</h3>
+          <div class="dash-archive">
+      <div class="dash-archive-year">
+        <h4 class="dash-archive-year-title">2026<span class="dash-tag">23 篇文章</span></h4>
+        
+            <div class="dash-archive-month" id="m-2026-12">
+              <div class="dash-archive-month-label">12月<span>23</span></div>
+              <div class="dash-posts">
                 
-                  <a class="archive-item" href="post.html?id=wallpapers">
-                    <time>2026年12月26日</time>
-                    <span class="archive-item-title">流光玻璃壁纸合集（24 张 · 轻量高清可下载）</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=wallpapers">
+                    <span class="dash-post-title">流光玻璃壁纸合集（24 张 · 轻量高清可下载）</span>
+                    <span class="dash-post-meta">壁纸 · 2026年12月26日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=aiuse">
-                    <time>2026年12月23日</time>
-                    <span class="archive-item-title">学会使用 AI，提升自我能力</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=aiuse">
+                    <span class="dash-post-title">学会使用 AI，提升自我能力</span>
+                    <span class="dash-post-meta">开发 · 2026年12月23日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=whaleisland-ui">
-                    <time>2026年12月20日</time>
-                    <span class="archive-item-title">Whaleisland UI：两个文件搭起一套网站架构</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=whaleisland-ui">
+                    <span class="dash-post-title">Whaleisland UI：两个文件搭起一套网站架构</span>
+                    <span class="dash-post-meta">开发 · 2026年12月20日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=kzureblog-guide">
-                    <time>2026年12月19日</time>
-                    <span class="archive-item-title">Kzureblog 使用介绍</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=kzureblog-guide">
+                    <span class="dash-post-title">Kzureblog 使用介绍</span>
+                    <span class="dash-post-meta">开发 · 2026年12月19日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=kzureblog-26h6-1205-release">
-                    <time>2026年12月19日</time>
-                    <span class="archive-item-title">Kzureblog 26H6 1205 版发行说明</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=kzureblog-26h6-1205-release">
+                    <span class="dash-post-title">Kzureblog 26H6 1205 版发行说明</span>
+                    <span class="dash-post-meta">公告 · 2026年12月19日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=dynamic-braking">
-                    <time>2026年12月19日</time>
-                    <span class="archive-item-title">能耗制动：让电机把动能变成热量</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=dynamic-braking">
+                    <span class="dash-post-title">能耗制动：让电机把动能变成热量</span>
+                    <span class="dash-post-meta">电工基础 · 2026年12月19日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=class2-4">
-                    <time>2026年12月13日</time>
-                    <span class="archive-item-title">放大器的反馈：概念、类型判断与典型应用</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=class2-4">
+                    <span class="dash-post-title">放大器的反馈：概念、类型判断与典型应用</span>
+                    <span class="dash-post-meta">电子技术 · 2026年12月13日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=class1-9">
-                    <time>2026年12月12日</time>
-                    <span class="archive-item-title">按钮、接触器双重联锁正反转控制线路</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=class1-9">
+                    <span class="dash-post-title">按钮、接触器双重联锁正反转控制线路</span>
+                    <span class="dash-post-meta">工厂电气 · 2026年12月12日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=class1-8">
-                    <time>2026年12月6日</time>
-                    <span class="archive-item-title">接触器联锁正反转控制电路的研究</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=class1-8">
+                    <span class="dash-post-title">接触器联锁正反转控制电路的研究</span>
+                    <span class="dash-post-meta">工厂电气 · 2026年12月6日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=class1-7">
-                    <time>2026年12月6日</time>
-                    <span class="archive-item-title">按钮与点动、自锁控制：工厂电气控制基础</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=class1-7">
+                    <span class="dash-post-title">按钮与点动、自锁控制：工厂电气控制基础</span>
+                    <span class="dash-post-meta">工厂电气 · 2026年12月6日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=notice-migration">
-                    <time>2026年12月5日</time>
-                    <span class="archive-item-title">公告：旧博客迁移完成，新博客正式启用</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=notice-migration">
+                    <span class="dash-post-title">公告：旧博客迁移完成，新博客正式启用</span>
+                    <span class="dash-post-meta">公告 · 2026年12月5日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=hello-kz">
-                    <time>2026年12月5日</time>
-                    <span class="archive-item-title">你好，Kzure Lab：一个纯静态博客的诞生</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=hello-kz">
+                    <span class="dash-post-title">你好，Kzure Lab：一个纯静态博客的诞生</span>
+                    <span class="dash-post-meta">开发 · 2026年12月5日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=harry-potter-preview">
-                    <time>2026年12月5日</time>
-                    <span class="archive-item-title">哈利波特剧版预告：那个世界又回来了</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=harry-potter-preview">
+                    <span class="dash-post-title">哈利波特剧版预告：那个世界又回来了</span>
+                    <span class="dash-post-meta">随笔 · 2026年12月5日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=class2-3">
-                    <time>2026年12月5日</time>
-                    <span class="archive-item-title">三极管的导通与截止：开关状态判断与电路分析</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=class2-3">
+                    <span class="dash-post-title">三极管的导通与截止：开关状态判断与电路分析</span>
+                    <span class="dash-post-meta">电子技术 · 2026年12月5日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=class2-2">
-                    <time>2026年12月5日</time>
-                    <span class="archive-item-title">电子技术核心公式速查：二极管、三极管与放大电路</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=class2-2">
+                    <span class="dash-post-title">电子技术核心公式速查：二极管、三极管与放大电路</span>
+                    <span class="dash-post-meta">电子技术 · 2026年12月5日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=class2-1">
-                    <time>2026年12月5日</time>
-                    <span class="archive-item-title">半导体与二极管：从PN结到整流电路</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=class2-1">
+                    <span class="dash-post-title">半导体与二极管：从PN结到整流电路</span>
+                    <span class="dash-post-meta">电子技术 · 2026年12月5日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=class1-6">
-                    <time>2026年12月5日</time>
-                    <span class="archive-item-title">认识熔断器：结构原理、技术参数与选用方法</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=class1-6">
+                    <span class="dash-post-title">认识熔断器：结构原理、技术参数与选用方法</span>
+                    <span class="dash-post-meta">工厂电气 · 2026年12月5日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=class1-5">
-                    <time>2026年12月5日</time>
-                    <span class="archive-item-title">复杂直流电路分析：支路电流法、戴维南与叠加定理</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=class1-5">
+                    <span class="dash-post-title">复杂直流电路分析：支路电流法、戴维南与叠加定理</span>
+                    <span class="dash-post-meta">电工基础 · 2026年12月5日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=class1-4">
-                    <time>2026年12月5日</time>
-                    <span class="archive-item-title">电阻的串联与并联：分压、分流与混联化简</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=class1-4">
+                    <span class="dash-post-title">电阻的串联与并联：分压、分流与混联化简</span>
+                    <span class="dash-post-meta">电工基础 · 2026年12月5日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=class1-3">
-                    <time>2026年12月5日</time>
-                    <span class="archive-item-title">电路的基本概念：电流、电压与三大元件</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=class1-3">
+                    <span class="dash-post-title">电路的基本概念：电流、电压与三大元件</span>
+                    <span class="dash-post-meta">电工基础 · 2026年12月5日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=class1-2">
-                    <time>2026年12月5日</time>
-                    <span class="archive-item-title">认识低压断路器：结构原理、型号参数与选用方法</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=class1-2">
+                    <span class="dash-post-title">认识低压断路器：结构原理、型号参数与选用方法</span>
+                    <span class="dash-post-meta">工厂电气 · 2026年12月5日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=class1-1">
-                    <time>2026年12月5日</time>
-                    <span class="archive-item-title">低压电器与高压电器：分类、区别与选型基础</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=class1-1">
+                    <span class="dash-post-title">低压电器与高压电器：分类、区别与选型基础</span>
+                    <span class="dash-post-meta">工厂电气 · 2026年12月5日</span>
                   </a>
-                  <a class="archive-item" href="post.html?id=aiuse">
-                    <time>2026年12月5日</time>
-                    <span class="archive-item-title">和 AI 在 2023 相见年，我认为每个人必须会用</span>
-                    <svg class="icon " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                  <a class="dash-post-row" href="post.html?id=aiuse">
+                    <span class="dash-post-title">和 AI 在 2023 相见年，我认为每个人必须会用</span>
+                    <span class="dash-post-meta">随笔 · 2026年12月5日</span>
                   </a>
               </div>
             </div>
-      </section></div>
+      </div></div>
+        </section>
+
+        <section class="dash-card glass-surface dash-card-wide">
+          <h3 class="dash-card-title"><svg class="icon " width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg>快捷入口</h3>
+          <div class="dash-nav-grid">
+    <a class="dash-nav-link" href="index.html"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>文章</span></a>
+    <a class="dash-nav-link" href="archive.html"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8"/><path d="M10 12h4"/></svg><span>归档</span></a>
+    <a class="dash-nav-link" href="categories.html"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>分类</span></a>
+    <a class="dash-nav-link" href="tags.html"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.6 13.4 12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>标签</span></a>
+    <a class="dash-nav-link" data-open-search><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜索</span></a>
+    <a class="dash-nav-link" href="links.html"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg><span>友情链接</span></a>
+    <a class="dash-nav-link" href="bookmarks.html"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg><span>网站收藏</span></a>
+    <a class="dash-nav-link" href="guestbook.html"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5 4 4L8 20H4v-4L15 5Z"/><path d="m13 7 4 4"/></svg><span>留言板</span></a>
+    <a class="dash-nav-link" href="post.html?id=wallpapers"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5-6 6-2-2-5 5"/></svg><span>壁纸</span></a>
+    <a class="dash-nav-link" href="site-info.html"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>站点说明</span></a></div>
+        </section>
       </div>
-      
     </div>
   
     </main>
@@ -207,7 +253,10 @@
         <div class="footer-social"></div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Kzure Lab 保留所有权利 · <a class="footer-license" href="LICENSE" rel="license">MIT 开源协议</a></p>
+        <p>© 2026 Kzure Lab 保留所有权利 · <a class="footer-license" href="LICENSE" rel="license">MIT 开源协议</a>
+          · <a class="footer-license" href="site-info.html">站点说明</a>
+          · <a class="footer-license" href="site-info.html#cookie">Cookie 说明</a>
+          · <a class="footer-license" href="site-info.html#privacy">隐私政策</a></p>
         <p class="footer-note">沉淀自己，换位思考</p>
       </div>
     </div>

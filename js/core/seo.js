@@ -111,7 +111,7 @@ export function initSEO() {
     },
     potentialAction: {
       '@type': 'SearchAction',
-      target: `${absolute('/')}search.html?q={search_term_string}`,
+      target: `${absolute('/')}index.html?q={search_term_string}`,
       'query-input': 'required name=search_term_string'
     }
   });

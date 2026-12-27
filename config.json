@@ -22,7 +22,7 @@
       { "label": "留言板", "href": "guestbook.html", "icon": "pen" },
       { "label": "网站收藏", "href": "bookmarks.html", "icon": "bookmark" }
     ],
-    "tools": ["search", "annotate", "lang", "theme", "top"]
+    "tools": ["search", "music", "annotate", "lang", "theme", "top"]
   },
   "glass": { "opacity": 0.6, "blur": 11, "saturate": 60 },
   "router": { "enabled": false },

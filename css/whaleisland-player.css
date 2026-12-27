@@ -1,0 +1,248 @@
+/* ============================================================
+   whaleisland-player.css — Whaleisland 播放器 UI 样式（开发先导）
+   ------------------------------------------------------------
+   独立样式先导文件：玻璃态悬浮播放器，自绘界面取代外链播放器外观。
+   外链网易云 iframe 隐藏于 #wl-player-host，仅负责音频与数据桥接。
+   依赖：--glass-* / --accent 等令牌（base.css + glass.css）。
+   ============================================================ */
+
+:root {
+  --wpl-radius: 16px;
+  --wpl-cover: 46px;
+  --wpl-btn: 32px;
+  --wpl-gap: 12px;
+}
+
+/* ---------- 隐藏的外链播放器容器（保留运行，不外露） ---------- */
+#wl-player-host {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  left: -9999px;
+  top: -9999px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+#wl-netease-frame {
+  width: 298px;
+  height: 52px;
+  border: 0;
+  display: block;
+}
+
+/* ---------- 悬浮玻璃播放器主体 ---------- */
+.wl-player {
+  position: fixed;
+  right: max(16px, var(--dock-margin, 12px));
+  bottom: 76px;
+  z-index: 210;
+  display: flex;
+  align-items: center;
+  gap: var(--wpl-gap);
+  padding: 9px 12px 11px;
+  width: min(392px, calc(100vw - 32px));
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-highlight, var(--glass-border));
+  border-radius: var(--wpl-radius);
+  background: var(--glass-bg);
+  color: var(--glass-fg);
+  backdrop-filter: blur(var(--glass-blur, 11px)) saturate(var(--glass-saturate, 60%));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 11px)) saturate(var(--glass-saturate, 60%));
+  box-shadow: var(--glass-shadow, 0 18px 48px rgba(0, 0, 0, 0.3));
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.wl-player[hidden] { display: none; }
+
+/* 封面 */
+.wl-player-cover {
+  position: relative;
+  width: var(--wpl-cover);
+  height: var(--wpl-cover);
+  flex: none;
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--glass-item-hover);
+  border: 1px solid var(--glass-divider);
+}
+.wl-player-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wl-player-bars {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 15px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 5px 3px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.5));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.wl-player[data-playing="true"] .wl-player-bars { opacity: 1; }
+.wl-player-bars i {
+  width: 2px;
+  height: 3px;
+  background: #fff;
+  border-radius: 2px;
+  animation: wl-eq 0.9s ease-in-out infinite;
+}
+.wl-player-bars i:nth-child(2) { animation-delay: 0.15s; }
+.wl-player-bars i:nth-child(3) { animation-delay: 0.3s; }
+.wl-player-bars i:nth-child(4) { animation-delay: 0.45s; }
+@keyframes wl-eq {
+  0%, 100% { height: 3px; }
+  50% { height: 11px; }
+}
+
+/* 曲目信息 */
+.wl-player-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.wl-player-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--glass-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wl-player-sub {
+  font-size: 0.72rem;
+  color: var(--glass-fg-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 控件 */
+.wl-player-ctrl { display: flex; align-items: center; gap: 3px; flex: none; }
+.wl-player-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--wpl-btn);
+  height: var(--wpl-btn);
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--glass-fg);
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+.wl-player-btn:hover { background: var(--glass-item-hover); }
+.wl-player-btn:active { transform: scale(0.92); }
+.wl-player-btn .icon { width: 16px; height: 16px; }
+.wl-player-btn.is-primary {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.wl-player-btn.is-primary:hover { background: var(--accent-hover); }
+.wl-player-btn.is-primary .icon { width: 17px; height: 17px; }
+
+/* 底部细进度条 */
+.wl-player-progress {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--glass-divider);
+  overflow: hidden;
+}
+.wl-player-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.4s linear;
+}
+
+/* 曲目列表弹层 */
+.wl-player-list {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: min(320px, calc(100vw - 32px));
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--wpl-radius);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur, 11px)) saturate(var(--glass-saturate, 60%));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 11px)) saturate(var(--glass-saturate, 60%));
+  box-shadow: var(--glass-shadow, 0 18px 48px rgba(0, 0, 0, 0.3));
+  color: var(--glass-fg);
+}
+.wl-player-list[hidden] { display: none; }
+.wl-player-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--glass-fg-mute);
+}
+.wl-player-list-head a { color: var(--accent); font-weight: 500; }
+.wl-player-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--glass-fg);
+  text-align: left;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.wl-player-item:hover { background: var(--glass-item-hover); }
+.wl-player-item.active { color: var(--accent); font-weight: 600; background: var(--glass-item-hover); }
+.wl-player-item i {
+  font-style: normal;
+  width: 18px;
+  flex: none;
+  font-size: 0.72rem;
+  color: var(--glass-fg-mute);
+  text-align: center;
+}
+.wl-player-item span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 任务栏音乐入口按钮 */
+#dock-music { position: relative; }
+#dock-music[data-playing="true"]::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+/* ---------- 设备档位适配 ---------- */
+html[data-device="tablet"] .wl-player { width: min(360px, calc(100vw - 32px)); }
+html[data-device="fold"] .wl-player { right: 12px; bottom: 64px; width: min(340px, calc(100vw - 24px)); }
+html[data-device="phone"] .wl-player {
+  left: 8px;
+  right: 8px;
+  bottom: 58px;
+  width: auto;
+  padding: 8px 10px 11px;
+}
+html[data-device="phone"] .wl-player-list { width: 100%; }
+html[data-device="watch"] .wl-player,
+html[data-device="watch"] .wl-player-list { display: none !important; }

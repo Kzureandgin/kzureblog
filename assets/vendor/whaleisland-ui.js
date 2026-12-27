@@ -18,7 +18,7 @@
   'use strict';
 
   var VERSION = '2.0.0';
-  var THEMES = ['light', 'dark', 'sepia'];
+  var THEMES = ['white', 'black', 'color', 'blue'];
   var EDGES = ['top', 'right', 'bottom', 'left'];
   var EDGE_MARGIN = 12;
 
@@ -229,6 +229,11 @@
     team: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
     products: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
     print: '<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/>'
+    ,music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'
+    ,play: '<path d="m7 4 12 8-12 8V4Z"/>'
+    ,pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+    ,skipBack: '<path d="M19 20 9 12l10-8v16Z"/><path d="M5 19V5"/>'
+    ,skipForward: '<path d="m5 4 10 8-10 8V4Z"/><path d="M19 5v14"/>'
   };
 
   var FILLED = {
@@ -321,7 +326,7 @@
         (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     },
     set: function (name) {
-      if (THEMES.indexOf(name) === -1) name = 'light';
+      if (THEMES.indexOf(name) === -1) name = 'white';
       document.documentElement.setAttribute('data-theme', name);
       safeSet('fansui-theme', name);
       emit('fans:theme', name);
@@ -508,7 +513,8 @@
       theme: ['dock-theme', t('theme'), 'theme'],
       lang: ['dock-lang', t('lang'), 'globe'],
       top: ['dock-top', t('top'), 'top'],
-      annotate: ['dock-annotate', '批注', 'pen']
+      annotate: ['dock-annotate', '批注', 'pen'],
+      music: ['dock-music', '音乐', 'music']
     };
     return tools.map(function (name) {
       var spec = map[name];
@@ -627,6 +633,7 @@
       else if (id === 'dock-search') emit('fans:search', { query: '' });
       else if (id === 'dock-lang') emit('fans:lang', {});
       else if (id === 'dock-annotate') emit('fans:annotate', {});
+      else if (id === 'dock-music') emit('fans:music', {});
     });
     on('fans:dock-command', function (detail) {
       var state = readPos(dockState.key, { edge: config.dock.edge, offset: config.dock.offset });

@@ -87,9 +87,12 @@ def head(title_zh, title_en, desc, keywords, canonical_name, page_css, jsonld=No
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" href="css/pages/{page_css}.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/whaleisland-fold.css">
+  <link rel="stylesheet" href="css/whaleisland-player.css">
   <script type="application/ld+json">
   {ld}
   </script>
@@ -132,13 +135,12 @@ PAGES = [
     ('links',      ('友情链接', 'Links'), '友情链接与相关站点', 'links', 'links.html'),
     ('bookmarks',  ('网站收藏', 'Bookmarks'), '日常喜欢用的网站与工具', 'bookmarks', 'bookmarks.html'),
     ('about',      ('关于', 'About'), f'关于 {SITE_NAME} 与这个博客的故事', 'about', 'about.html'),
+    ('site-info',  ('站点说明', 'Site Info'), '站点说明、Cookie 详细说明与隐私政策', 'site-info', 'site-info.html'),
     ('guestbook',  ('留言板', 'Guestbook'), '留下你的想法，一起交流', 'guestbook', 'guestbook.html'),
-    ('search',     ('搜索', 'Search'), '在全部文章中搜索关键词', 'search', 'search.html'),
     ('post',       ('文章', 'Post'), '文章详情', 'post', 'post.html'),
     ('category',   ('分类', 'Category'), '分类下的全部文章', 'category', 'category.html'),
     ('tag',        ('标签', 'Tag'), '标签下的全部文章', 'tag', 'tag.html'),
     ('group',      ('组合', 'Group'), '组合下的全部文章', 'group', 'group.html'),
-    ('site',       ('站点详情', 'Site'), '站点介绍与跳转', 'site', 'site.html'),
     ('go',         ('外部链接', 'External Link'), '即将跳转到外部网站', 'go', 'go.html'),
     ('404',        ('页面未找到', 'Not Found'), '访问的页面不存在', '404', '404.html'),
 ]
@@ -152,10 +154,10 @@ def build_sitemap():
         ('categories.html', today, 'weekly', '0.7'),
         ('tags.html', today, 'monthly', '0.5'),
         ('about.html', today, 'monthly', '0.4'),
+        ('site-info.html', today, 'monthly', '0.3'),
         ('links.html', today, 'monthly', '0.3'),
         ('bookmarks.html', today, 'monthly', '0.3'),
         ('guestbook.html', today, 'monthly', '0.2'),
-        ('search.html', today, 'monthly', '0.2'),
         ('LICENSE', today, 'yearly', '0.1'),
     ]
     seen = set()
@@ -179,7 +181,7 @@ if __name__ == '__main__':
     footer = data['footer']
     pages = data['pages']
     for filename, (title, title_en), desc, css_name, canonical in PAGES:
-        view_key = {'index': 'home', '404': '404'}.get(filename, filename)
+        view_key = {'index': 'home', '404': '404', 'site-info': 'siteInfo'}.get(filename, filename)
         main_html = pages.get(view_key, '')
         if not main_html:
             raise RuntimeError(f'视图 {view_key} 预渲染为空，请检查 scripts/render-views.mjs')

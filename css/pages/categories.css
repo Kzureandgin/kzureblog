@@ -124,3 +124,43 @@
 }
 .cat-empty { color: var(--text-mute); padding: 32px 0; }
 
+
+/* ============================================================
+   自定义滚动条（initCustomScroll 依赖，与 home.css 保持一致）
+   ============================================================ */
+.custom-scroll-hidden { scrollbar-width: none; }
+.custom-scroll-hidden::-webkit-scrollbar { display: none; }
+.custom-scroll-track {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.custom-scroll-track-x {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 6px;
+}
+.custom-scroll-track-x-top {
+  top: 2px;
+  bottom: auto;
+}
+.custom-scroll-track-y {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 2px;
+  width: 6px;
+}
+.custom-scroll-thumb {
+  position: absolute;
+  display: block;
+  background: var(--border-strong);
+  border-radius: 12px;
+  cursor: grab;
+  touch-action: none;
+}
+.custom-scroll-thumb.dragging { cursor: grabbing; }
+.custom-scroll-track-x .custom-scroll-thumb { top: 0; height: 100%; }
+.custom-scroll-track-y .custom-scroll-thumb { left: 0; width: 100%; }

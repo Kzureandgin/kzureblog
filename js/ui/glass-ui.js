@@ -193,7 +193,7 @@ function runAction(act, encoded) {
       try { document.execCommand('selectAll'); } catch (_) { /* ignore */ }
       break;
     case 'search':
-      location.href = 'search.html?q=' + encodeURIComponent(payload);
+      document.dispatchEvent(new CustomEvent('fans:search', { detail: { query: payload } }));
       break;
     case 'back': history.back(); break;
     case 'forward': history.forward(); break;

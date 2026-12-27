@@ -5,7 +5,7 @@
 import { icon } from '../core/icons.js';
 import { escapeHtml } from '../core/utils.js';
 import { store } from '../core/store.js';
-import { t, pick } from '../core/i18n.js';
+import { t, pick, lang } from '../core/i18n.js';
 import { router } from '../core/router.js';
 
 export function renderShell() {
@@ -69,7 +69,10 @@ export function renderFooter() {
         <div class="footer-social">${websites}</div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Kzure Lab ${t('footer.rights')} · <a class="footer-license" href="LICENSE" rel="license">${t('footer.license')}</a></p>
+        <p>© 2026 Kzure Lab ${t('footer.rights')} · <a class="footer-license" href="LICENSE" rel="license">${t('footer.license')}</a>
+          · <a class="footer-license" href="site-info.html">${lang() === 'en' ? 'Site Info' : '站点说明'}</a>
+          · <a class="footer-license" href="site-info.html#cookie">${lang() === 'en' ? 'Cookies' : 'Cookie 说明'}</a>
+          · <a class="footer-license" href="site-info.html#privacy">${lang() === 'en' ? 'Privacy' : '隐私政策'}</a></p>
         <p class="footer-note">${escapeHtml(pick(site, 'footerNote', 'footerNoteEn'))}</p>
       </div>
     </div>`;

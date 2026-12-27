@@ -1,0 +1,33 @@
+{
+  "playlistId": "17983025042",
+  "source": "https://music.163.com/#/playlist?id=17983025042",
+  "outchain": "https://music.163.com/outchain/player",
+  "name": "寅虎青蛟喜欢的音乐",
+  "cover": "https://p5.music.126.net/obj/wonDlsKUwrLClGjCm8Kx/31289771075/9cde/206c/1521/ae97069bf19817f1fff4e3afda1d3998.png",
+  "songs": [
+    {
+      "id": "3474285976",
+      "name": "起势小曲（向上的声音）"
+    },
+    {
+      "id": "3676556171",
+      "name": "起势小曲 (向上的声音)"
+    },
+    {
+      "id": "3465664201",
+      "name": "晴天交响乐（泪涌）"
+    },
+    {
+      "id": "3465252922",
+      "name": "起势小曲（向上的声音）"
+    },
+    {
+      "id": "1951057599",
+      "name": "Dance Now (Radio)"
+    },
+    {
+      "id": "1974630461",
+      "name": "Die For You"
+    }
+  ]
+}

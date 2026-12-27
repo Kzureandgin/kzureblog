@@ -1,0 +1,157 @@
+/* ============================================================
+   whaleisland-fold.css — Whaleisland Fold UI 折叠形态先导样式
+   ------------------------------------------------------------
+   作为 Whaleisland 折叠屏样式开发的先导文件，集中定义：
+   - 折叠屏三态（外屏 cover / 对折书态 book / 展开 unfolded）
+   - 铰链（hinge）安全区与双栏分屏排版
+   - 折叠态悬浮坞（Fold Dock）的左右分栏与展开态合并形态
+   - 与手机 / 平板 / Apple Watch 及其他手表的协同适配
+
+   依赖：data-device 与 data-fold-state / data-watch-variant 由
+   js/core/device.js 写入 <html>。本文件在响应式样式之后加载。
+   ============================================================ */
+
+/* ---------- 折叠铰链安全区令牌 ---------- */
+:root {
+  --wl-fold-hinge: 0px;
+  --wl-fold-gutter: 0px;
+}
+
+html[data-device="fold"] {
+  --wl-fold-gutter: 16px;
+}
+
+/* ---------- 展开态（unfolded，600~899px）：双栏 + 合并坞 ---------- */
+html[data-device="fold"][data-fold-state="unfolded"] {
+  --wl-fold-hinge: 20px;
+}
+html[data-device="fold"][data-fold-state="unfolded"] .site-main {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+html[data-device="fold"][data-fold-state="unfolded"] .dash-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+html[data-device="fold"][data-fold-state="unfolded"] .dash-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html[data-device="fold"][data-fold-state="unfolded"] .kz-dock {
+  gap: 4px;
+}
+
+/* ---------- 对折书态（book，600~719px）：铰链中缝 + 贴底坞 ---------- */
+html[data-device="fold"][data-fold-state="book"] {
+  --wl-fold-hinge: 24px;
+}
+html[data-device="fold"][data-fold-state="book"] .site-main {
+  padding: 72px calc(var(--wl-fold-gutter) + 12px) 96px;
+}
+html[data-device="fold"][data-fold-state="book"] .dash-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+html[data-device="fold"][data-fold-state="book"] .dash-grid,
+html[data-device="fold"][data-fold-state="book"] .dash-hero {
+  grid-template-columns: 1fr;
+}
+html[data-device="fold"][data-fold-state="book"] .dash-hero { flex-direction: column; align-items: flex-start; }
+html[data-device="fold"][data-fold-state="book"] .dash-card { padding: 18px 16px; }
+html[data-device="fold"][data-fold-state="book"] .kz-dock {
+  width: calc(100vw - 20px) !important;
+  left: 10px !important;
+}
+
+/* ---------- 外屏态（cover，预留给折叠外屏识别）：按手机紧凑布局 ---------- */
+html[data-device="fold"][data-fold-state="cover"] {
+  --wl-fold-hinge: 0px;
+}
+html[data-device="fold"][data-fold-state="cover"] .site-main {
+  padding: 70px 14px 88px;
+}
+html[data-device="fold"][data-fold-state="cover"] .dash-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+html[data-device="fold"][data-fold-state="cover"] .dash-stat { padding: 12px 14px; }
+html[data-device="fold"][data-fold-state="cover"] .dash-stat-value { font-size: 1.25rem; }
+html[data-device="fold"][data-fold-state="cover"] .dash-grid { grid-template-columns: 1fr; }
+html[data-device="fold"][data-fold-state="cover"] .dash-hero { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 16px; }
+html[data-device="fold"][data-fold-state="cover"] .dash-card { padding: 16px 14px; }
+html[data-device="fold"][data-fold-state="cover"] .wl-modal-panel { max-width: 100%; }
+
+/* ---------- 折叠分屏双面板（供后续 Fold UI 开发预留） ---------- */
+.wl-fold-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--wl-fold-hinge) minmax(0, 1fr);
+  gap: 0;
+}
+.wl-fold-hinge {
+  background: linear-gradient(90deg, transparent, var(--glass-divider), transparent);
+  pointer-events: none;
+}
+html:not([data-device="fold"]) .wl-fold-split { display: block; }
+html:not([data-device="fold"]) .wl-fold-hinge { display: none; }
+
+/* ---------- Apple Watch（data-watch-variant="applewatch"） ---------- */
+html[data-device="watch"][data-watch-variant="applewatch"] .site-main {
+  padding: 54px 10px 68px;
+}
+html[data-device="watch"][data-watch-variant="applewatch"] .page-header h1 { font-size: 1.15rem; }
+html[data-device="watch"][data-watch-variant="applewatch"] .page-header-icon { display: none; }
+html[data-device="watch"][data-watch-variant="applewatch"] .dash-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+html[data-device="watch"][data-watch-variant="applewatch"] .dash-stat { padding: 8px 10px; gap: 3px; }
+html[data-device="watch"][data-watch-variant="applewatch"] .dash-stat-icon { display: none; }
+html[data-device="watch"][data-watch-variant="applewatch"] .dash-stat-value { font-size: 1.05rem; }
+html[data-device="watch"][data-watch-variant="applewatch"] .dash-stat-label { font-size: 0.66rem; }
+html[data-device="watch"][data-watch-variant="applewatch"] .dash-card { padding: 12px 10px; }
+html[data-device="watch"][data-watch-variant="applewatch"] .dash-bar-row { grid-template-columns: 74px minmax(0, 1fr) 44px; font-size: 0.72rem; }
+html[data-device="watch"][data-watch-variant="applewatch"] .dash-nav-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+html[data-device="watch"][data-watch-variant="applewatch"] .dash-nav-link { padding: 8px; font-size: 0.72rem; }
+html[data-device="watch"][data-watch-variant="applewatch"] .wl-modal-panel { padding: 14px; max-width: 100%; }
+html[data-device="watch"][data-watch-variant="applewatch"] .kz-dock { height: 36px !important; --dock-h: 36px; }
+html[data-device="watch"][data-watch-variant="applewatch"] .dock-nav-label { display: none; }
+html[data-device="watch"][data-watch-variant="applewatch"] .footer-social,
+html[data-device="watch"][data-watch-variant="applewatch"] .footer-note { display: none; }
+
+/* ---------- 其他智能手表（data-watch-variant="watch"） ---------- */
+html[data-device="watch"][data-watch-variant="watch"] .site-main { padding: 56px 12px 72px; }
+html[data-device="watch"][data-watch-variant="watch"] .dash-stats { grid-template-columns: 1fr 1fr; gap: 6px; }
+html[data-device="watch"][data-watch-variant="watch"] .dash-stat { padding: 9px 11px; }
+html[data-device="watch"][data-watch-variant="watch"] .dash-stat-icon { display: none; }
+html[data-device="watch"][data-watch-variant="watch"] .dash-card { padding: 13px 11px; }
+html[data-device="watch"][data-watch-variant="watch"] .wl-modal-panel { max-width: 100%; padding: 16px; }
+
+/* ---------- 手机（phone）专门适配 ---------- */
+html[data-device="phone"] .site-main { padding: 70px 14px 92px; }
+html[data-device="phone"] .dash-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+html[data-device="phone"] .dash-stat { padding: 14px 16px; }
+html[data-device="phone"] .dash-stat-value { font-size: 1.35rem; }
+html[data-device="phone"] .dash-grid { grid-template-columns: 1fr; }
+html[data-device="phone"] .dash-hero { flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px 18px; }
+html[data-device="phone"] .dash-avatar { width: 62px; height: 62px; font-size: 1.35rem; }
+html[data-device="phone"] .dash-card { padding: 18px 16px; }
+html[data-device="phone"] .dash-bar-row { grid-template-columns: 88px minmax(0, 1fr) 52px; }
+html[data-device="phone"] .dash-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html[data-device="phone"] .wl-modal-panel { max-width: 100%; max-height: 88vh; }
+html[data-device="phone"] .wl-search-filters { grid-template-columns: 1fr; }
+html[data-device="phone"] .kz-dock {
+  width: calc(100vw - 16px) !important;
+  left: 8px !important;
+}
+
+/* ---------- 平板（tablet）专门适配 ---------- */
+html[data-device="tablet"] .site-main { padding: 80px 24px 100px; }
+html[data-device="tablet"] .dash-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+html[data-device="tablet"] .dash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html[data-device="tablet"] .dash-hero { padding: 24px 26px; }
+html[data-device="tablet"] .dash-card { padding: 20px 22px; }
+html[data-device="tablet"] .wl-modal-panel { max-width: 520px; }
+
+/* ---------- 模态框通用移动端收敛 ---------- */
+@media (max-width: 600px) {
+  .wl-modal { padding: 10px; }
+  .wl-modal-panel { max-width: 100%; padding: 18px; }
+}
